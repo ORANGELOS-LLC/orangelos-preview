@@ -1292,12 +1292,10 @@ h1,h2,h3{margin:0}
       }finally{
         clearTimeout(timeout);
       }
-    })();
+    })().catch(()=>({text:text,translated:false}));
     newsTranslationPromises.set(cacheKey,request);
     try{
       return await request;
-    }catch(e){
-      return {text:text,translated:false};
     }finally{
       newsTranslationPromises.delete(cacheKey);
     }
