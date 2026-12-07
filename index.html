@@ -848,11 +848,11 @@ section[id]{scroll-margin-top:96px}
       });
     });
     const languageMeta = {
-      zh:{html:'zh-CN',code:'CN',label:'简体中文',title:'ORANGELOS｜数字金融基础设施'},
-      en:{html:'en',code:'EN',label:'English',title:'ORANGELOS | Digital Finance. Built for Global Markets.'},
-      ja:{html:'ja',code:'JP',label:'日本語',title:'ORANGELOS｜デジタル金融インフラ'},
-      ko:{html:'ko',code:'KR',label:'한국어',title:'ORANGELOS｜디지털 금융 인프라'},
-      es:{html:'es',code:'ES',label:'Español',title:'ORANGELOS | Infraestructura financiera digital'}
+      zh:{html:'zh-CN',code:'CN',label:'简体中文',aria:'当前语言：简体中文',menu:'选择网站语言',title:'ORANGELOS｜数字金融基础设施'},
+      en:{html:'en',code:'EN',label:'English',aria:'Current language: English',menu:'Choose website language',title:'ORANGELOS | Digital Finance. Built for Global Markets.'},
+      ja:{html:'ja',code:'JP',label:'日本語',aria:'現在の言語：日本語',menu:'ウェブサイトの言語を選択',title:'ORANGELOS｜デジタル金融インフラ'},
+      ko:{html:'ko',code:'KR',label:'한국어',aria:'현재 언어: 한국어',menu:'웹사이트 언어 선택',title:'ORANGELOS｜디지털 금융 인프라'},
+      es:{html:'es',code:'ES',label:'Español',aria:'Idioma actual: Español',menu:'Elegir idioma del sitio web',title:'ORANGELOS | Infraestructura financiera digital'}
     };
     const meta=languageMeta[lang]||languageMeta.en;
     document.documentElement.lang=meta.html;
@@ -866,7 +866,9 @@ section[id]{scroll-margin-top:96px}
     const code=document.querySelector('.language-code');
     const trigger=document.querySelector('.language-trigger');
     if(code)code.textContent=meta.code;
-    if(trigger)trigger.setAttribute('aria-label','Current language: '+meta.label);
+    if(trigger)trigger.setAttribute('aria-label',meta.aria);
+    const languageMenu=document.querySelector('.language-menu');
+    if(languageMenu)languageMenu.setAttribute('aria-label',meta.menu);
     try{localStorage.setItem('orangelos-language',lang);}catch(e){}
     if(refreshWidgets)rebuildWidgets(lang);
   }
@@ -940,7 +942,7 @@ section[id]{scroll-margin-top:96px}
   let saved='en';
   try{saved=localStorage.getItem('orangelos-language')||'en';}catch(e){}
   if(!['zh','en','ja','ko','es'].includes(saved))saved='en';
-  applyLanguage(saved,saved==='zh');
+  applyLanguage(saved,saved!=='en');
 
   const revealSelectors=[
     '.about-section .section-intro','.about-section .about-feature',
