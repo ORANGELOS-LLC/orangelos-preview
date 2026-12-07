@@ -1350,10 +1350,11 @@ h1,h2,h3{margin:0}
       source.className='news-item-source';
       source.textContent=article.source;
       meta.appendChild(source);
-      if(article.publishedAt){
+      const publishedAt=Number(article.publishedAt);
+      if(Number.isFinite(publishedAt) && publishedAt>0){
         const time=document.createElement('time');
-        time.dateTime=new Date(article.publishedAt).toISOString();
-        time.textContent=formatNewsDate(article.publishedAt,lang);
+        time.dateTime=new Date(publishedAt).toISOString();
+        time.textContent=formatNewsDate(publishedAt,lang);
         meta.appendChild(time);
       }
       const title=document.createElement('a');
