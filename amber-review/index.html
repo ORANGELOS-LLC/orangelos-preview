@@ -516,9 +516,9 @@ h1,h2,h3{margin:0}
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="ORANGELOS home"><img src="../assets/orangelos-logo.svg" alt="ORANGELOS" width="310" height="72" fetchpriority="high"></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="ORANGELOS home" data-i18n-aria-label="nav.homeAria"><img src="../assets/orangelos-logo.svg" alt="ORANGELOS" width="310" height="72" fetchpriority="high"></a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" data-i18n-aria-label="nav.open" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation" data-i18n-aria-label="nav.mainAria">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#business" data-i18n="nav.business">Business</a>
         <a href="#crypto" data-i18n="nav.crypto">Crypto</a>
@@ -530,13 +530,13 @@ h1,h2,h3{margin:0}
       </nav>
       <div class="header-actions">
         <div class="language-dropdown">
-          <button class="language-trigger" id="languageTrigger" type="button" aria-haspopup="menu" aria-expanded="false">EN</button>
-          <div class="language-menu" id="languageMenu" role="menu" hidden>
-            <button class="language-option" data-lang="zh" role="menuitemradio">简体中文</button>
-            <button class="language-option" data-lang="en" role="menuitemradio">English</button>
-            <button class="language-option" data-lang="ja" role="menuitemradio">日本語</button>
-            <button class="language-option" data-lang="ko" role="menuitemradio">한국어</button>
-            <button class="language-option" data-lang="es" role="menuitemradio">Español</button>
+          <button class="language-trigger" id="languageTrigger" type="button" aria-label="Select language" data-i18n-aria-label="language.select" aria-haspopup="menu" aria-expanded="false">EN</button>
+          <div class="language-menu" id="languageMenu" role="menu" aria-labelledby="languageTrigger" aria-label="Choose language" data-i18n-aria-label="language.menu" hidden>
+            <button class="language-option" data-lang="zh" role="menuitemradio" aria-checked="false">简体中文</button>
+            <button class="language-option" data-lang="en" role="menuitemradio" aria-checked="true">English</button>
+            <button class="language-option" data-lang="ja" role="menuitemradio" aria-checked="false">日本語</button>
+            <button class="language-option" data-lang="ko" role="menuitemradio" aria-checked="false">한국어</button>
+            <button class="language-option" data-lang="es" role="menuitemradio" aria-checked="false">Español</button>
           </div>
         </div>
         <a class="header-cta" href="#contact" data-i18n="header.cta">Partner with ORANGELOS</a>
@@ -544,7 +544,7 @@ h1,h2,h3{margin:0}
     </div>
   </header>
 
-  <section class="ticker-strip" aria-label="Live market prices">
+  <section class="ticker-strip" aria-label="Live market prices" data-i18n-aria-label="ticker.aria">
     <div class="container">
       <div class="tradingview-widget-container" id="orangelosTicker">
         <div class="tradingview-widget-container__widget"></div>
@@ -631,9 +631,9 @@ h1,h2,h3{margin:0}
 
 </section>
 
-    <section class="section crypto-terminal-section" id="crypto" aria-label="Cryptocurrency markets">
+    <section class="section crypto-terminal-section" id="crypto" aria-label="Cryptocurrency markets" data-i18n-aria-label="crypto.sectionAria">
       <div class="container crypto-market-terminal-container">
-              <div class="crypto-market-terminal" id="crypto-market-terminal" aria-label="Cryptocurrency market terminal">
+              <div class="crypto-market-terminal" id="crypto-market-terminal" aria-label="Cryptocurrency market terminal" data-i18n-aria-label="crypto.terminalAria">
                 <div class="crypto-market-terminal-head">
                   <div>
                     <div class="eyebrow" data-i18n="cryptoTerminal.eyebrow">DIGITAL ASSET MARKETS</div>
@@ -644,24 +644,24 @@ h1,h2,h3{margin:0}
                 <div class="crypto-market-chart-bar">
                   <div class="crypto-market-chart-pair">
                     <img id="cryptoMarketPairIcon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="24" height="24">
-                    <strong id="cryptoMarketPairTitle" aria-live="polite">Bitcoin / USD</strong>
+                    <strong id="cryptoMarketPairTitle" data-i18n="crypto.asset.BTC.pair" aria-live="polite">Bitcoin / USD</strong>
                   </div>
                   <a id="cryptoMarketOpenTradingView" href="https://www.tradingview.com/chart/?symbol=COINBASE%3ABTCUSD" target="_blank" rel="noopener noreferrer" data-i18n="cryptoTerminal.open">Open on TradingView</a>
                 </div>
                 <div class="crypto-market-terminal-body">
-                  <div class="crypto-market-assets" role="group" aria-label="Select cryptocurrency">
-                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:BTCUSD" data-code="BTC" data-pair="Bitcoin / USD" aria-label="Select Bitcoin" aria-pressed="true"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BTC</strong><span>Bitcoin</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ETHUSD" data-code="ETH" data-pair="Ethereum / USD" aria-label="Select Ethereum" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ETH</strong><span>Ethereum</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:SOLUSD" data-code="SOL" data-pair="Solana / USD" aria-label="Select Solana" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>SOL</strong><span>Solana</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="BITSTAMP:XRPUSD" data-code="XRP" data-pair="XRP / USD" aria-label="Select XRP" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>XRP</strong><span>XRP</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:BNBUSDT" data-code="BNB" data-pair="BNB / USDT" aria-label="Select BNB" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BNB</strong><span>BNB</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ADAUSD" data-code="ADA" data-pair="Cardano / USD" aria-label="Select Cardano" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCADA.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ADA</strong><span>Cardano</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:DOGEUSDT" data-code="DOGE" data-pair="Dogecoin / USDT" aria-label="Select Dogecoin" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>DOGE</strong><span>Dogecoin</span></span></button>
-                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:LINKUSDT" data-code="LINK" data-pair="Chainlink / USDT" aria-label="Select Chainlink" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>LINK</strong><span>Chainlink</span></span></button>
+                  <div class="crypto-market-assets" role="group" aria-label="Select cryptocurrency" data-i18n-aria-label="crypto.assetsAria">
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:BTCUSD" data-code="BTC" data-pair="Bitcoin / USD" data-pair-key="crypto.asset.BTC.pair" aria-label="Select Bitcoin" data-i18n-aria-label="crypto.asset.BTC.select" aria-pressed="true"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BTC</strong><span data-i18n="crypto.asset.BTC.name">Bitcoin</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ETHUSD" data-code="ETH" data-pair="Ethereum / USD" data-pair-key="crypto.asset.ETH.pair" aria-label="Select Ethereum" data-i18n-aria-label="crypto.asset.ETH.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ETH</strong><span data-i18n="crypto.asset.ETH.name">Ethereum</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:SOLUSD" data-code="SOL" data-pair="Solana / USD" data-pair-key="crypto.asset.SOL.pair" aria-label="Select Solana" data-i18n-aria-label="crypto.asset.SOL.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>SOL</strong><span data-i18n="crypto.asset.SOL.name">Solana</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BITSTAMP:XRPUSD" data-code="XRP" data-pair="XRP / USD" data-pair-key="crypto.asset.XRP.pair" aria-label="Select XRP" data-i18n-aria-label="crypto.asset.XRP.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>XRP</strong><span data-i18n="crypto.asset.XRP.name">XRP</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:BNBUSDT" data-code="BNB" data-pair="BNB / USDT" data-pair-key="crypto.asset.BNB.pair" aria-label="Select BNB" data-i18n-aria-label="crypto.asset.BNB.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BNB</strong><span data-i18n="crypto.asset.BNB.name">BNB</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ADAUSD" data-code="ADA" data-pair="Cardano / USD" data-pair-key="crypto.asset.ADA.pair" aria-label="Select Cardano" data-i18n-aria-label="crypto.asset.ADA.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCADA.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ADA</strong><span data-i18n="crypto.asset.ADA.name">Cardano</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:DOGEUSDT" data-code="DOGE" data-pair="Dogecoin / USDT" data-pair-key="crypto.asset.DOGE.pair" aria-label="Select Dogecoin" data-i18n-aria-label="crypto.asset.DOGE.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>DOGE</strong><span data-i18n="crypto.asset.DOGE.name">Dogecoin</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:LINKUSDT" data-code="LINK" data-pair="Chainlink / USDT" data-pair-key="crypto.asset.LINK.pair" aria-label="Select Chainlink" data-i18n-aria-label="crypto.asset.LINK.select" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>LINK</strong><span data-i18n="crypto.asset.LINK.name">Chainlink</span></span></button>
                   </div>
                   <div class="crypto-market-chart-wrap">
-                    <div id="orangelosCryptoChart" aria-label="Interactive TradingView price chart"></div>
-                    <div class="crypto-market-chart-loading" id="cryptoMarketChartLoading">Loading live market chart…</div>
+                    <div id="orangelosCryptoChart" aria-label="Interactive TradingView price chart" data-i18n-aria-label="crypto.chartAria"></div>
+                    <div class="crypto-market-chart-loading" id="cryptoMarketChartLoading" data-i18n="cryptoTerminal.loading">Loading live market chart…</div>
                   </div>
                 </div>
                 <div class="crypto-market-terminal-foot">
@@ -681,7 +681,7 @@ h1,h2,h3{margin:0}
           </div>
           <p data-i18n="terminal.sectionIntro">Explore selected crypto derivatives and global market benchmarks in one interactive TradingView chart.</p>
         </div>
-        <div class="market-terminal" id="market-terminal" aria-label="Interactive derivatives and global markets chart">
+        <div class="market-terminal" id="market-terminal" aria-label="Interactive derivatives and global markets chart" data-i18n-aria-label="terminal.terminalAria">
           <div class="market-chart-bar">
             <div class="market-chart-pair">
               <strong id="marketPairTitle" aria-live="polite">Bitcoin perpetual futures</strong>
@@ -689,7 +689,7 @@ h1,h2,h3{margin:0}
             </div>
             <label class="market-select-wrap" for="marketInstrumentSelect">
               <span data-i18n="terminal.choose">Choose a market</span>
-              <select id="marketInstrumentSelect" name="marketInstrument" aria-label="Choose a market">
+              <select id="marketInstrumentSelect" name="marketInstrument" aria-label="Choose a market" data-i18n-aria-label="terminal.selectAria">
                 <optgroup label="Crypto derivatives" data-i18n-label="terminal.cryptoGroup">
                   <option value="BINANCE:BTCUSDT.P" data-i18n="terminal.btc" selected>Bitcoin perpetual futures</option>
                   <option value="BINANCE:ETHUSDT.P" data-i18n="terminal.eth">Ethereum perpetual futures</option>
@@ -705,7 +705,7 @@ h1,h2,h3{margin:0}
           </div>
           <div class="market-terminal-body">
             <div class="market-chart-wrap">
-              <div id="orangelosTradingChart" aria-label="Interactive TradingView market chart"></div>
+              <div id="orangelosTradingChart" aria-label="Interactive TradingView market chart" data-i18n-aria-label="terminal.chartAria"></div>
               <div class="market-chart-loading" id="marketChartLoading" data-i18n="terminal.loading">Loading live market chart…</div>
             </div>
           </div>
@@ -854,7 +854,7 @@ h1,h2,h3{margin:0}
     </section>
 
     
-    <section class="market-information-section" aria-label="Market information and risk disclosures">
+    <section class="market-information-section" aria-label="Market information and risk disclosures" data-i18n-aria-label="marketInfo.sectionAria">
       <div class="container market-info-grid">
         <article class="market-info-item">
           <div class="eyebrow" data-i18n="marketInfo.eyebrow">MARKET INFORMATION</div>
@@ -897,7 +897,7 @@ h1,h2,h3{margin:0}
   </footer>
 
 
-<button type="button" class="back-top-float" id="backTopFloat" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+<button type="button" class="back-top-float" id="backTopFloat" aria-label="Back to top" data-i18n-aria-label="footer.backtop.aria" aria-hidden="true" tabindex="-1">
   <span class="back-top-float__arrow" aria-hidden="true">↑</span>
   <span class="back-top-float__label" data-i18n="footer.backtop.label">TOP</span>
 </button>
@@ -988,7 +988,105 @@ h1,h2,h3{margin:0}
   };
   Object.entries(cryptoTerminalTranslations).forEach(([lang,values])=>Object.assign(translations[lang],values));
 
+
+  const interfaceTranslations = {
+    en: {
+      'nav.homeAria':'ORANGELOS home','nav.open':'Open navigation','nav.close':'Close navigation','nav.mainAria':'Main navigation',
+      'language.select':'Select language','language.menu':'Choose language','ticker.aria':'Live market prices',
+      'crypto.sectionAria':'Cryptocurrency markets','crypto.terminalAria':'Cryptocurrency market terminal','crypto.assetsAria':'Select cryptocurrency','crypto.chartAria':'Interactive TradingView price chart',
+      'terminal.terminalAria':'Interactive derivatives and global markets chart','terminal.selectAria':'Choose a market','terminal.chartAria':'Interactive TradingView market chart',
+      'marketInfo.sectionAria':'Market information and risk disclosures','footer.backtop.aria':'Back to top',
+      'cryptoTerminal.loading':'Loading live market chart…','cryptoTerminal.connecting':'Connecting to TradingView…','cryptoTerminal.unavailable':'The live chart is temporarily unavailable. Please try again shortly.',
+      'terminal.connecting':'Connecting to TradingView…','terminal.unavailable':'The live chart is temporarily unavailable. Please try again shortly.',
+      'crypto.asset.BTC.name':'Bitcoin','crypto.asset.BTC.pair':'Bitcoin / USD','crypto.asset.BTC.select':'Select Bitcoin',
+      'crypto.asset.ETH.name':'Ethereum','crypto.asset.ETH.pair':'Ethereum / USD','crypto.asset.ETH.select':'Select Ethereum',
+      'crypto.asset.SOL.name':'Solana','crypto.asset.SOL.pair':'Solana / USD','crypto.asset.SOL.select':'Select Solana',
+      'crypto.asset.XRP.name':'XRP','crypto.asset.XRP.pair':'XRP / USD','crypto.asset.XRP.select':'Select XRP',
+      'crypto.asset.BNB.name':'BNB','crypto.asset.BNB.pair':'BNB / USDT','crypto.asset.BNB.select':'Select BNB',
+      'crypto.asset.ADA.name':'Cardano','crypto.asset.ADA.pair':'Cardano / USD','crypto.asset.ADA.select':'Select Cardano',
+      'crypto.asset.DOGE.name':'Dogecoin','crypto.asset.DOGE.pair':'Dogecoin / USDT','crypto.asset.DOGE.select':'Select Dogecoin',
+      'crypto.asset.LINK.name':'Chainlink','crypto.asset.LINK.pair':'Chainlink / USDT','crypto.asset.LINK.select':'Select Chainlink'
+    },
+    zh: {
+      'nav.homeAria':'ORANGELOS 首页','nav.open':'打开导航菜单','nav.close':'关闭导航菜单','nav.mainAria':'主导航',
+      'language.select':'选择语言','language.menu':'选择网站语言','ticker.aria':'实时市场价格',
+      'crypto.sectionAria':'加密货币市场','crypto.terminalAria':'加密货币市场终端','crypto.assetsAria':'选择加密货币','crypto.chartAria':'TradingView 加密货币互动价格图表',
+      'terminal.terminalAria':'衍生品与全球市场互动图表','terminal.selectAria':'选择市场','terminal.chartAria':'TradingView 全球市场互动图表',
+      'marketInfo.sectionAria':'市场信息与风险披露','footer.backtop.aria':'返回页面顶部',
+      'cryptoTerminal.loading':'正在加载实时市场图表…','cryptoTerminal.connecting':'正在连接 TradingView…','cryptoTerminal.unavailable':'实时图表暂时无法使用，请稍后再试。',
+      'terminal.connecting':'正在连接 TradingView…','terminal.unavailable':'实时图表暂时无法使用，请稍后再试。',
+      'crypto.asset.BTC.name':'比特币','crypto.asset.BTC.pair':'比特币 / USD','crypto.asset.BTC.select':'选择比特币',
+      'crypto.asset.ETH.name':'以太坊','crypto.asset.ETH.pair':'以太坊 / USD','crypto.asset.ETH.select':'选择以太坊',
+      'crypto.asset.SOL.name':'Solana','crypto.asset.SOL.pair':'Solana / USD','crypto.asset.SOL.select':'选择 Solana',
+      'crypto.asset.XRP.name':'XRP','crypto.asset.XRP.pair':'XRP / USD','crypto.asset.XRP.select':'选择 XRP',
+      'crypto.asset.BNB.name':'BNB','crypto.asset.BNB.pair':'BNB / USDT','crypto.asset.BNB.select':'选择 BNB',
+      'crypto.asset.ADA.name':'卡尔达诺','crypto.asset.ADA.pair':'卡尔达诺 / USD','crypto.asset.ADA.select':'选择卡尔达诺',
+      'crypto.asset.DOGE.name':'狗狗币','crypto.asset.DOGE.pair':'狗狗币 / USDT','crypto.asset.DOGE.select':'选择狗狗币',
+      'crypto.asset.LINK.name':'Chainlink','crypto.asset.LINK.pair':'Chainlink / USDT','crypto.asset.LINK.select':'选择 Chainlink'
+    },
+    ja: {
+      'nav.homeAria':'ORANGELOS ホーム','nav.open':'ナビゲーションを開く','nav.close':'ナビゲーションを閉じる','nav.mainAria':'メインナビゲーション',
+      'language.select':'言語を選択','language.menu':'ウェブサイトの言語を選択','ticker.aria':'リアルタイム市場価格',
+      'crypto.sectionAria':'暗号資産市場','crypto.terminalAria':'暗号資産マーケットターミナル','crypto.assetsAria':'暗号資産を選択','crypto.chartAria':'TradingViewの暗号資産インタラクティブ価格チャート',
+      'terminal.terminalAria':'デリバティブとグローバル市場のインタラクティブチャート','terminal.selectAria':'市場を選択','terminal.chartAria':'TradingViewのグローバル市場チャート',
+      'marketInfo.sectionAria':'市場情報とリスク開示','footer.backtop.aria':'ページの先頭に戻る',
+      'cryptoTerminal.loading':'リアルタイム市場チャートを読み込み中…','cryptoTerminal.connecting':'TradingViewに接続中…','cryptoTerminal.unavailable':'ライブチャートは一時的に利用できません。しばらくしてからもう一度お試しください。',
+      'terminal.connecting':'TradingViewに接続中…','terminal.unavailable':'ライブチャートは一時的に利用できません。しばらくしてからもう一度お試しください。',
+      'crypto.asset.BTC.name':'ビットコイン','crypto.asset.BTC.pair':'ビットコイン / USD','crypto.asset.BTC.select':'ビットコインを選択',
+      'crypto.asset.ETH.name':'イーサリアム','crypto.asset.ETH.pair':'イーサリアム / USD','crypto.asset.ETH.select':'イーサリアムを選択',
+      'crypto.asset.SOL.name':'ソラナ','crypto.asset.SOL.pair':'ソラナ / USD','crypto.asset.SOL.select':'ソラナを選択',
+      'crypto.asset.XRP.name':'XRP','crypto.asset.XRP.pair':'XRP / USD','crypto.asset.XRP.select':'XRPを選択',
+      'crypto.asset.BNB.name':'BNB','crypto.asset.BNB.pair':'BNB / USDT','crypto.asset.BNB.select':'BNBを選択',
+      'crypto.asset.ADA.name':'カルダノ','crypto.asset.ADA.pair':'カルダノ / USD','crypto.asset.ADA.select':'カルダノを選択',
+      'crypto.asset.DOGE.name':'ドージコイン','crypto.asset.DOGE.pair':'ドージコイン / USDT','crypto.asset.DOGE.select':'ドージコインを選択',
+      'crypto.asset.LINK.name':'チェーンリンク','crypto.asset.LINK.pair':'チェーンリンク / USDT','crypto.asset.LINK.select':'チェーンリンクを選択',
+      'news.placeholder.status':'TRADINGVIEW マーケットニュース'
+    },
+    ko: {
+      'nav.homeAria':'ORANGELOS 홈','nav.open':'탐색 메뉴 열기','nav.close':'탐색 메뉴 닫기','nav.mainAria':'기본 탐색 메뉴',
+      'language.select':'언어 선택','language.menu':'웹사이트 언어 선택','ticker.aria':'실시간 시장 가격',
+      'crypto.sectionAria':'암호화폐 시장','crypto.terminalAria':'암호화폐 마켓 터미널','crypto.assetsAria':'암호화폐 선택','crypto.chartAria':'대화형 TradingView 암호화폐 가격 차트',
+      'terminal.terminalAria':'파생상품 및 글로벌 시장 대화형 차트','terminal.selectAria':'시장 선택','terminal.chartAria':'TradingView 글로벌 시장 차트',
+      'marketInfo.sectionAria':'시장 정보 및 위험 고지','footer.backtop.aria':'페이지 상단으로 이동',
+      'cryptoTerminal.loading':'실시간 시장 차트를 불러오는 중…','cryptoTerminal.connecting':'TradingView에 연결 중…','cryptoTerminal.unavailable':'실시간 차트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+      'terminal.connecting':'TradingView에 연결 중…','terminal.unavailable':'실시간 차트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+      'crypto.asset.BTC.name':'비트코인','crypto.asset.BTC.pair':'비트코인 / USD','crypto.asset.BTC.select':'비트코인 선택',
+      'crypto.asset.ETH.name':'이더리움','crypto.asset.ETH.pair':'이더리움 / USD','crypto.asset.ETH.select':'이더리움 선택',
+      'crypto.asset.SOL.name':'솔라나','crypto.asset.SOL.pair':'솔라나 / USD','crypto.asset.SOL.select':'솔라나 선택',
+      'crypto.asset.XRP.name':'XRP','crypto.asset.XRP.pair':'XRP / USD','crypto.asset.XRP.select':'XRP 선택',
+      'crypto.asset.BNB.name':'BNB','crypto.asset.BNB.pair':'BNB / USDT','crypto.asset.BNB.select':'BNB 선택',
+      'crypto.asset.ADA.name':'카르다노','crypto.asset.ADA.pair':'카르다노 / USD','crypto.asset.ADA.select':'카르다노 선택',
+      'crypto.asset.DOGE.name':'도지코인','crypto.asset.DOGE.pair':'도지코인 / USDT','crypto.asset.DOGE.select':'도지코인 선택',
+      'crypto.asset.LINK.name':'체인링크','crypto.asset.LINK.pair':'체인링크 / USDT','crypto.asset.LINK.select':'체인링크 선택',
+      'news.placeholder.status':'TRADINGVIEW 시장 뉴스'
+    },
+    es: {
+      'nav.homeAria':'Inicio de ORANGELOS','nav.open':'Abrir navegación','nav.close':'Cerrar navegación','nav.mainAria':'Navegación principal',
+      'language.select':'Seleccionar idioma','language.menu':'Seleccionar el idioma del sitio','ticker.aria':'Precios de mercado en tiempo real',
+      'crypto.sectionAria':'Mercados de criptomonedas','crypto.terminalAria':'Terminal de mercados de criptomonedas','crypto.assetsAria':'Seleccionar criptomoneda','crypto.chartAria':'Gráfico interactivo de precios de criptomonedas de TradingView',
+      'terminal.terminalAria':'Gráfico interactivo de derivados y mercados globales','terminal.selectAria':'Elegir mercado','terminal.chartAria':'Gráfico de mercados globales de TradingView',
+      'marketInfo.sectionAria':'Información de mercado y divulgación de riesgos','footer.backtop.aria':'Volver al inicio de la página',
+      'cryptoTerminal.loading':'Cargando gráfico de mercado en vivo…','cryptoTerminal.connecting':'Conectando con TradingView…','cryptoTerminal.unavailable':'El gráfico en vivo no está disponible temporalmente. Inténtalo de nuevo en breve.',
+      'terminal.connecting':'Conectando con TradingView…','terminal.unavailable':'El gráfico en vivo no está disponible temporalmente. Inténtalo de nuevo en breve.',
+      'crypto.asset.BTC.name':'Bitcoin','crypto.asset.BTC.pair':'Bitcoin / USD','crypto.asset.BTC.select':'Seleccionar Bitcoin',
+      'crypto.asset.ETH.name':'Ethereum','crypto.asset.ETH.pair':'Ethereum / USD','crypto.asset.ETH.select':'Seleccionar Ethereum',
+      'crypto.asset.SOL.name':'Solana','crypto.asset.SOL.pair':'Solana / USD','crypto.asset.SOL.select':'Seleccionar Solana',
+      'crypto.asset.XRP.name':'XRP','crypto.asset.XRP.pair':'XRP / USD','crypto.asset.XRP.select':'Seleccionar XRP',
+      'crypto.asset.BNB.name':'BNB','crypto.asset.BNB.pair':'BNB / USDT','crypto.asset.BNB.select':'Seleccionar BNB',
+      'crypto.asset.ADA.name':'Cardano','crypto.asset.ADA.pair':'Cardano / USD','crypto.asset.ADA.select':'Seleccionar Cardano',
+      'crypto.asset.DOGE.name':'Dogecoin','crypto.asset.DOGE.pair':'Dogecoin / USDT','crypto.asset.DOGE.select':'Seleccionar Dogecoin',
+      'crypto.asset.LINK.name':'Chainlink','crypto.asset.LINK.pair':'Chainlink / USDT','crypto.asset.LINK.select':'Seleccionar Chainlink',
+      'business.card4.kicker':'04 / CADENA DE BLOQUES'
+    }
+  };
+  Object.entries(interfaceTranslations).forEach(([lang,values])=>Object.assign(translations[lang],values));
+
   const tvLocale = {en:'en',zh:'zh_CN',ja:'ja',ko:'kr',es:'es'};
+  let currentLang = 'en';
+  function translatedText(key,lang){
+    const dict=translations[lang] || translations.en;
+    return dict[key] || translations.en[key] || '';
+  }
   let currentMarketSymbol = 'BINANCE:BTCUSDT.P';
   let activeMarketLocale = 'en';
   let currentCryptoMarketSymbol = 'COINBASE:BTCUSD';
@@ -1010,7 +1108,8 @@ h1,h2,h3{margin:0}
     const title=document.getElementById('cryptoMarketPairTitle');
     const pairIcon=document.getElementById('cryptoMarketPairIcon');
     const openLink=document.getElementById('cryptoMarketOpenTradingView');
-    if(title) title.textContent=activeButton.dataset.pair || activeButton.dataset.code || 'Digital asset';
+    const pairKey=activeButton.dataset.pairKey;
+    if(title) title.textContent=(pairKey && translatedText(pairKey,document.documentElement.lang||currentLang)) || activeButton.dataset.pair || activeButton.dataset.code || 'Digital asset';
     if(pairIcon && icon) pairIcon.src=icon.src;
     if(openLink && activeButton.dataset.symbol){
       currentCryptoMarketSymbol=activeButton.dataset.symbol;
@@ -1027,11 +1126,11 @@ h1,h2,h3{margin:0}
     script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
     script.text = JSON.stringify({
       symbols:[
-        {proName:'COINBASE:BTCUSD',title:'Bitcoin'},
-        {proName:'COINBASE:ETHUSD',title:'Ethereum'},
-        {proName:'COINBASE:SOLUSD',title:'Solana'},
-        {proName:'BITSTAMP:XRPUSD',title:'XRP'},
-        {proName:'BINANCE:BNBUSDT',title:'BNB'},
+        {proName:'COINBASE:BTCUSD',title:translatedText('crypto.asset.BTC.name',lang)},
+        {proName:'COINBASE:ETHUSD',title:translatedText('crypto.asset.ETH.name',lang)},
+        {proName:'COINBASE:SOLUSD',title:translatedText('crypto.asset.SOL.name',lang)},
+        {proName:'BITSTAMP:XRPUSD',title:translatedText('crypto.asset.XRP.name',lang)},
+        {proName:'BINANCE:BNBUSDT',title:translatedText('crypto.asset.BNB.name',lang)},
         {proName:'FOREXCOM:SPXUSD',title:'S&P 500'}
       ],
       showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'adaptive',locale:tvLocale[lang]||'en'
@@ -1070,7 +1169,7 @@ h1,h2,h3{margin:0}
     const loading = document.getElementById('marketChartLoading');
     if(!container) return;
     if(!window.TradingView || !window.TradingView.widget){
-      if(loading) loading.textContent = 'Connecting to TradingView…';
+      if(loading) loading.textContent = translatedText('terminal.connecting',lang || activeMarketLocale);
       return;
     }
     container.innerHTML = '';
@@ -1135,7 +1234,7 @@ h1,h2,h3{margin:0}
     const loading = document.getElementById('cryptoMarketChartLoading');
     if(!container) return;
     if(!window.TradingView || !window.TradingView.widget){
-      if(loading) loading.textContent = 'Connecting to TradingView…';
+      if(loading) loading.textContent = translatedText('cryptoTerminal.connecting',lang || activeCryptoMarketLocale);
       return;
     }
     container.innerHTML = '';
@@ -1218,8 +1317,8 @@ h1,h2,h3{margin:0}
       script.remove();
       const loading=document.getElementById('marketChartLoading');
       const cryptoLoading=document.getElementById('cryptoMarketChartLoading');
-      if(loading) loading.textContent='The live chart is temporarily unavailable. Please try again shortly.';
-      if(cryptoLoading) cryptoLoading.textContent='The live chart is temporarily unavailable. Please try again shortly.';
+      if(loading) loading.textContent=translatedText('terminal.unavailable',activeMarketLocale);
+      if(cryptoLoading) cryptoLoading.textContent=translatedText('cryptoTerminal.unavailable',activeCryptoMarketLocale);
     };
     document.head.appendChild(script);
   }
@@ -1248,12 +1347,27 @@ h1,h2,h3{margin:0}
   const nav = document.querySelector('.main-nav');
   const toggle = document.querySelector('.menu-toggle');
 
+  function openMenu(){ menu.hidden = false; trigger.setAttribute('aria-expanded','true'); }
+  function closeMenu(returnFocus=false){
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded','false');
+    if(returnFocus) trigger.focus();
+  }
+  function updateNavToggleLabel(open){
+    if(toggle) toggle.setAttribute('aria-label',translatedText(open?'nav.close':'nav.open',currentLang));
+  }
   function setLanguage(lang){
-    const dict = translations[lang] || translations.en;
-    document.documentElement.lang = lang;
+    const activeLang = Object.prototype.hasOwnProperty.call(translations,lang) ? lang : 'en';
+    const dict = translations[activeLang] || translations.en;
+    currentLang = activeLang;
+    document.documentElement.lang = activeLang;
     document.title = dict['meta.title'] || translations.en['meta.title'];
     const metaDesc = document.querySelector('meta[name="description"]');
     if(metaDesc) metaDesc.setAttribute('content', dict['hero.text'] || '');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if(ogTitle) ogTitle.setAttribute('content',dict['meta.title'] || translations.en['meta.title']);
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if(ogDescription) ogDescription.setAttribute('content',dict['hero.text'] || '');
     document.querySelectorAll('[data-i18n]').forEach(el=>{
       const key = el.getAttribute('data-i18n');
       const value = dict[key] || translations.en[key];
@@ -1269,31 +1383,60 @@ h1,h2,h3{margin:0}
       const value = dict[key] || translations.en[key];
       if(typeof value === 'string') el.innerHTML = value;
     });
-    options.forEach(btn=> btn.classList.toggle('active', btn.dataset.lang === lang));
-    trigger.textContent = lang.toUpperCase();
-    try{ localStorage.setItem('orangelos-lang', lang);}catch(e){}
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{
+      const key=el.getAttribute('data-i18n-aria-label');
+      const value=dict[key] || translations.en[key];
+      if(typeof value === 'string') el.setAttribute('aria-label',value);
+    });
+    options.forEach(btn=>{
+      const active=btn.dataset.lang===activeLang;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-checked',String(active));
+    });
+    trigger.textContent = activeLang.toUpperCase();
+    updateNavToggleLabel(!!(nav && nav.classList.contains('open')));
+    try{ localStorage.setItem('orangelos-lang', activeLang);}catch(e){}
     closeMenu();
     updateMarketPair();
     updateCryptoMarketPair();
-    loadTradingView(lang);
+    loadTradingView(activeLang);
   }
-  function openMenu(){ menu.hidden = false; trigger.setAttribute('aria-expanded','true'); }
-  function closeMenu(){ menu.hidden = true; trigger.setAttribute('aria-expanded','false'); }
-  if(trigger){
+  if(trigger && menu){
     trigger.addEventListener('click', (e)=>{ e.stopPropagation(); menu.hidden ? openMenu() : closeMenu(); });
-    options.forEach(btn=> btn.addEventListener('click', ()=> setLanguage(btn.dataset.lang)));
+    trigger.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'){e.preventDefault();openMenu();options[0]?.focus();}
+      else if(e.key==='ArrowUp'){e.preventDefault();openMenu();options[options.length-1]?.focus();}
+      else if(e.key==='Escape' && !menu.hidden){e.preventDefault();closeMenu(true);}
+    });
+    options.forEach((btn,index)=>{
+      btn.addEventListener('click',()=>{
+        setLanguage(btn.dataset.lang);
+        trigger.focus();
+      });
+      btn.addEventListener('keydown',e=>{
+        if(e.key==='Escape'){e.preventDefault();closeMenu(true);return;}
+        let next=index;
+        if(e.key==='ArrowDown') next=(index+1)%options.length;
+        else if(e.key==='ArrowUp') next=(index-1+options.length)%options.length;
+        else if(e.key==='Home') next=0;
+        else if(e.key==='End') next=options.length-1;
+        else return;
+        e.preventDefault();
+        options[next]?.focus();
+      });
+    });
     document.addEventListener('click', (e)=>{ if(!menu.hidden && !menu.contains(e.target) && e.target !== trigger) closeMenu(); });
   }
   if(toggle && nav){
     toggle.addEventListener('click', ()=>{
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      updateNavToggleLabel(open);
     });
     nav.querySelectorAll('a').forEach(link=> link.addEventListener('click', ()=>{
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded','false');
-      toggle.setAttribute('aria-label','Open navigation');
+      updateNavToggleLabel(false);
     }));
   }
   const backTopFloat=document.getElementById('backTopFloat');
