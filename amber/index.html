@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ORANGELOS is developing blockchain-based infrastructure for crypto derivatives trading, digital asset management, and cross-border settlement.">
+  <meta name="theme-color" content="#090705">
+  <title>ORANGELOS | Digital Finance. Built for Global Markets.</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=20261207c">
+  <style>
+:root{--navy:#07182b;--navy-2:#0a2038;--navy-3:#102b47;--navy-4:#163653;--gold:#d8b978;--gold-2:#e8cf9d;--ivory:#f3f0e8;--paper:#faf9f5;--ink:#10243a;--muted:#66717e;--line:rgba(16,36,58,.15);--line-light:rgba(255,255,255,.14);--max:1660px;--gutter:clamp(22px,4.3vw,76px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--navy);color:#f4f5f6;font-family:Inter,Manrope,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wide-wrap{width:min(calc(100% - var(--gutter)*2),var(--max));margin-inline:auto}.site-header{height:94px;position:sticky;top:0;z-index:50;background:rgba(5,18,33,.96);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px)}.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:34px}.brand{display:flex;align-items:center;flex:0 0 188px}.brand img{width:178px;height:auto;display:block}.main-nav{display:flex;align-items:center;gap:clamp(14px,1.55vw,28px);margin-left:auto}.main-nav a{font-size:12px;letter-spacing:.025em;color:rgba(238,243,248,.75);transition:color .2s}.main-nav a:hover,.main-nav a.active{color:var(--gold-2)}.header-cta{display:inline-flex;align-items:center;gap:18px;padding:16px 19px;background:var(--gold);color:#0b1d30;font-size:10px;font-weight:800;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap;transition:background .2s,transform .2s}.header-cta:hover,.btn-gold:hover{background:var(--gold-2);transform:translateY(-2px)}.header-cta span,.btn span{font-size:15px}.menu-toggle{display:none}
+.hero{position:relative;overflow:hidden;min-height:690px;background:radial-gradient(ellipse at 78% 42%,rgba(23,64,98,.8),transparent 39%),linear-gradient(112deg,#061426 0%,#0a2038 56%,#0b2945 100%)}.hero-grid-bg{position:absolute;inset:0;opacity:.17;background-image:linear-gradient(rgba(180,205,225,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(180,205,225,.09) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,transparent 0%,#000 52%,#000 100%)}.hero-layout{position:relative;display:grid;grid-template-columns:minmax(480px,.9fr) minmax(560px,1.1fr);align-items:center;gap:20px;min-height:620px;padding-top:38px;padding-bottom:26px}.hero-copy{position:relative;z-index:2;padding:28px 0 18px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow i{display:block;width:32px;height:1px;background:var(--gold)}.hero-overline{margin:34px 0 12px;color:rgba(223,233,242,.57);font-size:11px;letter-spacing:.24em;font-weight:700}.hero h1{margin:0;max-width:760px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(60px,6.1vw,100px);line-height:.99;font-weight:400;letter-spacing:-.055em}.hero h1 em,.section h2 em,.section-heading-row h2 em{color:var(--gold-2);font-style:normal}.hero-intro{max-width:590px;margin:27px 0 0;color:rgba(229,237,244,.72);font-size:16px;line-height:1.85}.hero-actions{display:flex;gap:13px;margin-top:34px}.btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:26px;padding:0 23px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:all .2s}.btn-gold{background:var(--gold);color:#0a1d30}.btn-glass{border:1px solid rgba(230,238,246,.3);color:#fff;background:rgba(255,255,255,.025)}.btn-glass:hover{border-color:var(--gold);color:var(--gold-2)}.hero-principles{display:flex;align-items:center;gap:16px;margin-top:45px;color:rgba(225,234,242,.62);font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero-principles b{width:4px;height:4px;border-radius:50%;background:var(--gold)}.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}.visual-glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(194,158,93,.13),rgba(45,92,130,.12) 34%,transparent 70%);filter:blur(9px)}.network-svg{position:relative;z-index:1;width:min(100%,820px);height:auto;overflow:visible}.visual-label{position:absolute;z-index:2;display:flex;flex-direction:column;gap:8px;padding:15px 18px;background:rgba(5,20,36,.82);border:1px solid rgba(215,185,120,.35);box-shadow:0 16px 40px rgba(0,0,0,.18)}.visual-label span,.micro-label{color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.visual-label strong{font-family:Georgia,serif;font-size:17px;font-weight:400}.label-top{top:17%;right:1%}.label-bottom{bottom:17%;left:0}.visual-coordinate{position:absolute;right:0;bottom:7%;color:rgba(226,235,243,.48);font-size:8px;letter-spacing:.17em}.visual-coordinate i{display:inline-block;width:5px;height:5px;margin:0 7px 1px;border-radius:50%;background:var(--gold)}.hero-bottom{position:relative;z-index:2;display:flex;align-items:center;gap:22px;padding:0 0 27px;color:rgba(220,230,240,.48);font-size:8px;font-weight:800;letter-spacing:.18em}.hero-bottom-line{height:1px;flex:1;background:linear-gradient(90deg,rgba(216,185,120,.5),rgba(255,255,255,.04))}
+.ticker-band{background:#061323;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}.ticker-inner{min-height:68px;display:flex;align-items:center;gap:25px}.ticker-label{flex:0 0 auto;display:flex;align-items:center;gap:9px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.16em}.live-dot{width:6px;height:6px;border-radius:50%;background:#7ec7a2;box-shadow:0 0 0 4px rgba(126,199,162,.1)}.ticker-widget{position:absolute;left:150px;right:150px;top:12px;height:42px;z-index:3;min-width:0;overflow:hidden;background:#061323}.ticker-widget .tradingview-widget-container__widget{height:42px}.ticker-static{display:flex;align-items:center;gap:clamp(10px,2vw,32px);flex:1;min-width:0;padding-left:8px;color:rgba(238,243,248,.7);font-size:9px;font-weight:700;letter-spacing:.09em}.ticker-static span{white-space:nowrap}.ticker-static span:before{content:"";display:inline-block;width:4px;height:4px;margin:0 8px 2px 0;border-radius:50%;background:var(--gold)}.ticker-link{flex:0 0 auto;color:rgba(230,237,244,.7);font-size:10px;letter-spacing:.04em}.ticker-link:hover{color:var(--gold)}
+.section{padding:120px 0}.about-section{background:var(--ivory);color:var(--ink)}.about-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(65px,9vw,160px);align-items:center}.eyebrow-dark{color:#9a7b45}.eyebrow-dark i{background:#b9975d}.section h2,.section-heading-row h2{margin:22px 0 22px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,4.4vw,68px);line-height:1.06;font-weight:400;letter-spacing:-.045em}.about-section h2{max-width:650px}.lead{max-width:620px;color:#536171;font-size:16px;line-height:1.9}.text-link{display:inline-flex;align-items:center;gap:22px;margin-top:26px;color:#1a2d43;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;border-bottom:1px solid rgba(16,36,58,.25);padding-bottom:10px}.text-link span{font-size:15px;color:#a8874f}.about-feature{position:relative;overflow:hidden;min-height:430px;display:flex;align-items:flex-end;padding:48px;background:linear-gradient(140deg,#0c2742,#123958 65%,#0a2038);color:white}.about-feature:before{content:"";position:absolute;width:500px;height:500px;right:-150px;top:-210px;border:1px solid rgba(216,185,120,.25);border-radius:50%;box-shadow:0 0 0 40px rgba(216,185,120,.035),0 0 0 90px rgba(216,185,120,.025)}.feature-mark{position:absolute;top:38px;left:46px;color:rgba(229,204,151,.17);font-family:Georgia,serif;font-size:105px;letter-spacing:-.1em}.feature-mark span{color:var(--gold)}.feature-copy{position:relative;z-index:2;max-width:430px}.feature-copy h3{margin:13px 0 14px;font-family:Georgia,serif;font-size:48px;line-height:1.03;font-weight:400;letter-spacing:-.035em}.feature-copy p{max-width:410px;margin:0;color:rgba(236,241,246,.7);font-size:13px;line-height:1.85}.feature-lines{position:absolute;right:42px;bottom:44px;display:flex;gap:7px;align-items:flex-end;height:86px;opacity:.45}.feature-lines i{width:3px;background:var(--gold);height:var(--h,50%)}.feature-lines i:nth-child(1){--h:24%}.feature-lines i:nth-child(2){--h:44%}.feature-lines i:nth-child(3){--h:36%}.feature-lines i:nth-child(4){--h:70%}.feature-lines i:nth-child(5){--h:55%}.feature-lines i:nth-child(6){--h:85%}.feature-lines i:nth-child(7){--h:66%}
+.business-section{background:#081b2e;color:#f3f5f7}.section-heading-row{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;margin-bottom:48px}.section-heading-row h2{margin-bottom:0}.section-heading-row>p{max-width:470px;margin:0 0 6px;color:rgba(226,235,243,.65);font-size:14px;line-height:1.85}.business-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-light);border-left:1px solid var(--line-light)}.business-card{min-height:280px;padding:31px 32px 27px;border-right:1px solid var(--line-light);border-bottom:1px solid var(--line-light);background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,0));transition:background .25s,transform .25s}.business-card:hover{background:linear-gradient(145deg,rgba(216,185,120,.1),rgba(255,255,255,.015));transform:translateY(-3px)}.card-top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.17em}.card-top svg,.strategy-icon svg{width:39px;height:39px;stroke:var(--gold);stroke-width:1.3;fill:none;stroke-linecap:round;stroke-linejoin:round}.business-card h3{margin:28px 0 12px;font-family:Georgia,serif;font-size:25px;font-weight:400;letter-spacing:-.025em}.business-card p{max-width:370px;min-height:52px;margin:0;color:rgba(226,235,243,.62);font-size:12px;line-height:1.8}.business-card>a{display:inline-flex;align-items:center;gap:18px;margin-top:24px;color:var(--gold-2);font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.business-card>a span{font-size:15px}
+.crypto-section{position:relative;overflow:hidden;background:linear-gradient(115deg,#102d49,#0a2038 58%,#07182b);padding:110px 0}.crypto-section:before{content:"";position:absolute;right:-210px;top:-280px;width:760px;height:760px;border:1px solid rgba(216,185,120,.14);border-radius:50%;box-shadow:0 0 0 70px rgba(216,185,120,.025),0 0 0 140px rgba(216,185,120,.02)}.crypto-layout{position:relative;z-index:1;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(60px,10vw,180px);align-items:center}.crypto-copy h2{max-width:580px;margin:22px 0;font-family:Georgia,serif;font-size:clamp(44px,4.5vw,70px);line-height:1.04;font-weight:400;letter-spacing:-.045em}.crypto-copy>p{max-width:510px;color:rgba(229,237,244,.7);font-size:14px;line-height:1.9;margin:0 0 30px}.crypto-stack{border-top:1px solid var(--line-light)}.crypto-feature{display:grid;grid-template-columns:54px 1fr 26px;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid var(--line-light)}.feature-number{color:var(--gold);font-family:Georgia,serif;font-size:24px}.crypto-feature h3{margin:0 0 7px;font-family:Georgia,serif;font-size:23px;font-weight:400}.crypto-feature p{margin:0;color:rgba(226,235,243,.58);font-size:12px;line-height:1.7}.feature-arrow{color:var(--gold);font-size:19px}.crypto-orbit{position:absolute;right:5%;bottom:-340px;width:650px;height:650px;border:1px solid rgba(216,185,120,.1);border-radius:50%;pointer-events:none}
+.markets-section{background:#061526;color:#f4f5f6}.markets-heading{margin-bottom:42px}.market-panel{padding:28px;background:#0a1d31;border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 65px rgba(0,0,0,.16)}.market-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:22px}.market-panel-head h3,.feed-heading h3{margin:8px 0 7px;font-family:Georgia,serif;font-size:28px;font-weight:400}.market-panel-head p{margin:0;color:rgba(226,235,243,.58);font-size:12px}.market-panel-head>a,.feed-heading>a{color:var(--gold-2);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.chart-shell{position:relative;height:480px;overflow:hidden;background:#091a2c;border:1px solid rgba(255,255,255,.1)}.chart-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;color:rgba(225,234,242,.55);background:radial-gradient(ellipse at 50% 25%,rgba(36,80,117,.28),transparent 60%),#091a2c}.fallback-top,.fallback-foot{display:flex;justify-content:space-between;gap:15px;font-size:8px;letter-spacing:.14em}.fallback-top{color:var(--gold)}.chart-fallback svg{width:100%;height:72%;overflow:visible}.fallback-foot{color:rgba(225,234,242,.42);letter-spacing:.04em}.chart-widget{position:absolute;inset:0;z-index:2;width:100%;height:100%}.chart-widget .tradingview-widget-container__widget{height:100%;width:100%}.market-symbols{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:20px}.market-symbols>span{margin-right:8px;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.16em}.market-symbols>b{min-width:42px;padding:7px 10px;text-align:center;border:1px solid rgba(255,255,255,.14);color:rgba(240,244,248,.82);font-size:9px;letter-spacing:.08em}.market-symbols small{flex:1 1 100%;margin-top:3px;color:rgba(226,235,243,.42);font-size:9px}.derivatives-row{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:center;margin-top:58px;padding:40px 0 0;border-top:1px solid var(--line-light)}.derivatives-copy h3{margin:12px 0;font-family:Georgia,serif;font-size:40px;line-height:1.05;font-weight:400}.derivatives-copy p{max-width:440px;color:rgba(226,235,243,.62);font-size:12px;line-height:1.8}.text-link-light{color:#f0f3f6;border-color:rgba(255,255,255,.22)}.derivatives-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.derivatives-cards a{position:relative;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:18px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.025);transition:background .2s,border .2s}.derivatives-cards a:hover{background:rgba(216,185,120,.08);border-color:rgba(216,185,120,.5)}.derivatives-cards span{color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.15em}.derivatives-cards strong{font-family:Georgia,serif;font-size:18px;font-weight:400}.derivatives-cards i{position:absolute;right:17px;top:15px;color:var(--gold);font-style:normal}
+.news-section{background:var(--ivory);color:var(--ink)}.news-section .section-heading-row>p{color:#5f6b79}.news-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:35px;align-items:stretch}.news-themes{display:flex;flex-direction:column;border-top:1px solid var(--line)}.news-themes article{padding:25px 0;border-bottom:1px solid var(--line)}.news-themes article>span{color:#a48650;font-size:8px;font-weight:800;letter-spacing:.16em}.news-themes h3{margin:9px 0 6px;font-family:Georgia,serif;font-size:23px;font-weight:400}.news-themes p{margin:0;color:#687381;font-size:12px;line-height:1.75}.news-feed-card{padding:25px;background:#0a1d31;color:#f4f5f6;min-height:540px}.feed-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.13)}.feed-heading h3{font-size:25px}.news-widget{position:relative;height:455px;overflow:hidden}.news-placeholder{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;padding:19px 20px;background:radial-gradient(ellipse at 80% 5%,rgba(216,185,120,.08),transparent 48%),#0a1d31}.placeholder-status{display:flex;align-items:center;gap:9px;padding-bottom:15px;color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.14em;border-bottom:1px solid rgba(255,255,255,.12)}.placeholder-story{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}.placeholder-story span{color:rgba(216,185,120,.75);font-size:7px;font-weight:800;letter-spacing:.15em}.placeholder-story strong{font-family:Georgia,serif;font-size:18px;font-weight:400}.placeholder-story p{margin:0;color:rgba(226,235,243,.48);font-size:10px;line-height:1.6}.placeholder-foot{margin-top:auto;color:rgba(226,235,243,.36);font-size:8px}.news-widget .tradingview-widget-container__widget{position:relative;z-index:2;height:100%;background:transparent}.news-fallback{margin-top:8px;color:rgba(226,235,243,.35);font-size:9px}
+.strategy-section{background:#0a2038;color:#f4f5f6}.strategy-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-light);border-left:1px solid var(--line-light)}.strategy-card{position:relative;min-height:360px;padding:34px;border-right:1px solid var(--line-light);border-bottom:1px solid var(--line-light);background:linear-gradient(150deg,rgba(255,255,255,.035),rgba(255,255,255,0))}.strategy-index{position:absolute;right:28px;top:24px;color:rgba(216,185,120,.45);font-family:Georgia,serif;font-size:31px}.strategy-icon{height:90px;display:flex;align-items:center;margin-bottom:30px}.strategy-icon svg{width:58px;height:58px;stroke-width:1.15}.strategy-card h3{margin:11px 0 14px;font-family:Georgia,serif;font-size:28px;font-weight:400}.strategy-card p{max-width:380px;color:rgba(226,235,243,.62);font-size:12px;line-height:1.85}
+.company-section{background:var(--ivory);color:var(--ink)}.company-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(60px,8vw,140px);align-items:start}.company-copy h2{margin:22px 0}.company-copy>p{max-width:460px;color:#5f6b79;font-size:14px;line-height:1.85}.btn-navy{margin-top:23px;background:#0a2038;color:#fff}.btn-navy:hover{background:#173a5a;transform:translateY(-2px)}.company-facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}.fact{min-height:110px;padding:21px 22px 18px 0;border-bottom:1px solid var(--line)}.fact:nth-child(odd){margin-right:25px}.fact span{display:block;color:#7c8792;font-size:8px;font-weight:800;letter-spacing:.14em;line-height:1.5}.fact strong{display:block;margin-top:9px;color:#14283e;font-family:Georgia,serif;font-size:17px;font-weight:400;line-height:1.45}
+.careers-section{padding:65px 0;background:linear-gradient(105deg,#132f4a,#0b2037);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}.careers-inner{display:flex;justify-content:space-between;align-items:center;gap:40px}.careers-inner h2{margin:12px 0 8px;font-family:Georgia,serif;font-size:42px;font-weight:400}.careers-inner p{max-width:670px;margin:0;color:rgba(226,235,243,.62);font-size:12px;line-height:1.8}
+.contact-section{background:#061526;color:#f4f5f6}.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.contact-card{min-height:245px;padding:27px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border .2s,transform .2s}.contact-card:hover{border-color:rgba(216,185,120,.55);transform:translateY(-3px)}.contact-card>span{color:var(--gold);font-size:8px;font-weight:800;letter-spacing:.15em}.contact-card h3{margin:25px 0 10px;font-family:Georgia,serif;font-size:26px;font-weight:400}.contact-card p{min-height:44px;margin:0 0 19px;color:rgba(226,235,243,.6);font-size:12px;line-height:1.7}.contact-card>a{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--gold-2);font-size:10px;font-weight:700;overflow-wrap:anywhere}.contact-card>a b{font-size:15px;font-weight:400}.contact-card-cta{background:linear-gradient(145deg,rgba(216,185,120,.1),rgba(255,255,255,.02))}
+.site-footer{background:#04101d;color:rgba(225,234,242,.55)}.footer-top{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:30px;border-bottom:1px solid rgba(255,255,255,.1)}.footer-brand img{display:block;width:145px;height:auto}.footer-nav{display:flex;gap:24px;flex-wrap:wrap}.footer-nav a,.back-top{font-size:9px;color:rgba(225,234,242,.62)}.footer-nav a:hover,.back-top:hover{color:var(--gold)}.footer-bottom{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;padding:28px 0 32px}.footer-bottom>div{display:flex;flex-direction:column;gap:6px}.footer-bottom strong{color:#f1f4f7;font-size:11px;letter-spacing:.12em}.footer-bottom span{font-size:9px}.footer-bottom p{max-width:760px;margin:0 0 0 auto;font-size:9px;line-height:1.75;text-align:right}.footer-bottom small{grid-column:1/-1;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:8px;letter-spacing:.04em}
+@media(max-width:1320px){.main-nav{gap:13px}.main-nav a{font-size:11px}.header-inner{gap:20px}.brand{flex-basis:160px}.brand img{width:155px}.header-cta{padding:14px 15px;font-size:9px}.hero-layout{grid-template-columns:minmax(420px,.9fr) minmax(450px,1.1fr)}.hero h1{font-size:clamp(58px,6vw,84px)}}
+@media(max-width:1080px){.main-nav{gap:10px}.main-nav a{font-size:10px}.header-cta{display:none}.hero-layout{grid-template-columns:1fr 1fr}.hero h1{font-size:clamp(54px,6.5vw,76px)}.hero-visual{min-height:470px}.section{padding:90px 0}.about-layout,.crypto-layout{gap:55px}.section-heading-row{gap:35px}.business-card{padding:25px;min-height:290px}.derivatives-row{gap:35px}.company-layout{gap:55px}}
+@media(max-width:760px){:root{--gutter:20px}.site-header{height:76px}.header-inner{gap:15px}.brand{flex-basis:auto}.brand img{width:143px}.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;width:42px;height:42px;border:1px solid rgba(255,255,255,.18);background:transparent;padding:10px}.menu-toggle span{display:block;width:100%;height:1px;background:#f1f4f7}.main-nav{display:none;position:absolute;top:76px;left:0;right:0;padding:22px var(--gutter) 27px;flex-direction:column;align-items:flex-start;gap:19px;background:#061526;border-bottom:1px solid rgba(255,255,255,.13)}.main-nav.open{display:flex}.main-nav a{font-size:13px}.hero{min-height:auto}.hero-layout{grid-template-columns:1fr;min-height:0;padding-top:70px;padding-bottom:8px}.hero-copy{padding:0}.hero h1{font-size:clamp(50px,11vw,74px)}.hero-intro{font-size:14px}.hero-visual{min-height:360px;margin-top:15px}.network-svg{width:100%;max-width:580px}.label-top{right:0;top:11%}.label-bottom{left:0;bottom:11%}.visual-label{padding:11px 13px}.visual-label strong{font-size:14px}.visual-coordinate{bottom:2%;font-size:7px}.hero-principles{flex-wrap:wrap;gap:10px;margin-top:30px;font-size:8px}.hero-bottom{padding-bottom:20px;font-size:7px;gap:10px}.ticker-inner{min-height:58px;gap:12px}.ticker-label{font-size:8px}.ticker-link{display:none}.ticker-widget{left:120px;right:12px;top:8px;height:38px}.ticker-static{gap:10px;font-size:7px}.ticker-static span:nth-child(n+4){display:none}.section{padding:76px 0}.about-layout,.crypto-layout,.company-layout,.news-layout{grid-template-columns:1fr;gap:38px}.about-feature{min-height:370px;padding:30px}.feature-copy h3{font-size:40px}.section-heading-row{display:block;margin-bottom:34px}.section-heading-row>p{margin-top:22px;font-size:13px}.section h2,.section-heading-row h2{font-size:clamp(39px,9vw,55px)}.business-grid{grid-template-columns:1fr 1fr}.business-card{min-height:270px;padding:21px}.business-card h3{font-size:22px;margin-top:23px}.business-card p{font-size:11px}.crypto-section{padding:78px 0}.crypto-copy h2{font-size:clamp(42px,9vw,58px)}.crypto-stack{margin-top:0}.market-panel{padding:16px}.market-panel-head{display:block}.market-panel-head>a{display:inline-block;margin-top:15px}.market-panel-head h3{font-size:24px}.chart-shell{height:390px}.fallback-top,.fallback-foot{font-size:7px}.market-symbols{gap:7px}.market-symbols>span{flex-basis:100%}.market-symbols small{font-size:8px}.derivatives-row{grid-template-columns:1fr;gap:25px;margin-top:42px}.derivatives-cards{gap:8px}.derivatives-cards a{min-height:100px;padding:14px}.derivatives-cards strong{font-size:16px}.news-feed-card{padding:18px;min-height:500px}.news-widget{height:420px}.strategy-grid{grid-template-columns:1fr}.strategy-card{min-height:290px;padding:28px}.strategy-icon{height:65px;margin-bottom:22px}.company-facts{grid-template-columns:1fr 1fr}.fact{min-height:112px}.fact:nth-child(odd){margin-right:15px}.fact strong{font-size:15px}.careers-inner{align-items:flex-start;flex-direction:column}.careers-inner h2{font-size:37px}.contact-grid{grid-template-columns:1fr}.contact-card{min-height:210px}.footer-top{padding:25px 0;align-items:flex-start;flex-direction:column}.footer-nav{gap:16px}.footer-bottom{grid-template-columns:1fr}.footer-bottom p{text-align:left;margin:0}.footer-bottom small{grid-column:auto}}
+@media(max-width:430px){.business-grid{grid-template-columns:1fr}.business-card{min-height:240px}.business-card p{min-height:0}.hero-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.hero-principles{gap:8px}.hero-bottom span:last-child{display:none}.hero-bottom-line{min-width:25px}.company-facts{grid-template-columns:1fr}.fact:nth-child(odd){margin-right:0}.derivatives-cards{grid-template-columns:1fr}.derivatives-cards a{min-height:86px}.market-symbols>b{min-width:36px}}
+
+
+/* Always-visible cryptocurrency identity marks for the static market fallback. */
+.ticker-static{gap:clamp(10px,1.65vw,26px)}
+.ticker-static span:before{display:none;content:none}
+.ticker-coin{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.ticker-coin .coin-logo{width:20px;height:20px;flex:0 0 20px;display:block}
+.ticker-coin strong{color:rgba(244,247,250,.9);font-size:9px;letter-spacing:.07em}
+.ticker-coin small{color:rgba(226,235,243,.46);font-size:8px;letter-spacing:.02em}
+.market-symbols{gap:10px}
+.market-symbols .coin-chip{min-height:43px;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.025);color:rgba(240,244,248,.88);text-decoration:none;appearance:none;-webkit-appearance:none;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.market-symbols .coin-chip:hover{border-color:rgba(216,185,120,.7);background:rgba(216,185,120,.07);transform:translateY(-1px)}
+.market-symbols .coin-chip[aria-pressed="true"]{border-color:var(--gold-2);background:rgba(216,185,120,.12);box-shadow:inset 0 0 0 1px rgba(216,185,120,.12)}
+.market-symbols .coin-chip:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.market-symbols .coin-chip .coin-logo{display:block;width:25px;height:25px;flex:0 0 25px}
+.market-symbols .coin-chip strong{font-size:10px;letter-spacing:.08em}
+.market-symbols .coin-chip em{color:rgba(226,235,243,.48);font-size:9px;font-style:normal;letter-spacing:.02em}
+@media(max-width:760px){.market-symbols .coin-chip{flex:1 1 calc(50% - 8px);min-width:0}.market-symbols .coin-chip em{font-size:8px}.ticker-coin small{display:none}}
+
+
+/* ORANGELOS visual refinement — responsive navigation, language menu, page rhythm and motion */
+:root{--gutter:clamp(20px,4.2vw,72px);--gold:#d8b978;--gold-2:#ead3a5;--navy:#07182b;--navy-2:#0a2038}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{max-width:100%}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+section[id]{scroll-margin-top:96px}
+.wide-wrap{width:min(calc(100% - var(--gutter)*2),var(--max));margin-inline:auto}
+.site-header{height:86px;position:sticky;top:0;z-index:1000;overflow:visible;background:rgba(4,15,28,.96);border-bottom:1px solid rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.header-inner{position:relative;height:100%;display:flex;align-items:center;gap:clamp(12px,1.25vw,22px);width:min(calc(100% - 48px),1660px);margin-inline:auto}
+.brand{flex:0 0 142px;display:flex;align-items:center;justify-content:flex-start;overflow:visible}
+.brand img{display:block;width:142px;height:auto;max-height:78px;object-fit:contain}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1vw,18px);margin-left:auto;flex:0 1 auto;white-space:nowrap}
+.main-nav a{font-size:10px;letter-spacing:.065em;color:rgba(238,243,248,.76);white-space:nowrap;transition:color .2s ease}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-2)}
+.header-cta{display:inline-flex;flex:0 0 auto;align-items:center;gap:12px;margin-left:3px;padding:13px 15px;background:var(--gold);color:#0b1d30;font-size:9px;font-weight:800;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;transition:background .2s ease,transform .2s ease}
+.header-cta:hover{background:var(--gold-2);transform:translateY(-1px)}
+.menu-toggle{display:none}
+.language-switch{position:relative;z-index:1100;flex:0 0 auto;margin-left:4px}
+.language-trigger{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:76px;min-height:42px;padding:0 13px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.1);color:#f5f4ef;font-family:inherit;font-size:11px;line-height:1;font-weight:700;letter-spacing:.045em;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.language-trigger:hover,.language-trigger[aria-expanded="true"]{background:rgba(255,255,255,.17);border-color:rgba(216,185,120,.55)}
+.language-trigger>svg:first-child{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5}
+.language-trigger .language-chevron{width:10px;height:7px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .2s ease}
+.language-trigger[aria-expanded="true"] .language-chevron{transform:rotate(180deg)}
+.language-code{min-width:18px;text-align:center}
+.language-menu{position:absolute;top:calc(100% + 11px);right:0;width:268px;max-height:min(68vh,470px);overflow-y:auto;overscroll-behavior:contain;padding:8px;background:#f5f3ed;color:#0b1b2a;border:1px solid rgba(216,185,120,.42);border-radius:13px;box-shadow:0 22px 60px rgba(0,0,0,.38);scrollbar-width:thin;scrollbar-color:#b7aa8d #ece9e1}
+.language-menu[hidden]{display:none}
+.language-menu::-webkit-scrollbar{width:7px}
+.language-menu::-webkit-scrollbar-track{background:#ece9e1;border-radius:8px}
+.language-menu::-webkit-scrollbar-thumb{background:#b7aa8d;border-radius:8px}
+.language-option{width:100%;min-height:39px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border:0;border-radius:7px;background:transparent;color:#152334;text-align:left;font-family:inherit;font-size:13px;line-height:1.25;font-weight:500;cursor:pointer;transition:background .16s ease,color .16s ease}
+.language-option:hover:not(:disabled){background:#e9e5da}
+.language-option.active{background:#172535;color:#fff}
+.language-check{opacity:0;color:var(--gold-2);font-weight:800}
+.language-option.active .language-check{opacity:1}
+.language-option.is-coming-soon{color:#66717e;cursor:not-allowed}
+.language-status{font-size:9px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#8a8e91;white-space:nowrap}
+.language-option.active .language-status{color:#e6cf9f}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:680px;background-color:#01060d;background-image:linear-gradient(90deg,rgba(1,7,14,.9) 0%,rgba(1,7,14,.69) 34%,rgba(1,7,14,.22) 68%,rgba(1,7,14,.13) 100%),linear-gradient(180deg,rgba(1,5,10,.16) 0%,rgba(1,5,10,.02) 45%,rgba(1,5,10,.62) 100%),url("../assets/earth-hero.webp");background-size:cover,cover,100% auto;background-position:center,center,center bottom;background-repeat:no-repeat}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(216,185,120,.42),transparent);pointer-events:none}
+.hero-grid-bg,.hero-visual{display:none!important}
+.hero-layout{position:relative;z-index:1;display:block;min-height:590px;padding-top:clamp(54px,7.5vh,82px);padding-bottom:12px}
+.hero-copy{max-width:940px;padding:20px 0 14px}
+.hero .eyebrow{margin-bottom:18px}
+.hero-overline{margin:18px 0 10px;color:rgba(223,233,242,.62);font-size:10px;letter-spacing:.23em;font-weight:700}
+.hero h1{max-width:930px;font-size:clamp(54px,5.2vw,88px);line-height:1.025;letter-spacing:-.052em;text-wrap:balance}
+.hero-intro{max-width:630px;margin-top:24px;font-size:15px;line-height:1.8;color:rgba(235,240,245,.82);text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.hero-actions{gap:12px;margin-top:29px}
+.hero-actions .btn{min-height:52px;padding:0 22px}
+.hero-principles{gap:15px;margin-top:35px;font-size:9px;letter-spacing:.14em}
+.hero-bottom{gap:18px;padding-bottom:23px;font-size:8px}
+.ticker-band{position:relative;z-index:2;min-height:68px;background:#061323;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.ticker-inner{position:relative;min-height:68px;display:flex;align-items:center;gap:18px}
+.ticker-label,.ticker-link{position:relative;z-index:3;flex:0 0 auto}
+.ticker-widget{position:absolute;left:145px;right:145px;top:12px;height:42px;z-index:1}
+.ticker-static{position:relative;z-index:1}
+.ticker-link{margin-left:auto}
+.section{padding:clamp(78px,8vw,116px) 0}
+.section-heading-row{gap:clamp(28px,5vw,76px);margin-bottom:42px}
+.section h2,.section-heading-row h2{font-size:clamp(34px,4vw,58px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.section-heading-row>p{max-width:470px;font-size:14px;line-height:1.85}
+.about-layout{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(36px,7vw,112px)}
+.about-feature{border:1px solid rgba(255,255,255,.09);border-radius:9px;min-height:410px;padding:clamp(26px,3.5vw,48px)}
+.about-feature h3{font-size:clamp(30px,3.1vw,46px);line-height:1.1}
+.about-feature p{max-width:440px;line-height:1.8}
+.business-grid{gap:14px;border:0}
+.business-card{min-height:275px;padding:28px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:background .25s,border-color .25s,transform .25s}
+.business-card:hover{border-color:rgba(216,185,120,.48);background:linear-gradient(145deg,rgba(216,185,120,.09),rgba(255,255,255,.018));transform:translateY(-4px)}
+.business-card h3{font-size:21px;line-height:1.25}
+.business-card p{line-height:1.8}
+.crypto-section{padding:clamp(78px,8vw,116px) 0}
+.crypto-layout{gap:clamp(36px,7vw,112px)}
+.crypto-copy h2{font-size:clamp(34px,4vw,56px);line-height:1.1}
+.crypto-copy>p{max-width:520px;line-height:1.85}
+.crypto-feature{grid-template-columns:48px 1fr 24px;padding:25px 0;gap:18px}
+.crypto-feature h3{font-size:19px}
+.crypto-feature p{line-height:1.75}
+.market-panel{padding:clamp(18px,2.5vw,30px);border-radius:9px}
+.market-panel-head{align-items:center}
+.market-panel-head h3{font-size:22px}
+.chart-shell{height:clamp(340px,34vw,470px);border-radius:7px}
+.derivatives-row{gap:clamp(28px,5vw,70px)}
+.derivatives-cards a{border-radius:6px}
+.news-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:22px}
+.news-feed-card{border:1px solid rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+.news-themes article{padding:24px 0}
+.strategy-grid{gap:14px;border:0}
+.strategy-card{min-height:340px;padding:30px;border:1px solid rgba(255,255,255,.13);border-radius:8px;background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .25s,transform .25s}
+.strategy-card:hover{border-color:rgba(216,185,120,.45);transform:translateY(-3px)}
+.company-layout{gap:clamp(34px,7vw,108px)}
+.company-facts{column-gap:28px}
+.fact{padding:20px 10px 18px 0}
+.careers-section{padding:clamp(48px,5vw,72px) 0}
+.contact-grid{gap:14px}
+.contact-card{border-radius:8px;padding:28px;transition:border-color .22s,transform .22s,background .22s}
+.contact-card:hover{border-color:rgba(216,185,120,.48);transform:translateY(-3px);background:linear-gradient(145deg,rgba(216,185,120,.07),rgba(255,255,255,.015))}
+.site-footer{border-top:1px solid rgba(255,255,255,.08)}
+.footer-top{min-height:110px}
+.footer-nav{gap:clamp(14px,2vw,28px)}
+.footer-bottom{line-height:1.7}
+.scroll-reveal{opacity:1;transform:none}
+.js-reveal .scroll-reveal{opacity:0;transform:translate3d(0,24px,0);transition:opacity .68s ease,transform .68s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.js-reveal .scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js-reveal .scroll-reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:1320px){
+ .site-header{height:82px}.header-inner{width:calc(100% - 38px);gap:12px}
+ .brand{flex-basis:122px}.brand img{width:122px;max-height:72px}
+ .main-nav{gap:9px}.main-nav a{font-size:9px;letter-spacing:.04em}
+ .header-cta{padding:11px 12px;font-size:8px;gap:8px}
+ .language-trigger{min-width:68px;padding:0 10px}
+}
+@media(max-width:1080px){
+ .site-header{height:78px}.header-inner{width:calc(100% - 32px);gap:12px}
+ .brand{flex-basis:116px}.brand img{width:116px;max-height:68px}
+ .main-nav{display:none;position:absolute;top:100%;left:-16px;right:-16px;margin:0;padding:22px 28px 27px;flex-direction:column;align-items:flex-start;gap:18px;background:#061526;border-bottom:1px solid rgba(255,255,255,.13);box-shadow:0 18px 30px rgba(0,0,0,.24)}
+ .main-nav.open{display:flex}.main-nav a{font-size:13px}.header-cta{display:none}
+ .language-switch{margin-left:auto;order:2}
+ .menu-toggle{display:flex;order:3;flex:0 0 42px;flex-direction:column;justify-content:center;gap:6px;width:42px;height:42px;padding:10px;border:1px solid rgba(255,255,255,.18);border-radius:50%;background:transparent}
+ .menu-toggle span{display:block;width:100%;height:1px;background:#f1f4f7}
+ .hero{min-height:640px;background-size:cover,cover,100% auto}
+ .hero-layout{min-height:555px;padding-top:58px}.hero-copy{max-width:780px}
+ .hero h1{font-size:clamp(50px,6.8vw,74px)}
+ .ticker-widget{left:128px;right:128px}
+ .about-layout,.crypto-layout,.company-layout{gap:34px}
+}
+@media(max-width:760px){
+ :root{--gutter:22px}
+ .site-header{height:72px}.header-inner{width:calc(100% - 28px);gap:10px}
+ .brand{flex-basis:108px}.brand img{width:108px;max-height:64px}
+ .language-trigger{min-height:40px;min-width:66px;padding:0 10px;gap:7px}
+ .language-menu{top:calc(100% + 9px);width:min(280px,calc(100vw - 24px));max-height:min(70vh,490px)}
+ .menu-toggle{width:40px;height:40px;flex-basis:40px}
+ .main-nav{left:-14px;right:-14px;padding:20px 22px 24px}
+ .hero{min-height:620px;background-size:cover,cover,auto 58%;background-position:center,center,58% bottom}
+ .hero-layout{min-height:545px;padding-top:54px;padding-bottom:6px}
+ .hero-copy{max-width:100%;padding:10px 0}
+ .hero .eyebrow{font-size:9px;letter-spacing:.16em}
+ .hero-overline{margin-top:17px;font-size:9px}
+ .hero h1{max-width:600px;font-size:clamp(43px,9.4vw,66px);line-height:1.04}
+ .hero-intro{max-width:480px;font-size:14px;line-height:1.75}
+ .hero-actions{flex-direction:row;flex-wrap:wrap;gap:10px}
+ .hero-actions .btn{min-height:48px;padding:0 16px;font-size:9px}
+ .hero-principles{flex-wrap:wrap;gap:9px;margin-top:26px;font-size:7px;letter-spacing:.09em}
+ .hero-bottom{padding-bottom:17px;font-size:7px;gap:9px}
+ .ticker-inner{min-height:60px;gap:10px}.ticker-label{font-size:8px;letter-spacing:.08em}
+ .ticker-widget{left:112px;right:8px;top:10px;height:38px}.ticker-link{display:none}
+ .section{padding:76px 0}.section-heading-row{display:block;margin-bottom:30px}
+ .section-heading-row>p{margin-top:18px;font-size:13px}
+ .section h2,.section-heading-row h2{font-size:clamp(32px,8vw,44px)}
+ .about-layout,.crypto-layout,.company-layout,.news-layout{grid-template-columns:1fr;gap:28px}
+ .about-feature{min-height:340px;padding:28px}
+ .business-grid,.strategy-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .business-card{min-height:255px;padding:20px}.business-card h3{font-size:18px}.business-card p{font-size:12px}
+ .crypto-section{padding:76px 0}.crypto-feature{grid-template-columns:36px 1fr 20px;gap:12px;padding:19px 0}
+ .market-panel{padding:14px}.market-panel-head{display:block}.market-panel-head>a{display:inline-block;margin-top:12px}
+ .chart-shell{height:350px}.derivatives-row{grid-template-columns:1fr;gap:25px;margin-top:36px}
+ .derivatives-cards{grid-template-columns:1fr 1fr;gap:8px}
+ .news-feed-card{min-height:480px;padding:16px}.strategy-card{min-height:290px;padding:20px}
+ .company-facts{grid-template-columns:1fr 1fr;gap:0 14px}
+ .fact{min-height:100px;padding:16px 6px 14px 0}
+ .contact-grid{grid-template-columns:1fr 1fr;gap:10px}.contact-card{min-height:220px;padding:20px}
+ .footer-top{padding:24px 0;align-items:flex-start;flex-direction:column}
+}
+@media(max-width:480px){
+ .hero{min-height:610px;background-size:cover,cover,auto 53%;background-position:center,center,55% bottom}
+ .hero-layout{min-height:530px;padding-top:46px}.hero h1{font-size:clamp(41px,10.5vw,52px)}
+ .hero-actions{flex-direction:column;align-items:stretch}.hero-actions .btn{justify-content:space-between}
+ .business-grid,.strategy-grid,.contact-grid{grid-template-columns:1fr}
+ .business-card{min-height:225px}.strategy-card{min-height:260px}
+ .company-facts{grid-template-columns:1fr}.fact{min-height:88px}
+ .chart-shell{height:310px}.derivatives-cards{grid-template-columns:1fr}
+ .ticker-widget{left:104px;right:2px}
+}
+
+
+/* Final hero and market terminal corrections */
+.hero{
+  background-size:cover,cover,cover!important;
+  background-position:center,center,center 58%!important;
+  background-repeat:no-repeat!important;
+}
+.market-symbols{
+  display:flex;align-items:stretch;flex-wrap:wrap;gap:10px;margin-top:20px;
+}
+.market-symbols>span{
+  flex:0 0 100%;margin:0 0 2px;
+}
+.market-symbols .coin-chip{
+  flex:0 1 auto;min-width:122px;min-height:48px;justify-content:flex-start;
+  padding:9px 12px;border-radius:5px;gap:9px;
+}
+.market-symbols .coin-chip strong{font-size:10px}
+.market-symbols .coin-chip em{white-space:nowrap;font-size:9px}
+.market-symbols .coin-chip:after{
+  content:"↗";margin-left:auto;color:rgba(226,235,243,.45);font-size:11px;
+  transition:color .2s ease,transform .2s ease;
+}
+.market-symbols .coin-chip:hover:after{color:var(--gold-2);transform:translate(2px,-2px)}
+.market-symbols small{flex:1 1 100%;margin:3px 0 0;line-height:1.6}
+@media(max-width:1080px){
+  .market-symbols .coin-chip{flex:1 1 calc(25% - 10px);min-width:0}
+}
+@media(max-width:760px){
+  .hero{background-size:cover,cover,cover!important;background-position:center,center,center 60%!important}
+  .market-symbols .coin-chip{flex:1 1 calc(50% - 6px);min-width:0}
+}
+@media(max-width:480px){
+  .hero{background-size:cover,cover,cover!important;background-position:center,center,center 62%!important}
+  .market-symbols .coin-chip{flex:1 1 calc(50% - 5px);padding:9px 10px}
+  .market-symbols .coin-chip em{font-size:8px}
+}
+
+
+/* Hero crop tuned for the high-resolution NASA ISS sunrise photograph */
+.hero{
+  background-size:cover,cover,cover!important;
+  background-position:center,center,center bottom!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:760px){
+  .hero{background-size:cover,cover,cover!important;background-position:center,center,center 10%!important}
+}
+@media(max-width:480px){
+  .hero{background-size:cover,cover,cover!important;background-position:center,center,center 12%!important}
+}
+
+
+/* ORANGELOS refinement: readable company facts and a cinematic animated hero */
+.company-facts .fact{min-width:0}
+.company-facts .fact strong{
+  display:block;
+  max-width:100%;
+  font-family:Inter,Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Hiragino Kaku Gothic ProN","Malgun Gothic",Arial,sans-serif!important;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:0;
+  line-height:1.65;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.company-facts .fact:nth-child(3) strong{font-weight:600;letter-spacing:.015em}
+.company-facts .fact:nth-child(8) strong{max-width:100%;line-height:1.6}
+
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#020812!important;
+  background-image:none!important;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-4%;
+  z-index:0;
+  background-image:url("../assets/canyon-hero.webp?v=20261207c");
+  background-size:cover;
+  background-position:center 50%;
+  background-repeat:no-repeat;
+  transform:scale(1.04);
+  transform-origin:55% 48%;
+  animation:orangelos-earth-drift 42s cubic-bezier(.45,0,.55,1) infinite alternate;
+  will-change:transform;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(1,7,14,.91) 0%,rgba(1,7,14,.68) 34%,rgba(1,7,14,.2) 69%,rgba(1,7,14,.1) 100%),
+    linear-gradient(180deg,rgba(1,5,10,.22) 0%,rgba(1,5,10,.02) 43%,rgba(1,5,10,.62) 100%),
+    radial-gradient(ellipse at 69% 38%,rgba(255,190,112,.18),transparent 42%),
+    linear-gradient(180deg,transparent calc(100% - 1px),rgba(216,185,120,.34) calc(100% - 1px));
+  background-size:100% 100%,100% 100%,180% 180%,100% 100%;
+  background-position:center,center,38% 48%,center;
+  animation:orangelos-atmosphere 26s ease-in-out infinite alternate;
+}
+.hero-grid-bg{
+  display:block!important;
+  position:absolute;
+  inset:0;
+  z-index:2;
+  opacity:.27;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(238,246,255,.55) 0 1px,transparent 1.7px),
+    radial-gradient(circle,rgba(216,185,120,.55) 0 1px,transparent 1.8px),
+    linear-gradient(rgba(180,205,225,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(180,205,225,.035) 1px,transparent 1px);
+  background-size:190px 190px,260px 260px,88px 88px,88px 88px;
+  background-position:0 0,80px 30px,0 0,0 0;
+  mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
+  animation:orangelos-star-drift 72s linear infinite;
+}
+.hero-layout,.hero-bottom{position:relative;z-index:3}
+.hero-copy{position:relative;z-index:3}
+@keyframes orangelos-earth-drift{
+  0%{transform:scale(1.035) translate3d(0,0,0)}
+  100%{transform:scale(1.12) translate3d(-1.1%,.8%,0)}
+}
+@keyframes orangelos-atmosphere{
+  0%{background-position:center,center,34% 42%,center;filter:brightness(.96)}
+  100%{background-position:center,center,72% 58%,center;filter:brightness(1.08)}
+}
+@keyframes orangelos-star-drift{
+  from{background-position:0 0,80px 30px,0 0,0 0}
+  to{background-position:190px 120px,-180px 190px,88px 88px,88px 88px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,.hero-grid-bg{animation:none!important}
+}
+@media(max-width:760px){
+  .company-facts .fact strong{font-size:14px;line-height:1.6}
+  .hero::before{background-position:center 48%;animation-duration:52s}
+}
+
+
+/* Final company-profile refinement: clearer labels, stronger values, and warmer panels */
+.company-section{
+  background:linear-gradient(135deg,#f6f3eb 0%,#eeebe3 100%);
+}
+.company-facts{
+  gap:12px!important;
+  border-top:0!important;
+}
+.company-facts .fact{
+  min-width:0;
+  min-height:120px!important;
+  margin-right:0!important;
+  padding:20px 18px 18px!important;
+  background:rgba(255,255,255,.56);
+  border:1px solid rgba(16,36,58,.12);
+  border-radius:5px;
+}
+.company-facts .fact span{
+  color:#65717e;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.14em;
+  line-height:1.55;
+}
+.company-facts .fact strong{
+  color:#10243a;
+  font-weight:700!important;
+  font-size:15px;
+  line-height:1.55;
+}
+.company-facts .fact:nth-child(3) strong{font-weight:750!important}
+.company-facts .fact:nth-child(8) strong{font-size:14px;line-height:1.55}
+@media(max-width:760px){
+  .company-facts{gap:10px!important}
+  .company-facts .fact{min-height:0!important;padding:17px!important}
+  .company-facts .fact strong{font-size:14px}
+}
+
+
+/* Refine the Secretary of State identifier for clear, intentional reading */
+.company-facts .fact:nth-child(3) .file-number{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:11px;
+  color:#10243a;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  white-space:nowrap;
+}
+.company-facts .file-number-prefix{
+  display:inline-flex;
+  flex:0 0 27px;
+  width:27px;
+  height:27px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(170,130,61,.28);
+  border-radius:4px;
+  background:rgba(216,185,120,.16);
+  color:#26384a;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.04em;
+}
+.company-facts .file-number-digits{
+  display:inline-block;
+  color:#10243a;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.075em;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+@media(max-width:760px){
+  .company-facts .fact:nth-child(3) .file-number{gap:8px;font-size:15px}
+  .company-facts .file-number-digits{font-size:14px;letter-spacing:.06em}
+}
+
+
+/* Compact, geometric brand lockup inspired by the supplied reference */
+.brand{
+  flex:0 0 170px!important;
+  min-width:170px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+.brand img{
+  display:block;
+  width:164px!important;
+  height:auto;
+  max-height:42px!important;
+  object-fit:contain;
+}
+.footer-brand img{
+  display:block;
+  width:164px;
+  height:auto;
+  max-height:42px;
+  object-fit:contain;
+}
+@media(max-width:760px){
+  .brand{flex:0 0 142px!important;min-width:142px}
+  .brand img{width:138px!important;max-height:34px!important}
+  .footer-brand img{width:145px;max-height:38px}
+}
+
+
+/* Verified canyon hero image: use the supplied cinematic reference as the actual background. */
+.hero{background:#050a12!important}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-2%;
+  z-index:0;
+  background-image:url("../assets/canyon-hero.webp?v=20261207c")!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  background-repeat:no-repeat!important;
+  transform:scale(1.025);
+  transform-origin:center center;
+  animation:orangelos-earth-drift 52s cubic-bezier(.45,0,.55,1) infinite alternate;
+  filter:brightness(.94) saturate(.92);
+  will-change:transform;
+}
+.hero::after{
+  z-index:1;
+  background-image:
+    linear-gradient(90deg,rgba(1,7,14,.54) 0%,rgba(1,7,14,.42) 36%,rgba(1,7,14,.16) 70%,rgba(1,7,14,.10) 100%),
+    linear-gradient(180deg,rgba(1,5,10,.10) 0%,rgba(1,5,10,.02) 46%,rgba(1,5,10,.42) 100%),
+    radial-gradient(ellipse at 69% 38%,rgba(255,190,112,.14),transparent 42%),
+    linear-gradient(180deg,transparent calc(100% - 1px),rgba(216,185,120,.34) calc(100% - 1px));
+  background-size:100% 100%,100% 100%,180% 180%,100% 100%;
+  background-position:center,center,38% 48%,center;
+  animation:orangelos-atmosphere 26s ease-in-out infinite alternate;
+}
+.hero-grid-bg{opacity:0!important;background:none!important;animation:none!important}
+.hero-layout,.hero-bottom{position:relative!important;z-index:3!important}
+.hero-copy{position:relative!important;z-index:4!important}
+.hero-visual{display:none!important}
+
+/* Market Watch: the TradingView tape and its fallback must never occupy the same row. */
+.ticker-inner{
+  min-height:68px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:18px!important;
+}
+.ticker-label{flex:0 0 auto!important;white-space:nowrap}
+.ticker-widget{
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;
+  flex:1 1 auto!important;
+  width:auto!important;min-width:0!important;
+  height:42px!important;
+  z-index:1!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.ticker-widget .tradingview-widget-container__widget{height:42px!important;width:100%!important}
+.ticker-static{
+  display:none!important;
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  padding-left:0!important;
+  z-index:1!important;
+  gap:clamp(10px,1.65vw,26px)!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+}
+.ticker-static.is-visible{display:flex!important}
+.ticker-coin{flex:0 0 auto!important;white-space:nowrap}
+.ticker-link{display:none!important}
+@media(max-width:760px){
+  .hero::before{background-position:54% 48%!important;transform:scale(1.08)}
+  .hero::after{
+    background-image:
+      linear-gradient(90deg,rgba(1,7,14,.66) 0%,rgba(1,7,14,.42) 100%),
+      linear-gradient(180deg,rgba(1,5,10,.08) 0%,rgba(1,5,10,.02) 46%,rgba(1,5,10,.44) 100%);
+  }
+  .ticker-inner{min-height:60px!important;gap:10px!important}
+  .ticker-widget{height:38px!important}
+  .ticker-widget .tradingview-widget-container__widget{height:38px!important}
+  .ticker-static.is-visible{gap:12px!important}
+  .ticker-static .ticker-coin:nth-child(n+4){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after{animation:none!important}
+}
+
+
+/* ===== ORANGELOS alternate concept: Amber / Black ===== */
+:root{
+  --navy:#090705;--navy-2:#100a06;--navy-3:#1b1008;--navy-4:#281609;
+  --gold:#e69a32;--gold-2:#ffd18a;--ivory:#f2ede5;--paper:#100b07;
+  --ink:#f4eee6;--muted:#a99a89;--line:rgba(228,157,65,.24);--line-light:rgba(234,168,82,.2);
+  --max:1660px;--gutter:clamp(22px,4.3vw,76px)
+}
+html{scroll-padding-top:100px}
+body{background:#080604;color:#f5f0e8}
+body:before{content:"";position:fixed;inset:15px;z-index:1000;pointer-events:none;border:1px solid rgba(220,150,57,.25);box-shadow:inset 0 0 35px rgba(190,105,25,.025)}
+.site-header{height:88px;background:rgba(7,5,4,.94);border-bottom:1px solid rgba(221,150,60,.2);backdrop-filter:blur(18px)}
+.brand img{filter:drop-shadow(0 0 12px rgba(239,145,31,.12))}
+.main-nav a{color:rgba(245,238,227,.72)}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-2)}
+.header-cta{background:linear-gradient(135deg,#f4bd65,#d9821d);color:#180d04;border:1px solid rgba(255,202,116,.7);box-shadow:0 4px 24px rgba(209,113,24,.12)}
+.header-cta:hover,.btn-gold:hover{background:#ffd18a}
+.menu-toggle{color:#f5e8d6}
+.language-trigger,.language-menu{background:#100a06!important;border-color:rgba(228,157,65,.35)!important;color:#f4eee6!important}
+.language-option{color:#f4eee6!important}
+.language-option:hover,.language-option.active{background:rgba(220,142,40,.14)!important;color:#ffd18a!important}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:760px;
+  background:#080604;
+  background-image:linear-gradient(90deg,rgba(5,4,3,.97) 0%,rgba(6,4,3,.9) 28%,rgba(7,5,3,.68) 46%,rgba(7,5,3,.12) 73%,rgba(6,4,3,.16) 100%),url("../assets/amber-crystal.svg");
+  background-size:cover;background-position:center right;background-repeat:no-repeat;
+  border-bottom:1px solid rgba(223,151,58,.28)
+}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 40%,rgba(0,0,0,.34))}
+.hero-grid-bg{display:none}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:680px;padding-top:44px;padding-bottom:30px}
+.hero-copy{max-width:790px;padding:28px 0 30px}
+.eyebrow{color:#f2b14f;letter-spacing:.19em}
+.eyebrow i{background:linear-gradient(90deg,#f6bf68,#b96a1c)}
+.hero-overline{margin:30px 0 13px;color:#e6a14b;font-size:12px;letter-spacing:.22em}
+.hero h1{max-width:800px;font-family:Inter,Manrope,"Segoe UI",Arial,sans-serif;font-size:clamp(56px,6.2vw,98px);line-height:.99;font-weight:650;letter-spacing:-.065em;color:#fffaf2}
+.hero h1 em{color:#f2c477}
+.hero-intro{max-width:600px;margin-top:25px;color:rgba(249,241,229,.78);font-size:16px;line-height:1.8}
+.hero-actions{margin-top:32px;gap:14px}
+.btn{min-height:55px;letter-spacing:.09em}
+.btn-gold{background:linear-gradient(135deg,#f4b957,#d77b18);color:#160d06;border:1px solid rgba(255,209,138,.65);box-shadow:0 5px 26px rgba(210,112,22,.16)}
+.btn-glass{background:rgba(12,8,5,.42);border:1px solid rgba(245,194,116,.55);color:#fff8ec}
+.btn-glass:hover{border-color:#ffd18a;color:#ffd18a;background:rgba(205,117,30,.12)}
+.hero-principles{margin-top:36px;color:rgba(248,235,214,.78)}
+.hero-principles b{background:#f1a33c;box-shadow:0 0 10px rgba(241,163,60,.4)}
+.hero-bottom{padding-bottom:27px;color:rgba(245,227,199,.57)}
+.hero-bottom-line{background:linear-gradient(90deg,rgba(226,154,62,.65),rgba(255,255,255,.03))}
+.hero-visual{display:none!important}
+.ticker-band{background:#080604;border-top:1px solid rgba(232,159,65,.23);border-bottom:1px solid rgba(232,159,65,.23)}
+.ticker-inner{min-height:68px}
+.ticker-label{color:#f2b24f}
+.ticker-widget{background:#080604}
+.ticker-static{color:rgba(246,237,223,.76)}
+.ticker-link{color:#f4c982}
+.section{padding:112px 0}
+.about-section,.news-section,.company-section{background:#0c0805!important;color:#f4eee6!important}
+.about-section .lead,.news-section .section-heading-row>p,.news-themes p,.company-copy>p{color:rgba(241,231,216,.65)!important}
+.about-section .eyebrow-dark,.news-section .eyebrow-dark,.company-section .eyebrow-dark{color:#e9a84b}
+.about-section .eyebrow-dark i,.news-section .eyebrow-dark i,.company-section .eyebrow-dark i{background:#d88a2c}
+.section h2,.section-heading-row h2{color:#fff8ed}
+.about-section h2 em,.news-section h2 em,.company-section h2 em{color:#f2c477}
+.about-feature{background:radial-gradient(circle at 75% 22%,rgba(216,130,34,.2),transparent 42%),linear-gradient(145deg,#1a1009,#090705 76%)!important;border:1px solid rgba(231,157,63,.28)}
+.about-feature:before{border-color:rgba(235,161,67,.32);box-shadow:0 0 0 40px rgba(216,143,55,.045),0 0 0 90px rgba(216,143,55,.025)}
+.feature-mark{color:rgba(236,161,70,.18)}
+.feature-mark span{color:#e69a32}
+.feature-copy h3{color:#fff4e4}
+.feature-copy p{color:rgba(246,233,214,.7)}
+.feature-lines i{background:#e8a044}
+.text-link{color:#f2c477;border-color:rgba(226,157,66,.36)}
+.text-link span{color:#f3ad4d}
+.business-section,.markets-section,.contact-section{background:#080604!important;color:#f5f0e8!important}
+.business-section .section-heading-row>p,.markets-section .section-heading-row>p,.contact-section .section-heading-row>p{color:rgba(242,231,215,.65)}
+.business-grid,.strategy-grid{border-color:rgba(226,150,54,.26)}
+.business-card,.strategy-card{background:linear-gradient(145deg,rgba(112,62,20,.15),rgba(15,9,5,.5))!important;border-color:rgba(226,150,54,.25)!important}
+.business-card:hover,.strategy-card:hover{background:linear-gradient(145deg,rgba(191,111,30,.19),rgba(15,9,5,.62))!important}
+.card-top,.strategy-index{color:#e9a13e}
+.business-card h3,.strategy-card h3{color:#fff4e6}
+.business-card p,.strategy-card p{color:rgba(244,232,214,.67)}
+.business-card>a{color:#f4c77f}
+.crypto-section,.strategy-section{background:linear-gradient(130deg,#160d07,#0a0705 58%,#100904)!important;color:#f5f0e8}
+.crypto-section:before{border-color:rgba(231,157,63,.17);box-shadow:0 0 0 70px rgba(231,157,63,.035),0 0 0 140px rgba(231,157,63,.02)}
+.crypto-copy h2{color:#fff5e8}
+.crypto-copy h2 em{color:#f0bd6e}
+.crypto-copy>p,.crypto-feature p{color:rgba(243,230,210,.66)}
+.crypto-stack,.crypto-feature{border-color:rgba(229,155,62,.24)}
+.feature-number,.feature-arrow{color:#edaa4c}
+.crypto-feature h3{color:#fff1df}
+.market-panel{background:#100a06;border-color:rgba(225,151,57,.3);box-shadow:0 22px 65px rgba(0,0,0,.34)}
+.market-panel-head h3,.feed-heading h3{color:#fff3e3}
+.market-panel-head p{color:rgba(242,230,213,.58)}
+.market-panel-head>a,.feed-heading>a{color:#f1bf73}
+.chart-shell{background:#090604;border-color:rgba(230,157,65,.24)}
+.chart-fallback{background:radial-gradient(ellipse at 70% 20%,rgba(174,91,23,.19),transparent 58%),#090604}
+.market-symbols>b{border-color:rgba(229,155,62,.3);color:#f4e6d3}
+.market-symbols small{color:rgba(242,230,213,.45)}
+.derivatives-row{border-color:rgba(229,155,62,.25)}
+.derivatives-copy h3{color:#fff3e3}
+.derivatives-copy p{color:rgba(242,230,213,.62)}
+.derivatives-cards a{border-color:rgba(229,155,62,.26);background:rgba(113,62,19,.12)}
+.derivatives-cards a:hover{background:rgba(209,122,34,.16);border-color:rgba(239,173,86,.65)}
+.derivatives-cards span,.derivatives-cards i{color:#efad56}
+.news-section .news-themes{border-color:rgba(228,155,62,.28)}
+.news-themes article{border-color:rgba(228,155,62,.2)}
+.news-themes article>span{color:#e6a14b}
+.news-themes h3{color:#fff2e2}
+.news-feed-card{background:#100a06;border:1px solid rgba(226,151,56,.26)}
+.feed-heading{border-color:rgba(226,151,56,.22)}
+.news-widget{background:#100a06}
+.news-placeholder{background:radial-gradient(ellipse at 80% 5%,rgba(220,135,36,.13),transparent 48%),#100a06}
+.placeholder-status{color:#efb55d;border-color:rgba(226,151,56,.22)}
+.placeholder-story{border-color:rgba(226,151,56,.17)}
+.placeholder-story span{color:#efb55d}
+.placeholder-story strong{color:#fff2e2}
+.placeholder-story p,.placeholder-foot{color:rgba(242,230,213,.55)}
+.strategy-card{background:linear-gradient(145deg,rgba(112,62,20,.14),rgba(15,9,5,.45))}
+.strategy-icon svg{stroke:#eaa13f}
+.company-layout{align-items:center}
+.company-facts{border-color:rgba(226,151,57,.27)}
+.company-facts .fact{border-color:rgba(226,151,57,.2)}
+.company-facts .fact span{color:#d99a4a}
+.company-facts .fact strong{color:#fff2e2}
+.btn-navy{background:linear-gradient(135deg,#f4b957,#d77b18);color:#160d06;border:1px solid rgba(255,209,138,.6)}
+.btn-navy:hover{background:#ffd18a}
+.careers-section{background:radial-gradient(ellipse at 78% 50%,rgba(190,105,27,.17),transparent 48%),linear-gradient(105deg,#170e08,#0a0705)!important;border-color:rgba(226,151,57,.24)}
+.careers-inner h2{color:#fff2e2}
+.careers-inner p{color:rgba(242,230,213,.65)}
+.contact-card{background:linear-gradient(145deg,rgba(112,62,20,.15),rgba(15,9,5,.5));border-color:rgba(226,151,57,.27)}
+.contact-card:hover{border-color:rgba(242,180,94,.7)}
+.contact-card>span{color:#efb55d}
+.contact-card h3{color:#fff2e2}
+.contact-card p{color:rgba(242,230,213,.64)}
+.contact-card>a{color:#f3c47a}
+.site-footer{background:#050403!important;border-top:1px solid rgba(226,151,57,.24)}
+.footer-top{border-bottom-color:rgba(226,151,57,.2)}
+.footer-nav a,.back-top{color:rgba(244,232,214,.7)}
+.footer-nav a:hover,.back-top:hover{color:#f3c47a}
+.footer-bottom strong{color:#f2c477}
+.footer-bottom span,.footer-bottom p,.footer-bottom small{color:rgba(242,230,213,.5)}
+.language-menu{box-shadow:0 16px 40px rgba(0,0,0,.5)}
+a:focus-visible,button:focus-visible{outline:2px solid #f4b85f;outline-offset:4px}
+@media(max-width:1100px){
+  .main-nav{gap:14px}
+  .main-nav a{font-size:11px}
+  .header-cta{padding:14px 13px;font-size:9px}
+  .hero{min-height:700px;background-position:61% center}
+  .hero-layout{min-height:630px}
+  .hero-copy{max-width:700px}
+}
+@media(max-width:820px){
+  body:before{inset:8px}
+  .site-header{height:76px}
+  .hero{min-height:690px;background-position:63% center;background-image:linear-gradient(90deg,rgba(5,4,3,.95) 0%,rgba(6,4,3,.82) 48%,rgba(7,5,3,.48) 100%),url("../assets/amber-crystal.svg")}
+  .hero-layout{min-height:610px;padding-top:25px}
+  .hero-copy{max-width:650px}
+  .hero h1{font-size:clamp(48px,8.6vw,76px)}
+  .hero-intro{font-size:15px}
+  .section{padding:82px 0}
+  .about-layout,.crypto-layout,.company-layout,.news-layout{grid-template-columns:1fr;gap:42px}
+  .business-grid,.strategy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .section-heading-row{align-items:flex-start;flex-direction:column;gap:18px}
+  .derivatives-row{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:600px){
+  .hero{min-height:720px;background-position:65% center;background-image:linear-gradient(90deg,rgba(5,4,3,.96) 0%,rgba(6,4,3,.87) 58%,rgba(7,5,3,.65) 100%),url("../assets/amber-crystal.svg")}
+  .hero-layout{min-height:640px;padding-top:12px;padding-bottom:12px}
+  .hero-copy{padding:18px 0 25px}
+  .hero-overline{margin-top:24px}
+  .hero h1{font-size:clamp(44px,11vw,62px);letter-spacing:-.06em}
+  .hero-intro{font-size:14px;line-height:1.7;max-width:460px}
+  .hero-actions{flex-wrap:wrap}
+  .hero-principles{flex-wrap:wrap;gap:10px;margin-top:27px;font-size:8px}
+  .hero-bottom{gap:10px;font-size:7px;letter-spacing:.12em}
+  .ticker-inner{gap:12px;min-height:64px}
+  .ticker-static{gap:12px;font-size:8px}
+  .ticker-widget{left:105px;right:105px}
+  .section{padding:68px 0}
+  .section h2,.section-heading-row h2{font-size:clamp(37px,9vw,52px)}
+  .about-feature{min-height:360px;padding:28px}
+  .feature-copy h3{font-size:39px}
+  .business-grid,.strategy-grid,.contact-grid{grid-template-columns:1fr}
+  .business-card{min-height:230px}
+  .strategy-card{min-height:285px}
+  .market-panel{padding:17px}
+  .market-panel-head{align-items:flex-start;flex-direction:column}
+  .chart-shell{height:360px}
+  .derivatives-cards{grid-template-columns:1fr}
+  .news-feed-card{padding:17px}
+  .company-facts{grid-template-columns:1fr 1fr}
+  .company-facts .fact:nth-child(odd){margin-right:12px}
+  .careers-inner{align-items:flex-start;flex-direction:column}
+  .careers-inner h2{font-size:36px}
+  .footer-top{flex-wrap:wrap;gap:20px}
+  .footer-nav{flex-wrap:wrap;gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wide-wrap">
+      <a class="brand" href="#top" aria-label="ORANGELOS home"><img src="../assets/orangelos-logo.svg?v=20261207c" alt="ORANGELOS — Trade, Clear, Connect"></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#business">Business</a>
+        <a href="#crypto">Crypto</a>
+        <a href="#markets">Markets</a>
+        <a href="#news">News</a>
+        <a href="#strategy">Strategy</a>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="language-switch">
+        <button class="language-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="language-menu" aria-label="Choose language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4M12 2.8c2.4 2.5 3.6 5.6 3.6 9.2s-1.2 6.7-3.6 9.2c-2.4-2.5-3.6-5.6-3.6-9.2S9.6 5.3 12 2.8Z"></path></svg>
+          <span class="language-code">EN</span>
+          <svg class="language-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"></path></svg>
+        </button>
+        <div class="language-menu" id="language-menu" role="menu" aria-label="Choose website language" hidden>
+          <button class="language-option" type="button" data-language="zh" role="menuitemradio" aria-checked="false"><span class="language-option-name">简体中文</span><span class="language-check">✓</span></button>
+          <button class="language-option" type="button" data-language="en" role="menuitemradio" aria-checked="false"><span class="language-option-name">English</span><span class="language-check">✓</span></button>
+          <button class="language-option" type="button" data-language="ja" role="menuitemradio" aria-checked="false"><span class="language-option-name">日本語</span><span class="language-check">✓</span></button>
+          <button class="language-option" type="button" data-language="ko" role="menuitemradio" aria-checked="false"><span class="language-option-name">한국어</span><span class="language-check">✓</span></button>
+          <button class="language-option" type="button" data-language="es" role="menuitemradio" aria-checked="false"><span class="language-option-name">Español</span><span class="language-check">✓</span></button>
+        </div>
+      </div>
+      <a class="header-cta" href="mailto:Adeline@orangelos.com?subject=Partner%20with%20ORANGELOS">Partner with ORANGELOS <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid-bg"></div>
+      <div class="wide-wrap hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><i></i> DIGITAL FINANCE INFRASTRUCTURE</div>
+          <p class="hero-overline">ORANGELOS LLC</p>
+          <h1>Digital finance.<br><em>Built for global markets.</em></h1>
+          <p class="hero-intro">Blockchain-based infrastructure for crypto derivatives trading, digital asset management, and cross-border settlement.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#business">Explore our business <span>↗</span></a>
+            <a class="btn btn-glass" href="#about">About ORANGELOS <span>↗</span></a>
+          </div>
+          <div class="hero-principles"><span>Infrastructure-led</span><b></b><span>Risk-aware</span><b></b><span>Global perspective</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract digital finance infrastructure network illustration" role="img">
+          <div class="visual-glow"></div>
+          <svg class="network-svg" viewBox="0 0 820 650" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="coreGlow"><stop stop-color="#D8B978" stop-opacity=".24"/><stop offset="1" stop-color="#D8B978" stop-opacity="0"/></radialGradient>
+              <linearGradient id="lineGold" x1="110" y1="120" x2="700" y2="560"><stop stop-color="#E4C98F"/><stop offset="1" stop-color="#75A5C8" stop-opacity=".18"/></linearGradient>
+              <linearGradient id="coreFill" x1="300" y1="190" x2="520" y2="470"><stop stop-color="#183A5A"/><stop offset="1" stop-color="#0A2038"/></linearGradient>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+            </defs>
+            <circle cx="415" cy="325" r="270" fill="url(#coreGlow)"/>
+            <circle cx="415" cy="325" r="248" stroke="#B9CDE0" stroke-opacity=".13"/>
+            <circle cx="415" cy="325" r="204" stroke="#D8B978" stroke-opacity=".22" stroke-dasharray="3 10"/>
+            <ellipse cx="415" cy="325" rx="310" ry="118" transform="rotate(-29 415 325)" stroke="url(#lineGold)" stroke-width="1.4"/>
+            <ellipse cx="415" cy="325" rx="292" ry="126" transform="rotate(37 415 325)" stroke="#7FA8C6" stroke-opacity=".45"/>
+            <ellipse cx="415" cy="325" rx="220" ry="90" transform="rotate(90 415 325)" stroke="#D8B978" stroke-opacity=".24"/>
+            <path d="M100 390L240 300L355 356L505 205L690 265" stroke="#B6C9D9" stroke-opacity=".55" stroke-width="1.5"/>
+            <path d="M160 170L285 220L355 356L510 475L690 420" stroke="#D8B978" stroke-opacity=".6" stroke-width="1.4"/>
+            <path d="M240 300L285 220L505 205L690 420" stroke="#7FA8C6" stroke-opacity=".4" stroke-dasharray="5 9"/>
+            <path d="M160 170L100 390M505 205L510 475" stroke="#7FA8C6" stroke-opacity=".28" stroke-dasharray="4 9"/>
+            <circle cx="415" cy="325" r="102" fill="url(#coreFill)" stroke="#D8B978" stroke-opacity=".72" stroke-width="1.5"/>
+            <circle cx="415" cy="325" r="82" stroke="#9EB7CC" stroke-opacity=".28"/>
+            <path d="M370 350L415 267L460 350H434L415 315L396 350H370Z" fill="#E2C78D"/>
+            <path d="M393 363H437" stroke="#E2C78D" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#E2C78D"><circle cx="160" cy="170" r="6"/><circle cx="505" cy="205" r="6"/><circle cx="690" cy="265" r="5"/><circle cx="690" cy="420" r="5"/><circle cx="100" cy="390" r="5"/></g>
+            <g fill="#9CB9D1"><circle cx="240" cy="300" r="5"/><circle cx="285" cy="220" r="4"/><circle cx="355" cy="356" r="5"/><circle cx="510" cy="475" r="5"/></g>
+            <g fill="#E2C78D" opacity=".65" filter="url(#softGlow)"><circle cx="415" cy="325" r="30"/><circle cx="505" cy="205" r="12"/><circle cx="160" cy="170" r="12"/></g>
+            <path d="M415 38V92M415 558V612M128 325H72M758 325H702" stroke="#D8B978" stroke-opacity=".25"/>
+          </svg>
+          <div class="visual-label label-top"><span>INFRASTRUCTURE LAYER</span><strong>Connected by design</strong></div>
+          <div class="visual-label label-bottom"><span>GLOBAL MOVEMENT</span><strong>Assets in motion</strong></div>
+          <div class="visual-coordinate">34°03' N&nbsp;&nbsp; 118°25' W <i></i> LOS ANGELES</div>
+        </div>
+      </div>
+      <div class="hero-bottom wide-wrap">
+        <span>BUILT AROUND THE MOVEMENT OF DIGITAL VALUE</span>
+        <span class="hero-bottom-line"></span>
+        <span>LOS ANGELES · UNITED STATES</span>
+      </div>
+    </section>
+
+    <div class="ticker-band" aria-label="Digital asset market symbols">
+      <div class="wide-wrap ticker-inner">
+        <div class="ticker-label"><span class="live-dot"></span> MARKET WATCH</div>
+        <div class="tradingview-widget-container ticker-widget">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+          {"symbols":[{"proName":"BITSTAMP:BTCUSD","title":"Bitcoin"},{"proName":"BITSTAMP:ETHUSD","title":"Ethereum"},{"proName":"BINANCE:SOLUSDT","title":"Solana"},{"proName":"BINANCE:XRPUSDT","title":"XRP"},{"proName":"BINANCE:BNBUSDT","title":"BNB"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":true,"displayMode":"regular","locale":"en"}
+          </script>
+        </div>
+        <div class="ticker-static" aria-label="Market symbols"><span class="ticker-coin"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F7931A"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">₿</text></svg><strong>BTC</strong><small>/ USD</small></span><span class="ticker-coin"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#66758B"/><path d="M12 3.2 6.6 12 12 15.1 17.4 12 12 3.2Z" fill="#F4F6FA"/><path d="m12 16.2-5.4-3.1L12 20.8l5.4-7.7-5.4 3.1Z" fill="#C7D1DF"/></svg><strong>ETH</strong><small>/ USD</small></span><span class="ticker-coin"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#101827"/><path d="M6 7.2h12l-2.1 2.2H3.9L6 7.2Zm0 4.7h12l-2.1 2.2H3.9L6 11.9Zm0 4.7h12l-2.1 2.2H3.9L6 16.6Z" fill="#8C75FF"/><path d="M6 7.2h12l-2.1 2.2H3.9L6 7.2Zm0 9.4h12l-2.1 2.2H3.9L6 16.6Z" fill="#20D6B5" opacity=".9"/></svg><strong>SOL</strong><small>/ USDT</small></span><span class="ticker-coin"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F4F6F8"/><path d="M5.1 6.7h2.2l2.5 2.2a3.3 3.3 0 0 0 4.4 0l2.5-2.2h2.2l-3.9 3.5a4.5 4.5 0 0 1-6 0L5.1 6.7Zm0 10.6h2.2l2.5-2.2a3.3 3.3 0 0 1 4.4 0l2.5 2.2h2.2L15 13.8a4.5 4.5 0 0 0-6 0l-3.9 3.5Z" fill="#17212F"/></svg><strong>XRP</strong><small>/ USDT</small></span><span class="ticker-coin"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F0B90B"/><g fill="#fff"><path d="m12 4.3 2.5 2.5L12 9.3 9.5 6.8 12 4.3Zm-4.9 4.9 2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5Zm9.8 0 2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5ZM12 14.1l2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5Zm0-3.3 1.2 1.2-1.2 1.2-1.2-1.2 1.2-1.2Z"/></g></svg><strong>BNB</strong><small>/ USDT</small></span></div>
+        <a class="ticker-link" href="#markets">Explore markets ↗</a>
+      </div>
+    </div>
+
+    <section class="section about-section" id="about">
+      <div class="wide-wrap about-layout">
+        <div class="section-intro">
+          <div class="eyebrow eyebrow-dark"><i></i> ABOUT ORANGELOS</div>
+          <h2>Building for a more connected financial system.</h2>
+          <p class="lead">ORANGELOS LLC is a financial technology startup focused on digital finance infrastructure. Blockchain is the foundation for our work in crypto derivatives trading and digital asset management.</p>
+          <a class="text-link" href="#strategy">Our development strategy <span>↗</span></a>
+        </div>
+        <div class="about-feature">
+          <div class="feature-mark">O<span>/</span>L</div>
+          <div class="feature-copy">
+            <span class="micro-label">LONG-TERM VISION</span>
+            <h3>Digital assets<br>for everyday use.</h3>
+            <p>We are building toward a global digital finance platform that makes it easier to hold, manage and transfer assets through secure, stable and efficient infrastructure.</p>
+          </div>
+          <div class="feature-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section business-section" id="business">
+      <div class="wide-wrap">
+        <div class="section-heading-row">
+          <div><div class="eyebrow"><i></i> OUR BUSINESS</div><h2>Infrastructure for every layer<br><em>of digital finance.</em></h2></div>
+          <p>From digital asset trading and custody to on-chain transfers and international settlement, our development roadmap connects the systems behind digital value.</p>
+        </div>
+        <div class="business-grid">
+          <article class="business-card">
+            <div class="card-top"><span>01 / MARKETS</span><svg viewBox="0 0 48 48"><path d="M7 37V11M7 37H41M13 30l8-9 7 5 11-14"/><path d="M32 12h7v7"/></svg></div>
+            <h3>Crypto Derivatives Trading</h3><p>Blockchain-based infrastructure and related services for trading in crypto derivatives markets.</p><a href="#markets" aria-label="Explore crypto derivatives markets">Explore <span>↗</span></a>
+          </article>
+          <article class="business-card">
+            <div class="card-top"><span>02 / ASSET MANAGEMENT</span><svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="25" rx="3"/><path d="M8 19h32M15 29h8M31 29h3M15 7h18"/></svg></div>
+            <h3>Digital Asset Management</h3><p>Tools for managing digital assets in everyday use, with support for strategies designed to help preserve asset value.</p><a href="#crypto" aria-label="Explore digital asset management">Explore <span>↗</span></a>
+          </article>
+          <article class="business-card">
+            <div class="card-top"><span>03 / STRATEGIES</span><svg viewBox="0 0 48 48"><path d="M24 6l15 7v10c0 9-6 15-15 19C15 38 9 32 9 23V13l15-7Z"/><path d="M17 25l5 5 10-12"/></svg></div>
+            <h3>Automated Yield Strategies</h3><p>Support for rule-based yield strategies as part of the digital asset management platform.</p><a href="#crypto" aria-label="Explore automated yield strategies">Explore <span>↗</span></a>
+          </article>
+          <article class="business-card">
+            <div class="card-top"><span>04 / BLOCKCHAIN</span><svg viewBox="0 0 48 48"><path d="M24 5l16 9v20l-16 9L8 34V14l16-9Z"/><path d="M8 14l16 10 16-10M24 24v19"/></svg></div>
+            <h3>On-Chain Transfers</h3><p>Move digital assets using blockchain-based transfer infrastructure.</p><a href="#crypto" aria-label="Explore on-chain transfers">Explore <span>↗</span></a>
+          </article>
+          <article class="business-card">
+            <div class="card-top"><span>05 / SETTLEMENT</span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 10.5 7 17s-2 12-7 17c-5-5-7-10.5-7-17s2-12 7-17Z"/></svg></div>
+            <h3>Cross-Border Settlement</h3><p>Settle transfers across borders using infrastructure built for digital assets.</p><a href="#strategy" aria-label="Explore cross-border settlement">Explore <span>↗</span></a>
+          </article>
+          <article class="business-card">
+            <div class="card-top"><span>06 / ACCESS</span><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="3"/><path d="M20 11h8M21 37h6"/><path d="M7 18h7M34 30h7"/></svg></div>
+            <h3>Custody &amp; Mobile Access</h3><p>Manage and access digital assets through a secure custody system and mobile products.</p><a href="#crypto" aria-label="Explore custody and mobile access">Explore <span>↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="crypto-section" id="crypto">
+      <div class="wide-wrap crypto-layout">
+        <div class="crypto-copy">
+          <div class="eyebrow"><i></i> DIGITAL ASSET CAPABILITIES</div>
+          <h2>Designed around how people use digital assets.</h2>
+          <p>Our platform is being designed around everyday asset activity — from trading and managing holdings to safeguarding assets and moving value across networks.</p>
+          <a class="btn btn-gold" href="#markets">Explore digital asset markets <span>↗</span></a>
+        </div>
+        <div class="crypto-stack">
+          <div class="crypto-feature"><span class="feature-number">01</span><div><h3>Trading infrastructure</h3><p>Infrastructure for access to crypto derivatives markets.</p></div><span class="feature-arrow">↗</span></div>
+          <div class="crypto-feature"><span class="feature-number">02</span><div><h3>Asset management</h3><p>Tools to review, manage and safeguard digital asset holdings.</p></div><span class="feature-arrow">↗</span></div>
+          <div class="crypto-feature"><span class="feature-number">03</span><div><h3>On-chain movement</h3><p>Blockchain transfers and cross-border settlement capabilities.</p></div><span class="feature-arrow">↗</span></div>
+        </div>
+      </div>
+      <div class="crypto-orbit" aria-hidden="true"></div>
+    </section>
+
+    <section class="section markets-section" id="markets">
+      <div class="wide-wrap">
+        <div class="section-heading-row markets-heading">
+          <div><div class="eyebrow"><i></i> DIGITAL ASSET MARKETS</div><h2>Market context.<br><em>Connected perspective.</em></h2></div>
+          <p>Follow cryptocurrency markets and derivatives alongside broader market indicators. Market data and quotes are provided by TradingView and its data sources.</p>
+        </div>
+        <div class="market-panel">
+          <div class="market-panel-head"><div><span class="micro-label">MARKET TERMINAL</span><h3>Cryptocurrency Market Terminal</h3><p>Select a digital asset to view its price history and compare market trends.</p></div><a href="https://www.tradingview.com/markets/cryptocurrencies/prices-all/" target="_blank" rel="noopener">Open full market view ↗</a></div>
+          <div class="chart-shell">
+            <div class="chart-fallback" aria-hidden="true">
+              <div class="fallback-top"><span>BTC / USD · MARKET CHART</span><span>TRADINGVIEW DATA</span></div>
+              <svg viewBox="0 0 1200 360" preserveAspectRatio="none"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BA7D" stop-opacity=".24"/><stop offset="1" stop-color="#D9BA7D" stop-opacity="0"/></linearGradient></defs><path d="M0 260 C60 245 75 275 130 232 S205 210 250 222 S330 170 390 196 S465 125 520 150 S600 115 655 138 S735 82 790 112 S875 85 930 104 S1010 55 1065 82 S1145 30 1200 48 L1200 360 L0 360Z" fill="url(#chartFill)"/><path d="M0 260 C60 245 75 275 130 232 S205 210 250 222 S330 170 390 196 S465 125 520 150 S600 115 655 138 S735 82 790 112 S875 85 930 104 S1010 55 1065 82 S1145 30 1200 48" stroke="#D9BA7D" stroke-width="2.5" fill="none"/></svg>
+              <div class="fallback-foot"><span>Chart preview · Live market data loads from TradingView</span><span>BTC / USD</span></div>
+            </div>
+            <div class="tradingview-widget-container chart-widget">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+              {"allow_symbol_change":true,"calendar":false,"details":false,"hide_side_toolbar":false,"hide_top_toolbar":false,"hide_legend":false,"hide_volume":false,"hotlist":false,"interval":"D","locale":"en","save_image":false,"style":"1","symbol":"BITSTAMP:BTCUSD","theme":"dark","timezone":"Etc/UTC","backgroundColor":"#0A1A2B","gridColor":"rgba(255,255,255,0.055)","withdateranges":true,"compareSymbols":[],"studies":[],"autosize":true}
+              </script>
+            </div>
+          </div>
+          <div class="market-symbols"><span>AVAILABLE WATCHLIST</span><button type="button" class="coin-chip" data-symbol="BINANCE:BTCUSDT" aria-pressed="true" aria-label="Show Bitcoin in the embedded chart" title="Switch embedded chart to Bitcoin"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F7931A"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">₿</text></svg></span><strong>BTC</strong><em>Bitcoin</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:ETHUSDT" aria-pressed="false" aria-label="Show Ethereum in the embedded chart" title="Switch embedded chart to Ethereum"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#66758B"/><path d="M12 3.2 6.6 12 12 15.1 17.4 12 12 3.2Z" fill="#F4F6FA"/><path d="m12 16.2-5.4-3.1L12 20.8l5.4-7.7-5.4 3.1Z" fill="#C7D1DF"/></svg></span><strong>ETH</strong><em>Ethereum</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:SOLUSDT" aria-pressed="false" aria-label="Show Solana in the embedded chart" title="Switch embedded chart to Solana"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#101827"/><path d="M6 7.2h12l-2.1 2.2H3.9L6 7.2Zm0 4.7h12l-2.1 2.2H3.9L6 11.9Zm0 4.7h12l-2.1 2.2H3.9L6 16.6Z" fill="#8C75FF"/><path d="M6 7.2h12l-2.1 2.2H3.9L6 7.2Zm0 9.4h12l-2.1 2.2H3.9L6 16.6Z" fill="#20D6B5" opacity=".9"/></svg></span><strong>SOL</strong><em>Solana</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:XRPUSDT" aria-pressed="false" aria-label="Show XRP in the embedded chart" title="Switch embedded chart to XRP"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F4F6F8"/><path d="M5.1 6.7h2.2l2.5 2.2a3.3 3.3 0 0 0 4.4 0l2.5-2.2h2.2l-3.9 3.5a4.5 4.5 0 0 1-6 0L5.1 6.7Zm0 10.6h2.2l2.5-2.2a3.3 3.3 0 0 1 4.4 0l2.5 2.2h2.2L15 13.8a4.5 4.5 0 0 0-6 0l-3.9 3.5Z" fill="#17212F"/></svg></span><strong>XRP</strong><em>XRP</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:BNBUSDT" aria-pressed="false" aria-label="Show BNB in the embedded chart" title="Switch embedded chart to BNB"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F0B90B"/><g fill="#fff"><path d="m12 4.3 2.5 2.5L12 9.3 9.5 6.8 12 4.3Zm-4.9 4.9 2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5Zm9.8 0 2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5ZM12 14.1l2.5 2.5-2.5 2.5-2.5-2.5 2.5-2.5Zm0-3.3 1.2 1.2-1.2 1.2-1.2-1.2 1.2-1.2Z"/></g></svg></span><strong>BNB</strong><em>BNB</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:ADAUSDT" aria-pressed="false" aria-label="Show Cardano in the embedded chart" title="Switch embedded chart to Cardano"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2468D8"/><g fill="#fff"><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="6.1" r="1"/><circle cx="12" cy="17.9" r="1"/><circle cx="6.1" cy="12" r="1"/><circle cx="17.9" cy="12" r="1"/><circle cx="7.8" cy="7.8" r=".75"/><circle cx="16.2" cy="7.8" r=".75"/><circle cx="7.8" cy="16.2" r=".75"/><circle cx="16.2" cy="16.2" r=".75"/><circle cx="4.2" cy="8.3" r=".45"/><circle cx="19.8" cy="8.3" r=".45"/><circle cx="4.2" cy="15.7" r=".45"/><circle cx="19.8" cy="15.7" r=".45"/></g></svg></span><strong>ADA</strong><em>Cardano</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:DOGEUSDT" aria-pressed="false" aria-label="Show Dogecoin in the embedded chart" title="Switch embedded chart to Dogecoin"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#C5A13B"/><text x="12" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#fff">Ð</text></svg></span><strong>DOGE</strong><em>Dogecoin</em></button><button type="button" class="coin-chip" data-symbol="BINANCE:LINKUSDT" aria-pressed="false" aria-label="Show Chainlink in the embedded chart" title="Switch embedded chart to Chainlink"><span class="coin-icon-wrap"><svg class="coin-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2A5ADA"/><path d="m12 3.8 6.1 3.5v7L12 17.8l-6.1-3.5v-7L12 3.8Z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="m9.2 10.2 1.8-1 3.8 2.2-1.8 1-3.8-2.2Zm0 3.2 1.8-1 3.8 2.2-1.8 1-3.8-2.2Z" fill="#fff"/></svg></span><strong>LINK</strong><em>Chainlink</em></button><small>Select an asset to update the chart above without leaving this page. Quote availability varies by exchange.</small></div>
+        </div>
+        <div class="derivatives-row">
+          <div class="derivatives-copy"><span class="micro-label">MARKET CONTEXT</span><h3>Derivatives &amp;<br>Global Markets</h3><p>Follow crypto derivatives alongside equity indices, gold and foreign exchange. Data availability and quote delays vary by instrument and exchange.</p><a class="text-link text-link-light" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">Explore global markets <span>↗</span></a></div>
+          <div class="derivatives-cards"><a href="https://www.tradingview.com/symbols/BTCUSDT.P/" target="_blank" rel="noopener"><span>01 / CRYPTO DERIVATIVES</span><strong>Bitcoin perpetual futures</strong><i>↗</i></a><a href="https://www.tradingview.com/markets/indices/" target="_blank" rel="noopener"><span>02 / EQUITY INDICES</span><strong>Global equity benchmarks</strong><i>↗</i></a><a href="https://www.tradingview.com/markets/commodities/" target="_blank" rel="noopener"><span>03 / COMMODITIES</span><strong>Gold &amp; commodities</strong><i>↗</i></a><a href="https://www.tradingview.com/markets/currencies/" target="_blank" rel="noopener"><span>04 / FOREIGN EXCHANGE</span><strong>Currency markets</strong><i>↗</i></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news-section" id="news">
+      <div class="wide-wrap">
+        <div class="section-heading-row">
+          <div><div class="eyebrow eyebrow-dark"><i></i> DIGITAL ASSET NEWS</div><h2>Understanding the markets<br><em>we help connect.</em></h2></div>
+          <p>Follow developments in cryptocurrency markets, derivatives and blockchain technology. Headlines and market coverage are supplied by TradingView.</p>
+        </div>
+        <div class="news-layout">
+          <div class="news-themes">
+            <article><span>01 / MARKET THEMES</span><h3>Digital Asset Markets</h3><p>Market developments across cryptocurrencies and digital asset ecosystems.</p></article>
+            <article><span>02 / MARKET STRUCTURE</span><h3>Derivatives</h3><p>Pricing and market trends in crypto futures and perpetual contracts.</p></article>
+            <article><span>03 / TECHNOLOGY</span><h3>Blockchain Infrastructure</h3><p>Technology behind custody, transfers and settlement.</p></article>
+          </div>
+          <div class="news-feed-card">
+            <div class="feed-heading"><div><span class="micro-label">MARKET INTELLIGENCE</span><h3>Latest Crypto Headlines</h3></div><a href="https://www.tradingview.com/news/" target="_blank" rel="noopener">View all ↗</a></div>
+            <div class="tradingview-widget-container news-widget">
+              <div class="news-placeholder">
+                <div class="placeholder-status"><span class="live-dot"></span> TRADINGVIEW MARKET NEWS</div>
+                <div class="placeholder-story"><span>MARKET COVERAGE</span><strong>Digital asset markets</strong><p>Cryptocurrency market developments and ecosystem updates.</p></div>
+                <div class="placeholder-story"><span>DERIVATIVES</span><strong>Futures &amp; perpetual contracts</strong><p>Market structure, pricing and derivatives activity.</p></div>
+                <div class="placeholder-story"><span>INFRASTRUCTURE</span><strong>Blockchain technology</strong><p>Developments in custody, transfers and settlement.</p></div>
+                <div class="placeholder-foot">Live headlines load from TradingView when the feed is available.</div>
+              </div>
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>
+              {"feedMode":"market","market":"crypto","isTransparent":true,"displayMode":"regular","width":"100%","height":"460","colorTheme":"dark","locale":"en"}
+              </script>
+            </div>
+            <div class="news-fallback">The latest digital asset headlines will appear here when the TradingView feed is available.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section strategy-section" id="strategy">
+      <div class="wide-wrap">
+        <div class="section-heading-row">
+          <div><div class="eyebrow"><i></i> OUR GLOBAL STRATEGY</div><h2>Global perspective.<br><em>Disciplined development.</em></h2></div>
+          <p>Our development priorities focus on the technical foundation, practical asset management capabilities and the requirements of international markets.</p>
+        </div>
+        <div class="strategy-grid">
+          <article class="strategy-card"><span class="strategy-index">01</span><div class="strategy-icon"><svg viewBox="0 0 48 48"><path d="M6 39h36M10 39V18l14-9 14 9v21M18 39V27h12v12M16 20h.1M24 20h.1M32 20h.1"/></svg></div><span class="micro-label">TECHNOLOGY</span><h3>Platform Foundation</h3><p>Build a stable technical foundation for blockchain services, including the infrastructure that supports asset custody and on-chain transfers.</p></article>
+          <article class="strategy-card"><span class="strategy-index">02</span><div class="strategy-icon"><svg viewBox="0 0 48 48"><rect x="8" y="9" width="32" height="30" rx="3"/><path d="M8 18h32M16 26h7M16 32h16"/></svg></div><span class="micro-label">PRODUCT DEVELOPMENT</span><h3>Everyday Asset Management</h3><p>Develop mobile products that help users access their assets and use automated strategies within the platform.</p></article>
+          <article class="strategy-card"><span class="strategy-index">03</span><div class="strategy-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 10.5 7 17s-2 12-7 17c-5-5-7-10.5-7-17s2-12 7-17Z"/></svg></div><span class="micro-label">MARKET DEVELOPMENT</span><h3>International Reach</h3><p>Advance cross-border settlement as the platform expands into international markets.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section company-section" id="company">
+      <div class="wide-wrap company-layout">
+        <div class="company-copy"><div class="eyebrow eyebrow-dark"><i></i> CORPORATE PROFILE</div><h2>A company built for<br><em>long-term infrastructure.</em></h2><p>ORANGELOS LLC is a California limited liability company focused on digital finance infrastructure, digital assets and derivatives.</p><a class="btn btn-navy" href="https://bizfileonline.sos.ca.gov/search/business" target="_blank" rel="noopener">California business registry <span>↗</span></a></div>
+        <div class="company-facts">
+          <div class="fact"><span>LEGAL ENTITY NAME</span><strong>ORANGELOS LLC</strong></div>
+          <div class="fact"><span>STATE OF FORMATION</span><strong>California, United States</strong></div>
+          <div class="fact"><span>SECRETARY OF STATE FILE NUMBER</span><strong class="file-number" aria-label="B20260273328"><span class="file-number-prefix" aria-hidden="true">B</span><span class="file-number-digits" aria-hidden="true">20260273328</span></strong></div>
+          <div class="fact"><span>REGISTRATION DATE</span><strong>June 10, 2026</strong></div>
+          <div class="fact"><span>COMPANY BUSINESS FOCUS</span><strong>Digital Finance Infrastructure</strong></div>
+          <div class="fact"><span>OPERATING FOCUS</span><strong>Digital Assets &amp; Derivatives</strong></div>
+          <div class="fact"><span>ENTITY CLASSIFICATION</span><strong>Limited Liability Company</strong></div>
+          <div class="fact"><span>PRINCIPAL OFFICE ADDRESS</span><strong>2029 Century Park East, 14th Floor, Los Angeles, CA 90067</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="careers-section" id="careers">
+      <div class="wide-wrap careers-inner"><div><div class="eyebrow"><i></i> CAREERS AT ORANGELOS</div><h2>Build what comes next.</h2><p>We are assembling the capabilities and leadership needed to develop the next generation of digital finance infrastructure.</p></div><a class="btn btn-gold" href="mailto:irinasokolova@orangelos.com?subject=Careers%20at%20ORANGELOS">Recruitment enquiries <span>↗</span></a></div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="wide-wrap">
+        <div class="section-heading-row"><div><div class="eyebrow"><i></i> CONTACT OUR TEAM</div><h2>Connect with<br><em>the right people.</em></h2></div><p>For business, partnership, company and recruitment inquiries, contact the appropriate team below.</p></div>
+        <div class="contact-grid">
+          <article class="contact-card"><span>01 / BUSINESS &amp; PARTNERSHIPS</span><h3>Company Leadership</h3><p>Business, partnership and company inquiries.</p><a href="mailto:Adeline@orangelos.com">Adeline@orangelos.com <b>↗</b></a></article>
+          <article class="contact-card"><span>02 / PEOPLE &amp; CULTURE</span><h3>Human Resources</h3><p>Recruitment and employment inquiries.</p><a href="mailto:irinasokolova@orangelos.com">irinasokolova@orangelos.com <b>↗</b></a></article>
+          <article class="contact-card contact-card-cta"><span>03 / START A CONVERSATION</span><h3>Partner with ORANGELOS</h3><p>Connect with our team to discuss business and strategic partnership inquiries.</p><a href="mailto:Adeline@orangelos.com?subject=Partner%20with%20ORANGELOS">Contact our team <b>↗</b></a></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wide-wrap footer-top"><a class="footer-brand" href="#top"><img src="../assets/orangelos-logo.svg?v=20261207c" alt="ORANGELOS"></a><div class="footer-nav"><a href="#about">About</a><a href="#business">Business</a><a href="#markets">Markets</a><a href="#news">News</a><a href="#strategy">Strategy</a><a href="#company">Company</a><a href="#contact">Contact</a></div><a class="back-top" href="#top">Back to top ↑</a></div>
+    <div class="wide-wrap footer-bottom"><div><strong>ORANGELOS LLC</strong><span>Digital finance infrastructure</span></div><p>Digital asset prices can be volatile. Leveraged derivatives can amplify gains and losses. Charts and headlines are provided for general information. Market data, quotes and timing depend on the selected source and instrument.</p><small>© ORANGELOS LLC. All rights reserved. Market data and headlines by TradingView.</small></div>
+  </footer>
+  <script>
+(function(){
+  const toggle=document.querySelector('.menu-toggle');
+  const nav=document.querySelector('.main-nav');
+  if(toggle&&nav){
+    toggle.addEventListener('click',()=>{
+      const open=nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+    });
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Open navigation');
+    }));
+  }
+  // Keep the market ticker single-source: the static row appears only if TradingView fails.
+  const tickerWidget=document.querySelector('.ticker-widget');
+  const tickerFallback=document.querySelector('.ticker-static');
+  if(tickerWidget&&tickerFallback){
+    tickerFallback.classList.remove('is-visible');
+    let fallbackTimer=window.setTimeout(()=>{
+      if(!tickerWidget.querySelector('iframe')) tickerFallback.classList.add('is-visible');
+    },7000);
+    const syncTicker=()=>{
+      if(tickerWidget.querySelector('iframe')){
+        tickerFallback.classList.remove('is-visible');
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+    if('MutationObserver' in window) new MutationObserver(syncTicker).observe(tickerWidget,{childList:true,subtree:true});
+    syncTicker();
+  }
+  // Keep the existing news fallback behavior.
+  const newsWidget=document.querySelector('.news-widget .tradingview-widget-container__widget');
+  const newsFallback=document.querySelector('.news-placeholder');
+  if(newsWidget&&newsFallback&&('MutationObserver' in window)){
+    const checkNews=()=>{if(newsWidget.querySelector('iframe')) newsFallback.style.display='none';};
+    new MutationObserver(checkNews).observe(newsWidget,{childList:true,subtree:true});
+    checkNews();
+    setTimeout(checkNews,2500);
+  }
+  const sections=[...document.querySelectorAll('main section[id]')];
+  const links=[...document.querySelectorAll('.main-nav a')];
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        links.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));
+      }
+    }),{rootMargin:'-35% 0px -55% 0px'});
+    sections.forEach(section=>observer.observe(section));
+  }
+})();
+
+</script>
+
+<script>
+(function(){
+  const zh = {
+    ".main-nav a:nth-child(1)":"关于",
+    ".main-nav a:nth-child(2)":"业务",
+    ".main-nav a:nth-child(3)":"数字资产",
+    ".main-nav a:nth-child(4)":"市场",
+    ".main-nav a:nth-child(5)":"资讯",
+    ".main-nav a:nth-child(6)":"战略",
+    ".main-nav a:nth-child(7)":"公司",
+    ".main-nav a:nth-child(8)":"联系",
+    ".header-cta":"与 ORANGELOS 合作 <span>↗</span>",
+    ".hero .eyebrow":"<i></i> 数字金融基础设施",
+    ".hero h1":"数字金融。<br><em>构建全球市场连接。</em>",
+    ".hero-intro":"为加密衍生品交易、数字资产管理及跨境结算构建区块链基础设施。",
+    ".hero-actions .btn-gold":"探索我们的业务 <span>↗</span>",
+    ".hero-actions .btn-glass":"了解 ORANGELOS <span>↗</span>",
+    ".hero-principles":"<span>基础设施优先</span><b></b><span>风险意识</span><b></b><span>全球视野</span>",
+    ".hero-bottom span:first-child":"围绕数字价值流动构建",
+    ".hero-bottom span:last-child":"美国 · 洛杉矶",
+    ".ticker-label":"<span class=\"live-dot\"></span> 市场观察",
+    ".ticker-link":"查看市场 ↗",
+    ".about-section .eyebrow":"<i></i> 关于 ORANGELOS",
+    ".about-section .section-intro h2":"构建更互联的金融体系。",
+    ".about-section .lead":"ORANGELOS LLC 是一家专注于数字金融基础设施的金融科技初创公司。区块链是我们开展加密衍生品交易及数字资产管理相关工作的基础。",
+    ".about-section .text-link":"了解我们的发展战略 <span>↗</span>",
+    ".about-feature .micro-label":"长期愿景",
+    ".about-feature h3":"让数字资产<br>融入日常生活。",
+    ".about-feature p":"我们正朝着全球数字金融平台的方向建设，通过安全、稳定且高效的基础设施，让资产持有、管理与转移更加便捷。",
+    ".business-section .section-heading-row .eyebrow":"<i></i> 核心业务",
+    ".business-section .section-heading-row h2":"覆盖数字金融<br><em>每一层基础设施。</em>",
+    ".business-section .section-heading-row > p":"从数字资产交易与托管，到链上转账和国际结算，我们的发展路线图旨在连接数字价值流动背后的各类系统。",
+    ".business-card:nth-child(1) .card-top span":"01 / 市场",
+    ".business-card:nth-child(1) h3":"加密衍生品交易",
+    ".business-card:nth-child(1) p":"面向加密衍生品市场的区块链基础设施及相关服务。",
+    ".business-card:nth-child(1) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(2) .card-top span":"02 / 资产管理",
+    ".business-card:nth-child(2) h3":"数字资产管理",
+    ".business-card:nth-child(2) p":"用于日常数字资产管理的工具，并支持旨在维护资产价值的策略。",
+    ".business-card:nth-child(2) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(3) .card-top span":"03 / 策略",
+    ".business-card:nth-child(3) h3":"自动化收益策略",
+    ".business-card:nth-child(3) p":"作为数字资产管理平台的一部分，支持基于规则的收益策略。",
+    ".business-card:nth-child(3) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(4) .card-top span":"04 / 区块链",
+    ".business-card:nth-child(4) h3":"链上转账",
+    ".business-card:nth-child(4) p":"通过基于区块链的转账基础设施转移数字资产。",
+    ".business-card:nth-child(4) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(5) .card-top span":"05 / 结算",
+    ".business-card:nth-child(5) h3":"跨境结算",
+    ".business-card:nth-child(5) p":"使用面向数字资产构建的基础设施完成跨境转账结算。",
+    ".business-card:nth-child(5) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(6) .card-top span":"06 / 访问",
+    ".business-card:nth-child(6) h3":"托管与移动端访问",
+    ".business-card:nth-child(6) p":"通过安全的托管系统和移动产品管理及访问数字资产。",
+    ".business-card:nth-child(6) a":"探索 <span>↗</span>",
+    ".crypto-copy .eyebrow":"<i></i> 数字资产能力",
+    ".crypto-copy h2":"围绕人们使用数字资产的方式进行设计。",
+    ".crypto-copy p":"我们的平台围绕日常资产活动进行设计——涵盖交易、持仓管理、资产保护以及跨网络价值转移。",
+    ".crypto-copy .btn":"探索数字资产市场 <span>↗</span>",
+    ".crypto-feature:nth-child(1) h3":"交易基础设施",
+    ".crypto-feature:nth-child(1) p":"为用户接入加密衍生品市场提供基础设施。",
+    ".crypto-feature:nth-child(2) h3":"资产管理",
+    ".crypto-feature:nth-child(2) p":"用于查看、管理和保护数字资产持仓的工具。",
+    ".crypto-feature:nth-child(3) h3":"链上流转",
+    ".crypto-feature:nth-child(3) p":"区块链转账与跨境结算能力。",
+    ".markets-heading .eyebrow":"<i></i> 数字资产市场",
+    ".markets-heading h2":"理解市场脉络。<br><em>建立关联视角。</em>",
+    ".markets-heading > p":"关注加密货币市场、衍生品以及更广泛的市场指标。市场数据和报价由 TradingView 及其数据源提供。",
+    ".market-panel-head .micro-label":"市场终端",
+    ".market-panel-head h3":"加密货币市场终端",
+    ".market-panel-head p":"选择数字资产，查看价格历史并比较市场趋势。",
+    ".market-symbols > span":"可查看资产",
+    ".market-symbols small":"选择币种即可在本页切换上方图表，无需跳转到外部网站。报价可用性因交易所而异。",
+    ".fallback-top span:first-child":"BTC / USD · 市场图表",
+    ".fallback-top span:last-child":"TRADINGVIEW 数据",
+    ".fallback-foot span:first-child":"图表预览 · 实时行情由 TradingView 加载",
+    ".derivatives-copy .micro-label":"市场背景",
+    ".derivatives-copy h3":"衍生品与<br>全球市场",
+    ".derivatives-copy p":"关注加密衍生品，以及股票指数、黄金和外汇市场。数据可用性和报价延迟因交易品种及交易所而异。",
+    ".derivatives-copy .text-link":"浏览全球市场 <span>↗</span>",
+    ".derivatives-cards a:nth-child(1) span":"01 / 加密衍生品",
+    ".derivatives-cards a:nth-child(1) strong":"比特币永续期货",
+    ".derivatives-cards a:nth-child(2) span":"02 / 全球指数",
+    ".derivatives-cards a:nth-child(2) strong":"全球股票指数",
+    ".derivatives-cards a:nth-child(3) span":"03 / 传统市场",
+    ".derivatives-cards a:nth-child(3) strong":"黄金与外汇",
+    ".news-section .section-heading-row .eyebrow":"<i></i> 数字资产资讯",
+    ".news-section .section-heading-row h2":"理解市场动态，<br><em>连接行业脉络。</em>",
+    ".news-section .section-heading-row > p":"关注加密货币市场、衍生品和区块链技术的发展。新闻标题及市场报道由 TradingView 提供。",
+    ".news-themes article:nth-child(1) span":"01 / 市场主题",
+    ".news-themes article:nth-child(1) h3":"数字资产市场",
+    ".news-themes article:nth-child(1) p":"加密货币及数字资产生态系统的市场动态。",
+    ".news-themes article:nth-child(2) span":"02 / 市场结构",
+    ".news-themes article:nth-child(2) h3":"衍生品",
+    ".news-themes article:nth-child(2) p":"加密期货和永续合约的定价与市场趋势。",
+    ".news-themes article:nth-child(3) span":"03 / 技术",
+    ".news-themes article:nth-child(3) h3":"区块链基础设施",
+    ".news-themes article:nth-child(3) p":"托管、转账与结算背后的技术发展。",
+    ".feed-heading .micro-label":"市场情报",
+    ".feed-heading h3":"最新加密市场资讯",
+    ".feed-heading a":"查看全部 ↗",
+    ".placeholder-status":"<span class=\"live-dot\"></span> TRADINGVIEW 市场资讯",
+    ".placeholder-story:nth-child(1) span":"市场报道",
+    ".placeholder-story:nth-child(1) strong":"数字资产市场",
+    ".placeholder-story:nth-child(1) p":"加密资产市场动态及生态系统更新。",
+    ".placeholder-story:nth-child(2) span":"衍生品",
+    ".placeholder-story:nth-child(2) strong":"期货与永续合约",
+    ".placeholder-story:nth-child(2) p":"市场结构、定价与衍生品交易活动。",
+    ".placeholder-story:nth-child(3) span":"基础设施",
+    ".placeholder-story:nth-child(3) strong":"区块链技术",
+    ".placeholder-story:nth-child(3) p":"托管、转账和结算领域的发展。",
+    ".placeholder-foot":"当 TradingView 资讯源可用时，将在此加载最新标题。",
+    ".news-fallback":"TradingView 资讯源可用时，最新数字资产新闻将在此显示。",
+    ".strategy-section .section-heading-row .eyebrow":"<i></i> 全球战略",
+    ".strategy-section .section-heading-row h2":"全球视野。<br><em>稳健推进。</em>",
+    ".strategy-section .section-heading-row > p":"我们的发展重点包括技术基础、实用的资产管理能力，以及国际市场的实际要求。",
+    ".strategy-card:nth-child(1) .micro-label":"技术",
+    ".strategy-card:nth-child(1) h3":"平台基础",
+    ".strategy-card:nth-child(1) p":"构建稳定的区块链服务技术基础，包括支持资产托管和链上转账的基础设施。",
+    ".strategy-card:nth-child(2) .micro-label":"产品开发",
+    ".strategy-card:nth-child(2) h3":"日常资产管理",
+    ".strategy-card:nth-child(2) p":"开发移动端产品，帮助用户访问资产，并在平台内使用自动化策略。",
+    ".strategy-card:nth-child(3) .micro-label":"市场拓展",
+    ".strategy-card:nth-child(3) h3":"国际布局",
+    ".strategy-card:nth-child(3) p":"随着平台拓展至国际市场，逐步推进跨境结算能力。",
+    ".company-copy .eyebrow":"<i></i> 公司资料",
+    ".company-copy h2":"一家专注于<br><em>长期基础设施建设的公司。</em>",
+    ".company-copy > p":"ORANGELOS LLC 是一家在加利福尼亚州注册的有限责任公司，专注于数字金融基础设施、数字资产及衍生品。",
+    ".company-copy .btn":"加州企业登记查询 <span>↗</span>",
+    ".fact:nth-child(1) span":"法律实体名称",
+    ".fact:nth-child(2) span":"注册州",
+    ".fact:nth-child(2) strong":"美国加利福尼亚州",
+    ".fact:nth-child(3) span":"州务卿备案编号",
+    ".fact:nth-child(4) span":"注册日期",
+    ".fact:nth-child(4) strong":"2026年6月10日",
+    ".fact:nth-child(5) span":"公司业务重点",
+    ".fact:nth-child(5) strong":"数字金融基础设施",
+    ".fact:nth-child(6) span":"运营重点",
+    ".fact:nth-child(6) strong":"数字资产与衍生品",
+    ".fact:nth-child(7) span":"实体类型",
+    ".fact:nth-child(7) strong":"有限责任公司",
+    ".fact:nth-child(8) span":"主要办公地址",
+    ".careers-inner .eyebrow":"<i></i> 加入 ORANGELOS",
+    ".careers-inner h2":"共同建设下一阶段。",
+    ".careers-inner p":"我们正在组建团队与领导能力，为下一代数字金融基础设施的发展做好准备。",
+    ".careers-inner .btn":"招聘咨询 <span>↗</span>",
+    ".contact-section .section-heading-row .eyebrow":"<i></i> 联系团队",
+    ".contact-section .section-heading-row h2":"联系合适的团队。<br><em>开启下一步沟通。</em>",
+    ".contact-section .section-heading-row > p":"如有业务、合作、公司事务或招聘咨询，请联系下方相应团队。",
+    ".contact-card:nth-child(1) > span":"01 / 商务与合作",
+    ".contact-card:nth-child(1) h3":"公司领导团队",
+    ".contact-card:nth-child(1) p":"商务、合作及公司事务咨询。",
+    ".contact-card:nth-child(1) a":"Adeline@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(2) > span":"02 / 人才与文化",
+    ".contact-card:nth-child(2) h3":"人力资源",
+    ".contact-card:nth-child(2) p":"招聘及就业相关咨询。",
+    ".contact-card:nth-child(2) a":"irinasokolova@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(3) > span":"03 / 开始沟通",
+    ".contact-card:nth-child(3) h3":"与 ORANGELOS 合作",
+    ".contact-card:nth-child(3) p":"联系我们，探讨业务发展及战略合作机会。",
+    ".contact-card:nth-child(3) a":"联系我们 <b>↗</b>",
+    ".footer-nav a:nth-child(1)":"关于",
+    ".footer-nav a:nth-child(2)":"业务",
+    ".footer-nav a:nth-child(3)":"市场",
+    ".footer-nav a:nth-child(4)":"资讯",
+    ".footer-nav a:nth-child(5)":"战略",
+    ".footer-nav a:nth-child(6)":"公司",
+    ".footer-nav a:nth-child(7)":"联系",
+    ".back-top":"返回顶部 ↑",
+    ".footer-bottom > div span":"数字金融基础设施",
+    ".footer-bottom > p":"数字资产价格可能波动。杠杆衍生品可能放大收益与损失。图表和新闻仅供一般信息参考。市场数据、报价及更新时间取决于所选数据源和交易品种。",
+    ".footer-bottom > small":"© ORANGELOS LLC. 保留所有权利。市场数据及新闻由 TradingView 提供。"
+  };
+
+
+  const ja=["会社概要","事業内容","デジタル資産","マーケット","ニュース","戦略","企業情報","お問い合わせ","ORANGELOS と提携する <span>↗</span>","<i></i> デジタル金融インフラ","デジタル金融。<br><em>グローバル市場のために。</em>","暗号資産デリバティブ取引、デジタル資産管理、クロスボーダー決済を支えるブロックチェーン基盤を構築します。","事業内容を見る <span>↗</span>","ORANGELOS について <span>↗</span>","<span>インフラを最優先</span><b></b><span>リスクを重視</span><b></b><span>グローバルな視点</span>","デジタル価値の移動を支える基盤","米国・ロサンゼルス","<span class=\"live-dot\"></span> マーケット情報","市場を見る ↗","<i></i> ORANGELOS について","よりつながる金融システムの構築。","ORANGELOS LLC は、デジタル金融インフラに注力するフィンテック企業です。ブロックチェーンを基盤に、暗号資産デリバティブ取引やデジタル資産管理に関する取り組みを進めています。","戦略を見る <span>↗</span>","長期的なビジョン","デジタル資産を<br>日常の一部に。","安全で安定した効率的なインフラを通じて、資産の保有、管理、移転をより便利にするグローバルなデジタル金融プラットフォームを目指しています。","<i></i> 事業領域","デジタル金融の<br><em>あらゆるインフラ層を支える。</em>","デジタル資産取引やカストディから、オンチェーン送金、国際決済まで。デジタル価値の移動を支える各種システムをつなぐことを目指しています。","01 / マーケット","暗号資産デリバティブ取引","暗号資産デリバティブ市場を支えるブロックチェーンインフラと関連サービス。","詳しく見る <span>↗</span>","02 / 資産管理","デジタル資産管理","日常的なデジタル資産管理ツールと、資産価値の維持を目指す戦略を支援します。","詳しく見る <span>↗</span>","03 / 戦略","自動化された運用戦略","デジタル資産管理プラットフォームの一環として、ルールに基づく運用戦略を支援します。","詳しく見る <span>↗</span>","04 / ブロックチェーン","オンチェーン送金","ブロックチェーンを活用した送金インフラを通じてデジタル資産を移転します。","詳しく見る <span>↗</span>","05 / 決済","クロスボーダー決済","デジタル資産向けに設計されたインフラを活用し、国境を越えた送金と決済を支援します。","詳しく見る <span>↗</span>","06 / アクセス","カストディとモバイルアクセス","安全なカストディシステムとモバイル製品を通じて、デジタル資産を管理・利用できます。","詳しく見る <span>↗</span>","<i></i> デジタル資産の機能","デジタル資産の使われ方を起点に設計。","当社のプラットフォームは、取引、保有資産の管理、資産保護、ネットワークをまたぐ価値の移転など、日常的な資産活動を中心に設計されています。","デジタル資産市場を見る <span>↗</span>","取引インフラ","暗号資産デリバティブ市場へのアクセスを支えるインフラ。","資産管理","デジタル資産の保有状況を確認、管理、保護するためのツール。","オンチェーン移転","ブロックチェーン送金とクロスボーダー決済機能。","<i></i> デジタル資産市場","市場の動きを捉える。<br><em>つながりを理解する。</em>","暗号資産市場、デリバティブ、幅広い市場指標を取り上げます。市場データと価格情報は TradingView およびそのデータ提供元から提供されます。","マーケット端末","暗号資産マーケット端末","デジタル資産を選択し、価格履歴を確認して市場動向を比較できます。","閲覧可能な資産","銘柄を選択すると、このページ内のチャートが切り替わります。外部サイトには移動しません。","BTC / USD · マーケットチャート","TRADINGVIEW データ","チャートプレビュー · ライブ相場は TradingView が読み込みます","市場の背景","デリバティブと<br>グローバル市場","暗号資産デリバティブに加え、株価指数、金、外国為替市場にも注目します。データの提供状況や価格の遅延は銘柄と取引所によって異なります。","グローバル市場を見る <span>↗</span>","01 / 暗号資産デリバティブ","ビットコイン無期限先物","02 / グローバル指数","世界の株価指数","03 / 伝統的市場","金と外国為替","<i></i> デジタル資産ニュース","市場の動きを理解し、<br><em>業界の流れをつなぐ。</em>","暗号資産市場、デリバティブ、ブロックチェーン技術の動向を取り上げます。ニュース見出しと市場レポートは TradingView から提供されます。","01 / 市場テーマ","デジタル資産市場","暗号資産およびデジタル資産エコシステムの市場動向。","02 / 市場構造","デリバティブ","暗号資産先物と無期限契約の価格形成および市場動向。","03 / テクノロジー","ブロックチェーンインフラ","カストディ、送金、決済を支える技術の進展。","マーケットインテリジェンス","最新の暗号資産ニュース","すべて見る ↗","<span class=\"live-dot\"></span> TRADINGVIEW マーケットニュース","市場レポート","デジタル資産市場","暗号資産市場の動向とエコシステムの最新情報。","デリバティブ","先物と無期限契約","市場構造、価格形成、デリバティブ取引の動向。","インフラ","ブロックチェーン技術","カストディ、送金、決済分野の進展。","TradingView のニュースフィードが利用可能になると、最新の見出しがここに表示されます。","TradingView のニュースフィードが利用可能になると、最新のデジタル資産ニュースがここに表示されます。","<i></i> グローバル戦略","グローバルな視点。<br><em>着実な前進。</em>","技術基盤、実用的な資産管理機能、そして国際市場の実務要件を重視して開発を進めています。","テクノロジー","プラットフォーム基盤","資産カストディやオンチェーン送金を支えるインフラを含め、安定したブロックチェーンサービスの技術基盤を構築します。","製品開発","日常的な資産管理","ユーザーが資産にアクセスし、プラットフォーム内で自動化戦略を利用できるモバイル製品を開発します。","市場展開","国際展開","プラットフォームの国際展開に合わせて、クロスボーダー決済機能を段階的に推進します。","<i></i> 会社情報","長期的なインフラ構築に<br><em>取り組む企業。</em>","ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに注力するカリフォルニア州登録の有限責任会社です。","カリフォルニア州の企業登録を確認 <span>↗</span>","法人名","設立州","米国カリフォルニア州","州務長官登録番号","設立日","2026年6月10日","事業領域","デジタル金融インフラ","事業運営の重点","デジタル資産とデリバティブ","法人形態","有限責任会社","主たるオフィス所在地","<i></i> ORANGELOS に参加する","次のステージを共につくる。","次世代のデジタル金融インフラの発展に向けて、チームとリーダーシップ体制を構築しています。","採用に関するお問い合わせ <span>↗</span>","<i></i> チームへのお問い合わせ","担当チームにご連絡ください。<br><em>次の対話を始めましょう。</em>","事業、パートナーシップ、会社情報、採用に関するお問い合わせは、以下の窓口までご連絡ください。","01 / ビジネス・提携","経営チーム","事業、提携、会社関連のお問い合わせ。","Adeline@orangelos.com <b>↗</b>","02 / 人材・カルチャー","人事","採用およびキャリアに関するお問い合わせ。","irinasokolova@orangelos.com <b>↗</b>","03 / 対話を始める","ORANGELOS と提携する","事業開発や戦略的パートナーシップの機会について、ぜひお問い合わせください。","お問い合わせ <b>↗</b>","会社概要","事業内容","マーケット","ニュース","戦略","企業情報","お問い合わせ","トップへ戻る ↑","デジタル金融インフラ","デジタル資産の価格は変動する可能性があります。レバレッジを利用したデリバティブは利益と損失の両方を拡大させる可能性があります。チャートとニュースは一般的な情報提供のみを目的としています。市場データ、価格情報、更新頻度は選択したデータソースおよび銘柄によって異なります。","© ORANGELOS LLC. All rights reserved. 市場データおよびニュースは TradingView から提供されています。"];
+  const ko=["회사 소개","사업","디지털 자산","시장","뉴스","전략","회사 정보","문의하기","ORANGELOS와 파트너십 <span>↗</span>","<i></i> 디지털 금융 인프라","디지털 금융.<br><em>글로벌 시장을 위한 기반.</em>","암호화폐 파생상품 거래, 디지털 자산 관리 및 국가 간 결제를 지원하는 블록체인 인프라를 구축합니다.","사업 살펴보기 <span>↗</span>","ORANGELOS 소개 <span>↗</span>","<span>인프라 우선</span><b></b><span>리스크 중심</span><b></b><span>글로벌 관점</span>","디지털 가치의 이동을 위한 기반","미국 · 로스앤젤레스","<span class=\"live-dot\"></span> 시장 동향","시장 살펴보기 ↗","<i></i> ORANGELOS 소개","더욱 연결된 금융 시스템을 구축합니다.","ORANGELOS LLC는 디지털 금융 인프라에 집중하는 핀테크 기업입니다. 블록체인을 기반으로 암호화폐 파생상품 거래와 디지털 자산 관리 관련 사업을 추진합니다.","전략 살펴보기 <span>↗</span>","장기 비전","디지털 자산을<br>일상의 일부로.","안전하고 안정적이며 효율적인 인프라를 통해 자산의 보유, 관리 및 이전을 더욱 편리하게 만드는 글로벌 디지털 금융 플랫폼을 지향합니다.","<i></i> 핵심 사업","디지털 금융의<br><em>모든 인프라 계층을 연결합니다.</em>","디지털 자산 거래와 수탁부터 온체인 송금 및 국제 결제까지, 디지털 가치의 이동을 뒷받침하는 다양한 시스템을 연결하는 것을 목표로 합니다.","01 / 시장","암호화폐 파생상품 거래","암호화폐 파생상품 시장을 지원하는 블록체인 인프라 및 관련 서비스.","자세히 보기 <span>↗</span>","02 / 자산 관리","디지털 자산 관리","일상적인 디지털 자산 관리를 위한 도구와 자산 가치 유지를 목표로 하는 전략을 지원합니다.","자세히 보기 <span>↗</span>","03 / 전략","자동화된 운용 전략","디지털 자산 관리 플랫폼의 일부로 규칙 기반 운용 전략을 지원합니다.","자세히 보기 <span>↗</span>","04 / 블록체인","온체인 송금","블록체인 기반 송금 인프라를 통해 디지털 자산을 이전합니다.","자세히 보기 <span>↗</span>","05 / 결제","국가 간 결제","디지털 자산을 위해 설계된 인프라를 활용해 국가 간 송금과 결제를 지원합니다.","자세히 보기 <span>↗</span>","06 / 접근성","수탁 및 모바일 액세스","안전한 수탁 시스템과 모바일 제품을 통해 디지털 자산을 관리하고 이용할 수 있습니다.","자세히 보기 <span>↗</span>","<i></i> 디지털 자산 역량","사람들이 디지털 자산을 사용하는 방식에 맞춰 설계합니다.","당사의 플랫폼은 거래, 보유 자산 관리, 자산 보호 및 네트워크 간 가치 이전 등 일상적인 자산 활동을 중심으로 설계되었습니다.","디지털 자산 시장 살펴보기 <span>↗</span>","거래 인프라","암호화폐 파생상품 시장 접근을 지원하는 인프라.","자산 관리","디지털 자산 보유 현황을 확인하고 관리하며 보호하기 위한 도구.","온체인 이동","블록체인 송금 및 국가 간 결제 기능.","<i></i> 디지털 자산 시장","시장 흐름을 이해합니다.<br><em>연결된 관점으로 살펴봅니다.</em>","암호화폐 시장, 파생상품 및 폭넓은 시장 지표를 다룹니다. 시장 데이터와 시세 정보는 TradingView 및 해당 데이터 제공업체가 제공합니다.","마켓 터미널","암호화폐 마켓 터미널","디지털 자산을 선택해 가격 이력을 확인하고 시장 동향을 비교하세요.","조회 가능한 자산","자산을 선택하면 이 페이지의 차트가 바로 전환됩니다. 외부 사이트로 이동하지 않습니다.","BTC / USD · 시장 차트","TRADINGVIEW 데이터","차트 미리보기 · 실시간 시세는 TradingView에서 불러옵니다","시장 환경","파생상품과<br>글로벌 시장","암호화폐 파생상품과 함께 주가지수, 금 및 외환 시장을 살펴봅니다. 데이터 제공 여부와 시세 지연은 상품 및 거래소에 따라 다릅니다.","글로벌 시장 둘러보기 <span>↗</span>","01 / 암호화폐 파생상품","비트코인 무기한 선물","02 / 글로벌 지수","글로벌 주가지수","03 / 전통 시장","금 및 외환","<i></i> 디지털 자산 뉴스","시장 동향을 이해하고,<br><em>산업의 흐름을 연결합니다.</em>","암호화폐 시장, 파생상품 및 블록체인 기술의 동향을 다룹니다. 뉴스 헤드라인과 시장 보도는 TradingView에서 제공합니다.","01 / 시장 주제","디지털 자산 시장","암호화폐 및 디지털 자산 생태계의 시장 동향.","02 / 시장 구조","파생상품","암호화폐 선물 및 무기한 계약의 가격 형성과 시장 동향.","03 / 기술","블록체인 인프라","수탁, 송금 및 결제 기반 기술의 발전.","시장 인텔리전스","최신 암호화폐 시장 뉴스","전체 보기 ↗","<span class=\"live-dot\"></span> TRADINGVIEW 시장 뉴스","시장 보도","디지털 자산 시장","암호화폐 시장 동향 및 생태계 업데이트.","파생상품","선물 및 무기한 계약","시장 구조, 가격 형성 및 파생상품 거래 동향.","인프라","블록체인 기술","수탁, 송금 및 결제 분야의 발전.","TradingView 뉴스 피드를 사용할 수 있게 되면 최신 헤드라인이 여기에 표시됩니다.","TradingView 뉴스 피드를 사용할 수 있게 되면 최신 디지털 자산 뉴스가 여기에 표시됩니다.","<i></i> 글로벌 전략","글로벌 관점.<br><em>체계적인 실행.</em>","기술 기반, 실용적인 자산 관리 역량 및 국제 시장의 실제 요구사항을 중심으로 개발을 추진합니다.","기술","플랫폼 기반","자산 수탁 및 온체인 송금을 지원하는 인프라를 포함해 안정적인 블록체인 서비스 기술 기반을 구축합니다.","제품 개발","일상적인 자산 관리","사용자가 자산에 접근하고 플랫폼 내에서 자동화 전략을 이용할 수 있도록 모바일 제품을 개발합니다.","시장 확장","글로벌 진출","플랫폼의 국제 시장 확장에 맞춰 국가 간 결제 역량을 단계적으로 추진합니다.","<i></i> 회사 정보","장기적인 인프라 구축에<br><em>집중하는 기업.</em>","ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품에 집중하는 캘리포니아주 등록 유한책임회사입니다.","캘리포니아 기업 등록 확인 <span>↗</span>","법인명","설립 주","미국 캘리포니아주","주 국무장관 등록 번호","설립일","2026년 6월 10일","사업 분야","디지털 금융 인프라","운영 중점","디지털 자산 및 파생상품","법인 형태","유한책임회사","주요 사무소","<i></i> ORANGELOS와 함께하기","다음 단계를 함께 만들어갑니다.","차세대 디지털 금융 인프라의 발전을 위해 팀과 리더십을 구축하고 있습니다.","채용 문의 <span>↗</span>","<i></i> 담당 팀에 문의하기","적합한 팀에 연락하세요.<br><em>다음 대화를 시작해 보세요.</em>","사업, 파트너십, 회사 관련 사항 또는 채용 문의는 아래 담당 팀으로 연락해 주세요.","01 / 사업 및 파트너십","경영진","사업, 파트너십 및 회사 관련 문의.","Adeline@orangelos.com <b>↗</b>","02 / 인재 및 문화","인사팀","채용 및 커리어 관련 문의.","irinasokolova@orangelos.com <b>↗</b>","03 / 대화 시작하기","ORANGELOS와 파트너십","사업 개발 및 전략적 파트너십 기회를 논의하려면 문의해 주세요.","문의하기 <b>↗</b>","회사 소개","사업","시장","뉴스","전략","회사 정보","문의하기","맨 위로 ↑","디지털 금융 인프라","디지털 자산 가격은 변동할 수 있습니다. 레버리지 파생상품은 수익과 손실을 모두 확대할 수 있습니다. 차트와 뉴스는 일반적인 정보 제공 목적으로만 제공됩니다. 시장 데이터, 시세 및 업데이트 주기는 선택한 데이터 소스와 상품에 따라 다릅니다.","© ORANGELOS LLC. 모든 권리 보유. 시장 데이터 및 뉴스는 TradingView에서 제공합니다."];
+  const es=["Acerca de","Negocios","Activos digitales","Mercados","Noticias","Estrategia","Empresa","Contacto","Asociarse con ORANGELOS <span>↗</span>","<i></i> INFRAESTRUCTURA FINANCIERA DIGITAL","Finanzas digitales.<br><em>Diseñadas para mercados globales.</em>","Desarrollamos infraestructura blockchain para el trading de derivados cripto, la gestión de activos digitales y la liquidación transfronteriza.","Explorar nuestro negocio <span>↗</span>","Acerca de ORANGELOS <span>↗</span>","<span>Infraestructura primero</span><b></b><span>Enfoque en riesgos</span><b></b><span>Perspectiva global</span>","Construida para el movimiento del valor digital","Los Ángeles · Estados Unidos","<span class=\"live-dot\"></span> Panorama del mercado","Explorar mercados ↗","<i></i> ACERCA DE ORANGELOS","Construyendo un sistema financiero más conectado.","ORANGELOS LLC es una empresa fintech centrada en la infraestructura financiera digital. La tecnología blockchain constituye la base de nuestro trabajo en trading de derivados cripto y gestión de activos digitales.","Conoce nuestra estrategia <span>↗</span>","Visión a largo plazo","Hacer que los activos digitales<br>formen parte de la vida diaria.","Avanzamos hacia una plataforma financiera digital global que facilite la tenencia, gestión y transferencia de activos mediante una infraestructura segura, estable y eficiente.","<i></i> ÁREAS DE NEGOCIO","Infraestructura para<br><em>cada capa de las finanzas digitales.</em>","Desde el trading y la custodia de activos digitales hasta las transferencias on-chain y la liquidación internacional, nuestra hoja de ruta busca conectar los sistemas que hacen posible el movimiento del valor digital.","01 / MERCADOS","Trading de derivados cripto","Infraestructura blockchain y servicios relacionados para los mercados de derivados de criptoactivos.","Explorar <span>↗</span>","02 / GESTIÓN DE ACTIVOS","Gestión de activos digitales","Herramientas para la gestión diaria de activos digitales y estrategias orientadas a preservar su valor.","Explorar <span>↗</span>","03 / ESTRATEGIA","Estrategias automatizadas de rendimiento","Como parte de nuestra plataforma de gestión de activos digitales, ofrecemos soporte para estrategias basadas en reglas.","Explorar <span>↗</span>","04 / BLOCKCHAIN","Transferencias on-chain","Transferencia de activos digitales mediante infraestructura basada en blockchain.","Explorar <span>↗</span>","05 / LIQUIDACIÓN","Liquidación transfronteriza","Infraestructura diseñada para activos digitales que facilita transferencias y liquidaciones entre países.","Explorar <span>↗</span>","06 / ACCESO","Custodia y acceso móvil","Gestión y acceso a activos digitales mediante sistemas de custodia seguros y productos móviles.","Explorar <span>↗</span>","<i></i> CAPACIDADES DE ACTIVOS DIGITALES","Diseñada en torno a cómo las personas utilizan los activos digitales.","Nuestra plataforma se centra en la actividad cotidiana con activos: trading, gestión de posiciones, protección de activos y transferencia de valor entre redes.","Explorar los mercados de activos digitales <span>↗</span>","Infraestructura de trading","Infraestructura para facilitar el acceso a los mercados de derivados cripto.","Gestión de activos","Herramientas para consultar, gestionar y proteger posiciones en activos digitales.","Movimiento on-chain","Capacidades de transferencia blockchain y liquidación transfronteriza.","<i></i> MERCADOS DE ACTIVOS DIGITALES","Comprender el mercado.<br><em>Ver las conexiones.</em>","Seguimos los mercados cripto, los derivados y una gama más amplia de indicadores. Los datos de mercado y las cotizaciones son proporcionados por TradingView y sus proveedores de datos.","Terminal de mercado","Terminal de mercados cripto","Selecciona un activo digital para consultar su historial de precios y comparar tendencias del mercado.","Activos disponibles","Selecciona un activo para actualizar el gráfico en esta misma página, sin abrir otro sitio. La disponibilidad de cotizaciones depende del exchange.","BTC / USD · Gráfico de mercado","DATOS DE TRADINGVIEW","Vista previa del gráfico · TradingView carga los precios en tiempo real","Contexto de mercado","Derivados y<br>mercados globales","Seguimos los derivados cripto, así como los índices bursátiles, el oro y los mercados de divisas. La disponibilidad de datos y los retrasos en las cotizaciones varían según el instrumento y el exchange.","Explorar mercados globales <span>↗</span>","01 / DERIVADOS CRIPTO","Futuros perpetuos de Bitcoin","02 / ÍNDICES GLOBALES","Índices bursátiles globales","03 / MERCADOS TRADICIONALES","Oro y divisas","<i></i> NOTICIAS DE ACTIVOS DIGITALES","Comprender los movimientos del mercado y<br><em>conectar las tendencias del sector.</em>","Seguimos la evolución de los mercados cripto, los derivados y la tecnología blockchain. Los titulares y reportes de mercado son proporcionados por TradingView.","01 / TEMA DE MERCADO","Mercados de activos digitales","Movimientos del mercado en el ecosistema de criptomonedas y activos digitales.","02 / ESTRUCTURA DE MERCADO","Derivados","Precios y tendencias de mercado de futuros cripto y contratos perpetuos.","03 / TECNOLOGÍA","Infraestructura blockchain","Avances tecnológicos detrás de la custodia, las transferencias y la liquidación.","Inteligencia de mercado","Últimas noticias del mercado cripto","Ver todo ↗","<span class=\"live-dot\"></span> NOTICIAS DE MERCADO DE TRADINGVIEW","Noticias de mercado","Mercados de activos digitales","Movimientos del mercado cripto y actualizaciones del ecosistema.","Derivados","Futuros y contratos perpetuos","Estructura de mercado, formación de precios y actividad de trading de derivados.","Infraestructura","Tecnología blockchain","Avances en custodia, transferencias y liquidación.","Los titulares más recientes aparecerán aquí cuando esté disponible el feed de noticias de TradingView.","Las últimas noticias sobre activos digitales aparecerán aquí cuando esté disponible el feed de TradingView.","<i></i> ESTRATEGIA GLOBAL","Perspectiva global.<br><em>Avance disciplinado.</em>","Nuestro desarrollo se centra en las bases tecnológicas, las capacidades prácticas de gestión de activos y las necesidades reales de los mercados internacionales.","Tecnología","Base de la plataforma","Construimos una base tecnológica estable para servicios blockchain, incluida la infraestructura que respalda la custodia de activos y las transferencias on-chain.","Desarrollo de productos","Gestión diaria de activos","Desarrollamos productos móviles que ayudan a los usuarios a acceder a sus activos y utilizar estrategias automatizadas dentro de la plataforma.","Expansión de mercado","Alcance internacional","A medida que la plataforma se expanda a mercados internacionales, desarrollaremos gradualmente capacidades de liquidación transfronteriza.","<i></i> INFORMACIÓN DE LA EMPRESA","Una empresa centrada en<br><em>construir infraestructura a largo plazo.</em>","ORANGELOS LLC es una sociedad de responsabilidad limitada registrada en California, centrada en infraestructura financiera digital, activos digitales y derivados.","Consultar el registro empresarial de California <span>↗</span>","Nombre legal de la entidad","Estado de constitución","California, Estados Unidos","Número de registro ante la Secretaría de Estado","Fecha de constitución","10 de junio de 2026","Enfoque empresarial","Infraestructura financiera digital","Enfoque operativo","Activos digitales y derivados","Tipo de entidad","Sociedad de responsabilidad limitada","Oficina principal","<i></i> ÚNETE A ORANGELOS","Construyamos juntos la siguiente etapa.","Estamos formando un equipo y una estructura de liderazgo para impulsar la próxima generación de infraestructura financiera digital.","Consultas de empleo <span>↗</span>","<i></i> CONTACTA CON NUESTRO EQUIPO","Conecta con el equipo adecuado.<br><em>Iniciemos la conversación.</em>","Para consultas sobre negocios, alianzas, asuntos corporativos o empleo, ponte en contacto con el equipo correspondiente.","01 / NEGOCIOS Y ALIANZAS","Equipo directivo","Consultas sobre negocios, alianzas y asuntos corporativos.","Adeline@orangelos.com <b>↗</b>","02 / TALENTO Y CULTURA","Recursos Humanos","Consultas sobre contratación y oportunidades profesionales.","irinasokolova@orangelos.com <b>↗</b>","03 / INICIAR UNA CONVERSACIÓN","Asociarse con ORANGELOS","Contáctanos para conversar sobre oportunidades de desarrollo empresarial y alianzas estratégicas.","Contáctanos <b>↗</b>","Acerca de","Negocios","Mercados","Noticias","Estrategia","Empresa","Contacto","Volver arriba ↑","Infraestructura financiera digital","Los precios de los activos digitales pueden fluctuar. Los derivados apalancados pueden amplificar tanto las ganancias como las pérdidas. Los gráficos y las noticias se ofrecen únicamente con fines informativos generales. Los datos de mercado, las cotizaciones y la frecuencia de actualización dependen de la fuente de datos y del instrumento seleccionado.","© ORANGELOS LLC. Todos los derechos reservados. Los datos de mercado y las noticias son proporcionados por TradingView."];
+
+  const localized = {
+    ja:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,ja[index]])),
+    ko:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,ko[index]])),
+    es:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,es[index]]))
+  };
+
+  const originals = new WeakMap();
+  function applyLanguage(lang, refreshWidgets){
+    const dictionary = lang === 'zh' ? zh : (localized[lang] || {});
+    Object.keys(zh).forEach(selector=>{
+      document.querySelectorAll(selector).forEach(el=>{
+        if(!originals.has(el)) originals.set(el,el.innerHTML);
+        el.innerHTML = lang === 'en' ? originals.get(el) : (dictionary[selector] ?? originals.get(el));
+      });
+    });
+    const languageMeta = {
+      zh:{html:'zh-CN',code:'CN',label:'简体中文',aria:'当前语言：简体中文',menu:'选择网站语言',title:'ORANGELOS｜数字金融基础设施'},
+      en:{html:'en',code:'EN',label:'English',aria:'Current language: English',menu:'Choose website language',title:'ORANGELOS | Digital Finance. Built for Global Markets.'},
+      ja:{html:'ja',code:'JP',label:'日本語',aria:'現在の言語：日本語',menu:'ウェブサイトの言語を選択',title:'ORANGELOS｜デジタル金融インフラ'},
+      ko:{html:'ko',code:'KR',label:'한국어',aria:'현재 언어: 한국어',menu:'웹사이트 언어 선택',title:'ORANGELOS｜디지털 금융 인프라'},
+      es:{html:'es',code:'ES',label:'Español',aria:'Idioma actual: Español',menu:'Elegir idioma del sitio web',title:'ORANGELOS | Infraestructura financiera digital'}
+    };
+    const meta=languageMeta[lang]||languageMeta.en;
+    document.documentElement.lang=meta.html;
+    document.title=meta.title;
+    document.querySelectorAll('.language-option[data-language]').forEach(btn=>{
+      const active=btn.dataset.language===lang;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-current',active?'true':'false');
+      btn.setAttribute('aria-checked',String(active));
+    });
+    const code=document.querySelector('.language-code');
+    const trigger=document.querySelector('.language-trigger');
+    if(code)code.textContent=meta.code;
+    if(trigger)trigger.setAttribute('aria-label',meta.aria);
+    const languageMenu=document.querySelector('.language-menu');
+    if(languageMenu)languageMenu.setAttribute('aria-label',meta.menu);
+    try{localStorage.setItem('orangelos-language',lang);}catch(e){}
+    if(refreshWidgets)rebuildWidgets(lang);
+  }
+
+  let currentChartSymbol='BITSTAMP:BTCUSD';
+  function mountChartWidget(locale){
+    const box=document.querySelector('.chart-widget');
+    if(!box)return;
+    box.querySelectorAll('script[src*="embed-widget"],iframe').forEach(node=>node.remove());
+    const widget=box.querySelector('.tradingview-widget-container__widget');
+    if(widget)widget.innerHTML='';
+    const script=document.createElement('script');
+    script.type='text/javascript';
+    script.async=true;
+    script.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+    script.textContent=JSON.stringify({
+      allow_symbol_change:true,calendar:false,details:false,hide_side_toolbar:false,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,
+      interval:'D',save_image:false,style:'1',symbol:currentChartSymbol,theme:'dark',timezone:'Etc/UTC',
+      backgroundColor:'#0A1A2B',gridColor:'rgba(255,255,255,0.055)',withdateranges:true,compareSymbols:[],studies:[],autosize:true,locale
+    });
+    box.appendChild(script);
+  }
+
+  function rebuildWidgets(lang){
+    const locale=({zh:'zh_CN',en:'en',ja:'ja',ko:'ko',es:'es'})[lang]||'en';
+    const configs=[
+      ['.ticker-widget','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',{
+        symbols:[{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'BITSTAMP:ETHUSD',title:'Ethereum'},{proName:'BINANCE:SOLUSDT',title:'Solana'},{proName:'BINANCE:XRPUSDT',title:'XRP'},{proName:'BINANCE:BNBUSDT',title:'BNB'}],
+        showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'adaptive'
+      }],
+      ['.news-widget','https://s3.tradingview.com/external-embedding/embed-widget-timeline.js',{
+        feedMode:'market',market:'crypto',isTransparent:true,displayMode:'regular',width:'100%',height:'460',colorTheme:'dark'
+      }]
+    ];
+    configs.forEach(([selector,src,config])=>{
+      const box=document.querySelector(selector);
+      if(!box)return;
+      box.querySelectorAll('script[src*="embed-widget"],iframe').forEach(node=>node.remove());
+      const widget=box.querySelector('.tradingview-widget-container__widget');
+      if(widget)widget.innerHTML='';
+      const script=document.createElement('script');
+      script.type='text/javascript';
+      script.async=true;
+      script.src=src;
+      script.textContent=JSON.stringify({...config,locale});
+      box.appendChild(script);
+    });
+    mountChartWidget(locale);
+  }
+
+  const coinButtons=[...document.querySelectorAll('.market-symbols .coin-chip[data-symbol]')];
+  coinButtons.forEach(button=>{
+    button.addEventListener('click',()=>{
+      const symbol=button.dataset.symbol;
+      if(!symbol)return;
+      currentChartSymbol=symbol;
+      coinButtons.forEach(chip=>chip.setAttribute('aria-pressed',String(chip===button)));
+      const label=button.querySelector('strong')?.textContent||symbol.split(':').pop();
+      const fallbackTitle=document.querySelector('.fallback-top span:first-child');
+      const fallbackSymbol=document.querySelector('.fallback-foot span:last-child');
+      if(fallbackTitle)fallbackTitle.textContent=label+' · MARKET CHART';
+      if(fallbackSymbol)fallbackSymbol.textContent=label;
+      let locale='en';
+      try{locale=({zh:'zh_CN',en:'en',ja:'ja',ko:'ko',es:'es'})[localStorage.getItem('orangelos-language')||'en']||'en';}catch(e){}
+      mountChartWidget(locale);
+    });
+  });
+
+  const languageSwitch=document.querySelector('.language-switch');
+  const languageTrigger=document.querySelector('.language-trigger');
+  const languageMenu=document.querySelector('.language-menu');
+  function closeLanguageMenu(){
+    if(!languageMenu||!languageTrigger)return;
+    languageMenu.hidden=true;
+    languageTrigger.setAttribute('aria-expanded','false');
+  }
+  if(languageSwitch&&languageTrigger&&languageMenu){
+    languageTrigger.addEventListener('click',()=>{
+      const opening=languageMenu.hidden;
+      languageMenu.hidden=!opening;
+      languageTrigger.setAttribute('aria-expanded',String(opening));
+    });
+    languageMenu.querySelectorAll('.language-option[data-language]').forEach(option=>{
+      option.addEventListener('click',()=>{
+        applyLanguage(option.dataset.language,true);
+        closeLanguageMenu();
+        languageTrigger.focus();
+      });
+    });
+    document.addEventListener('click',event=>{
+      if(!languageSwitch.contains(event.target))closeLanguageMenu();
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!languageMenu.hidden){
+        closeLanguageMenu();
+        languageTrigger.focus();
+      }
+      if(event.key==='ArrowDown'&&document.activeElement===languageTrigger){
+        event.preventDefault();
+        languageMenu.hidden=false;
+        languageTrigger.setAttribute('aria-expanded','true');
+        languageMenu.querySelector('.language-option:not([disabled])')?.focus();
+      }
+    });
+  }
+  let saved='en';
+  try{saved=localStorage.getItem('orangelos-language')||'en';}catch(e){}
+  if(!['zh','en','ja','ko','es'].includes(saved))saved='en';
+  applyLanguage(saved,saved!=='en');
+
+  const revealSelectors=[
+    '.about-section .section-intro','.about-section .about-feature',
+    '.business-section .section-heading-row','.business-card',
+    '.crypto-copy','.crypto-feature',
+    '.markets-section .section-heading-row','.market-panel','.derivatives-row',
+    '.news-section .section-heading-row','.news-themes article','.news-feed-card',
+    '.strategy-section .section-heading-row','.strategy-card',
+    '.company-copy','.company-facts .fact',
+    '.careers-inner > div','.careers-inner > a',
+    '.contact-section .section-heading-row','.contact-card'
+  ];
+  const revealNodes=[...document.querySelectorAll(revealSelectors.join(','))];
+  document.documentElement.classList.add('js-reveal');
+  revealNodes.forEach(node=>node.classList.add('scroll-reveal'));
+  ['.business-card','.crypto-feature','.news-themes article','.strategy-card','.company-facts .fact','.contact-card'].forEach(selector=>{
+    document.querySelectorAll(selector).forEach((node,index)=>node.style.setProperty('--reveal-delay',((index%6)*75)+'ms'));
+  });
+  if('IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    revealNodes.forEach(node=>revealObserver.observe(node));
+  }else{
+    revealNodes.forEach(node=>node.classList.add('is-visible'));
+  }
+})();
+
+</script>
+</body>
+</html>
