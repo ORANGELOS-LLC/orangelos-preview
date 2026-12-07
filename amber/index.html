@@ -762,6 +762,430 @@ a:focus-visible,button:focus-visible{outline:2px solid #f4b85f;outline-offset:4p
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+
+/* B VERSION — final refinement. Keep the existing ORANGELOS logo asset untouched. */
+:root{
+  --b-bg:#080604;
+  --b-panel:#100b08;
+  --b-gold:#e9a447;
+  --b-gold-light:#ffd18a;
+  --b-white:#fbf8f2;
+  --b-muted:rgba(245,238,227,.78);
+}
+html{scroll-padding-top:96px}
+body{
+  background:var(--b-bg)!important;
+  color:var(--b-white);
+  font-family:Inter,Manrope,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  overflow-x:hidden;
+}
+body:before{z-index:80;inset:10px;pointer-events:none}
+.site-header{
+  height:86px!important;
+  background:rgba(7,5,4,.97)!important;
+  border-bottom:1px solid rgba(233,164,71,.24)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.22);
+}
+/* Brand artwork intentionally unchanged: same file, proportions and colors. */
+.brand img,.footer-brand img{
+  filter:none!important;
+  opacity:1!important;
+  transform:none!important;
+}
+.brand img{width:178px!important;height:auto!important}
+.header-inner{gap:clamp(16px,2vw,32px)}
+.main-nav{gap:clamp(14px,1.35vw,25px)}
+.main-nav a{
+  color:rgba(250,245,236,.84)!important;
+  font-family:Inter,Manrope,system-ui,sans-serif;
+  font-size:12px!important;
+  font-weight:600;
+  letter-spacing:.015em;
+  padding:10px 0;
+}
+.main-nav a:hover,.main-nav a.active{color:var(--b-gold-light)!important}
+.header-cta{
+  min-height:48px;
+  padding:0 19px!important;
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  background:linear-gradient(135deg,#f4c477,#d98a2d)!important;
+  color:#170e07!important;
+  border:1px solid rgba(255,214,151,.7);
+  font-size:10px!important;
+  font-weight:800;
+  letter-spacing:.075em;
+  box-shadow:0 8px 24px rgba(207,124,37,.13);
+}
+.language-trigger{
+  min-height:44px;
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(233,164,71,.32)!important;
+  color:#fbf4e8!important;
+}
+.language-trigger:hover,.language-trigger[aria-expanded="true"]{
+  background:rgba(233,164,71,.13)!important;
+  border-color:rgba(255,209,138,.62)!important;
+}
+.language-menu{
+  background:#130d08!important;
+  border-color:rgba(233,164,71,.34)!important;
+}
+.language-option{color:#f7efe4!important}
+.language-option:hover,.language-option.active{
+  background:rgba(233,164,71,.14)!important;
+  color:#ffd18a!important;
+}
+
+/* Crystal-water hero: B's own artwork, not the A-version canyon background. */
+.hero{
+  min-height:760px!important;
+  isolation:isolate;
+  background-color:#080604!important;
+  background-image:
+    linear-gradient(90deg,rgba(5,4,3,.94) 0%,rgba(5,4,3,.84) 27%,rgba(5,4,3,.48) 49%,rgba(5,4,3,.08) 76%,rgba(5,4,3,.12) 100%),
+    linear-gradient(0deg,rgba(4,3,2,.52) 0%,rgba(4,3,2,0) 38%),
+    url("../assets/amber-crystal.svg")!important;
+  background-size:cover,cover,cover!important;
+  background-position:center,center,center right!important;
+  background-repeat:no-repeat!important;
+  border-bottom:1px solid rgba(233,164,71,.3);
+}
+.hero:after{
+  z-index:0!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 55%,rgba(0,0,0,.26))!important;
+}
+.hero-layout{
+  position:relative;
+  z-index:1;
+  min-height:680px!important;
+  padding-top:clamp(58px,8vh,92px)!important;
+  padding-bottom:32px!important;
+}
+.hero-copy{max-width:790px!important;padding:20px 0 32px!important}
+.hero .eyebrow{
+  color:#f1b65c!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.18em;
+}
+.hero-overline{
+  margin:28px 0 13px!important;
+  color:#f1b65c!important;
+  font-size:12px!important;
+  font-weight:800;
+  letter-spacing:.19em!important;
+}
+.hero h1{
+  max-width:820px!important;
+  color:#fffaf2!important;
+  font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  font-size:clamp(58px,6.15vw,94px)!important;
+  font-weight:750!important;
+  line-height:1.015!important;
+  letter-spacing:-.058em!important;
+  text-wrap:balance;
+  text-shadow:0 3px 22px rgba(0,0,0,.16);
+}
+.hero h1 em{color:#f4c477!important;font-style:normal}
+.hero-intro{
+  max-width:600px!important;
+  color:rgba(255,250,241,.88)!important;
+  font-size:16px!important;
+  font-weight:450;
+  line-height:1.8!important;
+  text-shadow:0 2px 15px rgba(0,0,0,.3);
+}
+.hero-actions{gap:13px!important;margin-top:32px!important}
+.hero-actions .btn{
+  min-height:55px!important;
+  padding:0 23px!important;
+  font-size:10px!important;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.btn-gold{
+  background:linear-gradient(135deg,#f4c477,#d98a2d)!important;
+  color:#160d06!important;
+  border:1px solid rgba(255,215,157,.72)!important;
+}
+.btn-glass{
+  color:#fff9ef!important;
+  background:rgba(8,6,4,.42)!important;
+  border:1px solid rgba(255,214,151,.58)!important;
+  backdrop-filter:blur(8px);
+}
+.hero-principles{
+  margin-top:35px!important;
+  color:rgba(255,242,222,.86)!important;
+  font-size:9px!important;
+  font-weight:800;
+  letter-spacing:.13em!important;
+}
+.hero-principles b{background:#f0ad4e!important}
+.hero-bottom{
+  color:rgba(255,236,207,.72)!important;
+  font-size:8px!important;
+  letter-spacing:.15em!important;
+}
+.hero-bottom-line{
+  background:linear-gradient(90deg,rgba(233,164,71,.68),rgba(255,255,255,.06))!important;
+}
+.hero-visual{display:none!important}
+.ticker-band{
+  background:#080604!important;
+  border-top:1px solid rgba(233,164,71,.24)!important;
+  border-bottom:1px solid rgba(233,164,71,.24)!important;
+}
+.ticker-inner{min-height:68px!important}
+.ticker-label{color:#f3bb68!important}
+.ticker-static{color:rgba(250,242,229,.86)!important}
+.ticker-link{color:#f6c77f!important}
+
+/* Clear, high-contrast typography throughout the B design. */
+.section h2,.section-heading-row h2,.careers-inner h2{
+  color:#fff9ef!important;
+  font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  font-weight:720!important;
+  letter-spacing:-.045em!important;
+}
+.section h2 em,.section-heading-row h2 em{color:#f3c477!important}
+.section .eyebrow{color:#f0b45b}
+.section-heading-row>p,.lead{
+  color:rgba(246,237,222,.78)!important;
+  font-size:15px!important;
+  line-height:1.85!important;
+}
+.business-card,.strategy-card,.contact-card{
+  border:1px solid rgba(233,164,71,.23)!important;
+  border-radius:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012))!important;
+}
+.business-card h3,.strategy-card h3,.contact-card h3{
+  color:#fff8ee!important;
+  font-family:Inter,Manrope,system-ui,sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.025em;
+}
+.business-card p,.strategy-card p,.contact-card p{
+  color:rgba(246,237,224,.77)!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+.card-top,.strategy-index,.contact-card>span{color:#efb65e!important}
+
+/* Corporate profile: dark glass cards, bright text, no washed-out grey panels. */
+.company-section{
+  background:
+    radial-gradient(ellipse at 83% 18%,rgba(207,125,36,.12),transparent 39%),
+    linear-gradient(135deg,#0b0806 0%,#130c07 54%,#080604 100%)!important;
+  color:#fff8ee!important;
+  border-top:1px solid rgba(233,164,71,.26);
+  border-bottom:1px solid rgba(233,164,71,.2);
+}
+.company-layout{align-items:start!important;gap:clamp(42px,6vw,100px)!important}
+.company-copy h2{color:#fff8ee!important}
+.company-copy h2 em{color:#f3c477!important}
+.company-copy>p{
+  color:rgba(246,237,224,.8)!important;
+  font-family:Inter,Manrope,system-ui,sans-serif!important;
+  font-size:15px!important;
+  line-height:1.9!important;
+}
+.company-section .eyebrow-dark{color:#efb65e!important}
+.company-section .eyebrow-dark i{background:#efb65e!important}
+.company-section .btn-navy{
+  background:linear-gradient(135deg,#f4c477,#d98a2d)!important;
+  color:#160d06!important;
+  border:1px solid rgba(255,215,157,.72)!important;
+  font-weight:800;
+}
+.company-facts{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;
+  border:0!important;
+}
+.company-facts .fact{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  min-width:0;
+  min-height:122px!important;
+  margin:0!important;
+  padding:20px 20px 18px!important;
+  border:1px solid rgba(233,164,71,.3)!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.022))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 30px rgba(0,0,0,.15);
+}
+.company-facts .fact span{
+  color:#e9b96f!important;
+  font-family:Inter,Manrope,system-ui,sans-serif!important;
+  font-size:9px!important;
+  font-weight:800!important;
+  letter-spacing:.13em!important;
+  line-height:1.55!important;
+}
+.company-facts .fact strong{
+  margin-top:11px!important;
+  color:#fffaf2!important;
+  font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",Arial,sans-serif!important;
+  font-size:16px!important;
+  font-weight:700!important;
+  line-height:1.58!important;
+  letter-spacing:0!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.company-facts .file-number{display:flex;align-items:center;gap:10px}
+.company-facts .file-number-prefix{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:29px;
+  min-height:29px;
+  border:1px solid rgba(233,164,71,.5);
+  border-radius:5px;
+  background:rgba(233,164,71,.15);
+  color:#ffd18a!important;
+  font-weight:800;
+}
+.company-facts .file-number-digits{
+  color:#fffaf2!important;
+  font-size:15px!important;
+  font-weight:750!important;
+  letter-spacing:.045em!important;
+}
+.company-facts .fact:nth-child(8) strong{
+  font-size:14px!important;
+  line-height:1.62!important;
+}
+.careers-section{
+  background:
+    radial-gradient(ellipse at 82% 50%,rgba(207,125,36,.13),transparent 45%),
+    linear-gradient(105deg,#160e08,#090604)!important;
+  border-top:1px solid rgba(233,164,71,.22);
+  border-bottom:1px solid rgba(233,164,71,.22);
+}
+.careers-inner h2{color:#fff8ee!important}
+.careers-inner p{color:rgba(246,237,224,.77)!important;font-size:14px!important}
+.contact-section{background:#080604!important}
+.contact-card h3{font-size:22px!important}
+.contact-card p{min-height:50px;color:rgba(246,237,224,.77)!important}
+.site-footer{
+  background:#050403!important;
+  border-top:1px solid rgba(233,164,71,.25)!important;
+}
+.footer-nav a,.back-top{color:rgba(246,237,224,.72)!important;font-size:10px}
+.footer-nav a:hover,.back-top:hover{color:#ffd18a!important}
+.footer-bottom span,.footer-bottom p,.footer-bottom small{color:rgba(246,237,224,.62)!important;font-size:10px}
+
+/* Tablet */
+@media(max-width:1100px){
+  .site-header{height:80px!important}
+  .brand img{width:158px!important}
+  .main-nav{gap:11px}
+  .main-nav a{font-size:10.5px!important}
+  .header-cta{display:none!important}
+  .hero{min-height:700px!important;background-position:center,center,62% center!important}
+  .hero-layout{min-height:620px!important;padding-top:54px!important}
+  .hero h1{font-size:clamp(54px,7vw,78px)!important}
+  .company-layout{grid-template-columns:1fr!important;gap:34px!important}
+}
+@media(max-width:820px){
+  body:before{inset:7px}
+  .site-header{height:76px!important}
+  .header-inner{gap:14px}
+  .brand img{width:145px!important}
+  .menu-toggle{
+    display:flex!important;
+    flex-direction:column;
+    justify-content:center;
+    gap:6px;
+    width:42px;height:42px;
+    border:1px solid rgba(233,164,71,.42)!important;
+    border-radius:7px;
+    background:rgba(255,255,255,.035)!important;
+  }
+  .menu-toggle span{height:1px;background:#f8e9d1!important}
+  .main-nav{
+    top:76px!important;
+    left:0;right:0;
+    padding:20px var(--gutter) 25px!important;
+    background:rgba(8,6,4,.985)!important;
+    border-bottom:1px solid rgba(233,164,71,.28)!important;
+  }
+  .main-nav a{
+    width:100%;
+    padding:9px 0 12px!important;
+    border-bottom:1px solid rgba(255,255,255,.09);
+    font-size:14px!important;
+  }
+  .hero{
+    min-height:680px!important;
+    background-image:
+      linear-gradient(90deg,rgba(5,4,3,.9) 0%,rgba(5,4,3,.67) 48%,rgba(5,4,3,.27) 100%),
+      linear-gradient(0deg,rgba(4,3,2,.45),transparent 50%),
+      url("../assets/amber-crystal.svg")!important;
+    background-position:center,center,63% center!important;
+  }
+  .hero-layout{min-height:610px!important;padding-top:45px!important}
+  .hero-copy{max-width:650px!important}
+  .hero h1{font-size:clamp(48px,8.5vw,72px)!important}
+  .hero-intro{font-size:15px!important}
+  .section{padding:82px 0!important}
+  .business-grid,.strategy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .company-facts{gap:10px!important}
+  .company-facts .fact{min-height:110px!important;padding:17px!important}
+  .company-facts .fact strong{font-size:15px!important}
+}
+@media(max-width:600px){
+  .hero{
+    min-height:690px!important;
+    background-image:
+      linear-gradient(90deg,rgba(5,4,3,.93) 0%,rgba(5,4,3,.78) 62%,rgba(5,4,3,.52) 100%),
+      linear-gradient(0deg,rgba(4,3,2,.52),transparent 58%),
+      url("../assets/amber-crystal.svg")!important;
+    background-position:center,center,66% center!important;
+  }
+  .hero-layout{min-height:620px!important;padding-top:34px!important;padding-bottom:22px!important}
+  .hero-copy{padding:15px 0 22px!important}
+  .hero-overline{margin-top:22px!important;font-size:10px!important}
+  .hero h1{font-size:clamp(42px,10.5vw,58px)!important;line-height:1.04!important}
+  .hero-intro{max-width:450px!important;font-size:14px!important;line-height:1.75!important}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px!important}
+  .hero-actions .btn{width:100%;justify-content:space-between}
+  .hero-principles{gap:9px!important;margin-top:25px!important;font-size:8px!important;flex-wrap:wrap}
+  .hero-bottom{gap:9px!important;font-size:7px!important;letter-spacing:.1em!important}
+  .ticker-inner{min-height:60px!important;gap:10px!important}
+  .ticker-widget{height:38px!important}
+  .ticker-static{font-size:8px!important;gap:10px!important}
+  .section{padding:68px 0!important}
+  .section h2,.section-heading-row h2{font-size:clamp(36px,9vw,48px)!important}
+  .business-grid,.strategy-grid,.contact-grid{grid-template-columns:1fr!important}
+  .business-card{min-height:220px!important}
+  .strategy-card{min-height:250px!important}
+  .company-facts{grid-template-columns:1fr!important}
+  .company-facts .fact{min-height:0!important;padding:17px 18px!important}
+  .company-facts .fact strong{font-size:14px!important}
+  .company-facts .fact:nth-child(8) strong{font-size:13px!important}
+  .market-panel{padding:16px!important}
+  .chart-shell{height:320px!important}
+  .careers-inner{align-items:flex-start!important;flex-direction:column!important;gap:22px!important}
+  .careers-inner h2{font-size:34px!important}
+  .footer-top{flex-wrap:wrap;gap:18px;padding-top:20px;padding-bottom:20px}
+  .footer-nav{flex-wrap:wrap;gap:13px}
+  .footer-bottom{grid-template-columns:1fr!important}
+  .footer-bottom p{text-align:left!important;margin:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
