@@ -68,6 +68,90 @@ jobs:
           print(f"Validating {total} inline JavaScript blocks across both preview pages.")
           PY
           for file in /tmp/orangelos-*.js; do node --check "$file"; done
+      - name: Audit preview structure and multilingual news
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          page = Path("amber-review/index.html")
+          source = page.read_text(encoding="utf-8")
+
+          class PageAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.anchors = []
+                  self.errors = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  element_id = attrs.get("id")
+                  if element_id:
+                      self.ids.append(element_id)
+                  if tag == "a":
+                      href = attrs.get("href", "")
+                      if href.startswith("#") and len(href) > 1:
+                          self.anchors.append(href[1:])
+                      if attrs.get("target") == "_blank":
+                          rel = set(attrs.get("rel", "").lower().split())
+                          if not {"noopener", "noreferrer"}.issubset(rel):
+                              self.errors.append("External link missing noopener/noreferrer: " + href)
+                  if tag == "img" and "alt" not in attrs:
+                      self.errors.append("Image missing alt text: " + attrs.get("src", "(no src)"))
+
+          audit = PageAudit()
+          audit.feed(source)
+          duplicates = sorted({value for value in audit.ids if audit.ids.count(value) > 1})
+          missing = sorted(set(audit.anchors) - set(audit.ids))
+          if duplicates:
+              raise SystemExit("Duplicate HTML IDs: " + ", ".join(duplicates))
+          if missing:
+              raise SystemExit("Broken in-page anchors: " + ", ".join(missing))
+          if audit.errors:
+              raise SystemExit("\\n".join(audit.errors))
+
+          asset_refs = set(re.findall(r'(?:src|href)=["\\'](\\.\\./assets/[^"\\']+)', source))
+          asset_refs.update(re.findall(r'url\\(\\s*["\\']?(\\.\\./assets/[^)"\\']+)', source))
+          for ref in sorted(asset_refs):
+              asset_path = (page.parent / ref).resolve()
+              if not asset_path.is_file():
+                  raise SystemExit("Missing local asset: " + ref)
+
+          start_marker = "const translations = "
+          start = source.index(start_marker) + len(start_marker)
+          end = source.index(";\\n\\n\\n  const marketUiTranslations", start)
+          translations = json.loads(source[start:end])
+          required_news_keys = [
+              "news.intro", "news.feed.link", "news.placeholder.status",
+              "news.placeholder.foot", "news.fallback", "news.attribution",
+              "news.translationFallback", "news.loading", "footer.copyright"
+          ]
+          for language in ("en", "zh", "ja", "ko", "es"):
+              missing_keys = [key for key in required_news_keys if not translations.get(language, {}).get(key)]
+              if missing_keys:
+                  raise SystemExit(f"{language} news translations missing: {', '.join(missing_keys)}")
+
+          required_integrations = [
+              "https://cointelegraph.com/rss",
+              "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml",
+              "https://api.mymemory.translated.net/get",
+              "https://proxy.cors.dev/",
+              "loadNews(activeLang)"
+          ]
+          for token in required_integrations:
+              if token not in source:
+                  raise SystemExit("News integration check failed: " + token)
+          if "embed-widget-timeline.js" in source or "renderNewsWidget(" in source:
+              raise SystemExit("Obsolete TradingView news iframe remains.")
+          if "TRADINGVIEW マーケットニュース" in source or "TRADINGVIEW 시장 뉴스" in source:
+              raise SystemExit("Obsolete untranslated news labels remain.")
+
+          print(f"HTML audit passed: {len(audit.ids)} unique IDs, {len(audit.anchors)} internal links, local assets present.")
+          print("News audit passed: 5 locales, two RSS sources, translation service, fallback and caching integration.")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
