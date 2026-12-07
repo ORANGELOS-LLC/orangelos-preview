@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020" role="img" aria-labelledby="orgTitle orgDesc" font-family="Inter, Arial, sans-serif">
+<title id="orgTitle">ORANGELOS Organizational Structure</title>
+<desc id="orgDesc">Approved planning overview for 35 current employees and approximately 90 planned initial operating team members, showing the board, CEO, executive office and eleven operating departments including Strategic Communications.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070403"/><stop offset=".58" stop-color="#0C0704"/><stop offset="1" stop-color="#080503"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C573"/><stop offset="1" stop-color="#BD7C27"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#D9A13F" stop-opacity=".18"/><stop offset="1" stop-color="#D9A13F" stop-opacity="0"/></radialGradient>
+  <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="1020" fill="url(#bg)"/>
+<circle cx="800" cy="110" r="430" fill="url(#glow)"/>
+<path d="M0 160 H1600 M0 800 H1600" stroke="#D9A13F" stroke-opacity=".13"/>
+<g transform="translate(28 22)">
+  <path d="M35 0 60 15V45L35 60 10 45V15Z" fill="none" stroke="#F28A24" stroke-width="8" stroke-linejoin="miter"/>
+  <path d="M29 19V47L51 32M29 19 40 13" fill="none" stroke="#F7EFE3" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="78" y="39" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="800" letter-spacing="1.1" fill="#F7EFE3">ORANGE<tspan fill="#F28A24">LOS</tspan></text>
+  <text x="80" y="59" font-family="Arial,Helvetica,sans-serif" font-size="8.3" font-weight="700" letter-spacing="2.5" fill="#D7CFC3">TRADE <tspan fill="#F28A24">•</tspan> CLEAR <tspan fill="#F28A24">•</tspan> CONNECT</text>
+</g>
+<text x="800" y="59" text-anchor="middle" fill="#F7EFE3" font-size="40" font-weight="900" letter-spacing="1.3">ORGANIZATIONAL STRUCTURE</text>
+<text x="800" y="100" text-anchor="middle" fill="#F0C573" font-size="18" font-weight="800" letter-spacing=".75">PLANNED INITIAL OPERATIONS – APPROXIMATELY 90 EMPLOYEES</text>
+<path d="M635 119 H965" stroke="#D9A13F" stroke-opacity=".5"/>
+<path d="M770 119 H830" stroke="#F0C573" stroke-width="2" filter="url(#softGlow)"/>
+<rect x="1184" y="14" width="394" height="138" rx="13" fill="#0C0704" stroke="#D9A13F" stroke-width="1.3"/>
+<g font-size="13.5" fill="#F7EFE3">
+  <text x="1210" y="45" fill="#F0C573" font-size="20">▣</text><text x="1244" y="45">Institutional-Grade Platform</text>
+  <text x="1210" y="76" fill="#F0C573" font-size="20">⬡</text><text x="1244" y="76">Risk &amp; Compliance by Design</text>
+  <text x="1210" y="107" fill="#F0C573" font-size="20">⌘</text><text x="1244" y="107">Technology-Driven</text>
+  <text x="1210" y="138" fill="#F0C573" font-size="20">♙</text><text x="1244" y="138">Client &amp; Market Focused</text>
+</g>
+<rect x="650" y="170" width="300" height="46" rx="9" fill="url(#gold)"/>
+<text x="800" y="199" text-anchor="middle" fill="#170D05" font-size="17" font-weight="900" letter-spacing=".45">BOARD OF DIRECTORS</text>
+<path d="M800 216 V239" stroke="#F0C573" stroke-width="2"/>
+<rect x="625" y="239" width="350" height="48" rx="9" fill="url(#gold)" stroke="#F0C573" stroke-width="1.2"/>
+<text x="800" y="269" text-anchor="middle" fill="#170D05" font-size="17" font-weight="900">CHIEF EXECUTIVE OFFICER (CEO)</text>
+<rect x="270" y="218" width="245" height="78" rx="9" fill="#0C0704" stroke="#D9A13F" stroke-width="1.2"/>
+<text x="392.5" y="240" text-anchor="middle" fill="#F0C573" font-size="13" font-weight="800">EXECUTIVE OFFICE</text>
+<text x="392.5" y="258" text-anchor="middle" fill="#E7DDD0" font-size="10.5">Strategy • Corporate Development</text>
+<text x="392.5" y="273" text-anchor="middle" fill="#E7DDD0" font-size="10.5">Investor Relations • Project Management</text>
+<path d="M515 257 H625" stroke="#D9A13F" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M800 287 V330 H85 H1515" stroke="#D9A13F" stroke-width="1.25" fill="none" opacity=".9"/>
+<path d="M85 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M228 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M371 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M514 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M657 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M800 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M943 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M1086 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M1229 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M1372 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/><path d="M1515 330 V350" stroke="#D9A13F" stroke-width="1.1" opacity=".85"/>
+<g>
+    <rect x="17" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M26 351 H144" stroke="#F0C573" stroke-width="2"/>
+    <text x="85" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="85" dy="0">TECHNOLOGY &amp;</tspan><tspan x="85" dy="13">ENGINEERING</tspan></text>
+    <text x="85" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="85" dy="0">CTO</tspan></text>
+    <line x1="26" y1="470" x2="144" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="29" cy="486" r="2" fill="#F0C573"/><text x="36" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Platform</tspan><tspan x="36" dy="12.5">Architecture</tspan></text><circle cx="29" cy="516" r="2" fill="#F0C573"/><text x="36" y="519" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Core Trading Engine</tspan></text><circle cx="29" cy="533.5" r="2" fill="#F0C573"/><text x="36" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Matching Engine</tspan></text><circle cx="29" cy="551" r="2" fill="#F0C573"/><text x="36" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">API &amp; Integration</tspan></text><circle cx="29" cy="568.5" r="2" fill="#F0C573"/><text x="36" y="571.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Frontend (Web /</tspan><tspan x="36" dy="12.5">Mobile)</tspan></text><circle cx="29" cy="598.5" r="2" fill="#F0C573"/><text x="36" y="601.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">DevOps &amp; SRE</tspan></text><circle cx="29" cy="616" r="2" fill="#F0C573"/><text x="36" y="619" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Cloud Infrastructure</tspan></text><circle cx="29" cy="633.5" r="2" fill="#F0C573"/><text x="36" y="636.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">QA &amp; Automation</tspan></text><circle cx="29" cy="651" r="2" fill="#F0C573"/><text x="36" y="654" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Data Engineering</tspan></text><circle cx="29" cy="668.5" r="2" fill="#F0C573"/><text x="36" y="671.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">Observability &amp;</tspan><tspan x="36" dy="12.5">Monitoring</tspan></text><circle cx="29" cy="698.5" r="2" fill="#F0C573"/><text x="36" y="701.5" fill="#E7DDD0" font-size="9.4"><tspan x="36" dy="0">UI/UX Design</tspan></text>
+  </g>
+<g>
+    <rect x="160" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M169 351 H287" stroke="#F0C573" stroke-width="2"/>
+    <text x="228" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="228" dy="0">TRADING &amp; MARKET</tspan><tspan x="228" dy="13">OPERATIONS</tspan></text>
+    <text x="228" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="228" dy="0">Head of Trading &amp;</tspan><tspan x="228" dy="11">Market Operations</tspan></text>
+    <line x1="169" y1="470" x2="287" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="172" cy="486" r="2" fill="#F0C573"/><text x="179" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Perpetual Futures</tspan><tspan x="179" dy="12.5">Trading</tspan></text><circle cx="172" cy="516" r="2" fill="#F0C573"/><text x="179" y="519" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Options Trading</tspan></text><circle cx="172" cy="533.5" r="2" fill="#F0C573"/><text x="179" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Spot Trading</tspan></text><circle cx="172" cy="551" r="2" fill="#F0C573"/><text x="179" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Algorithmic Trading</tspan></text><circle cx="172" cy="568.5" r="2" fill="#F0C573"/><text x="179" y="571.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Market Making</tspan></text><circle cx="172" cy="586" r="2" fill="#F0C573"/><text x="179" y="589" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Liquidity Management</tspan></text><circle cx="172" cy="603.5" r="2" fill="#F0C573"/><text x="179" y="606.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Execution &amp; Trade</tspan><tspan x="179" dy="12.5">Ops</tspan></text><circle cx="172" cy="633.5" r="2" fill="#F0C573"/><text x="179" y="636.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Clearing &amp;</tspan><tspan x="179" dy="12.5">Settlements</tspan></text><circle cx="172" cy="663.5" r="2" fill="#F0C573"/><text x="179" y="666.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Market Data &amp;</tspan><tspan x="179" dy="12.5">Research</tspan></text><circle cx="172" cy="693.5" r="2" fill="#F0C573"/><text x="179" y="696.5" fill="#E7DDD0" font-size="9.4"><tspan x="179" dy="0">Treasury Operations</tspan></text>
+  </g>
+<g>
+    <rect x="303" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M312 351 H430" stroke="#F0C573" stroke-width="2"/>
+    <text x="371" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="371" dy="0">RISK</tspan><tspan x="371" dy="13">MANAGEMENT</tspan></text>
+    <text x="371" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="371" dy="0">CRO</tspan></text>
+    <line x1="312" y1="470" x2="430" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="315" cy="486" r="2" fill="#F0C573"/><text x="322" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Market Risk</tspan></text><circle cx="315" cy="503.5" r="2" fill="#F0C573"/><text x="322" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Credit &amp;</tspan><tspan x="322" dy="12.5">Counterparty Risk</tspan></text><circle cx="315" cy="533.5" r="2" fill="#F0C573"/><text x="322" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Liquidity Risk</tspan></text><circle cx="315" cy="551" r="2" fill="#F0C573"/><text x="322" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Margin &amp; Collateral</tspan><tspan x="322" dy="12.5">Risk</tspan></text><circle cx="315" cy="581" r="2" fill="#F0C573"/><text x="322" y="584" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Real-Time Trading</tspan><tspan x="322" dy="12.5">Risk</tspan></text><circle cx="315" cy="611" r="2" fill="#F0C573"/><text x="322" y="614" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Risk Analytics &amp;</tspan><tspan x="322" dy="12.5">Reporting</tspan></text><circle cx="315" cy="641" r="2" fill="#F0C573"/><text x="322" y="644" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Model Risk</tspan></text><circle cx="315" cy="658.5" r="2" fill="#F0C573"/><text x="322" y="661.5" fill="#E7DDD0" font-size="9.4"><tspan x="322" dy="0">Stress Testing &amp;</tspan><tspan x="322" dy="12.5">Scenarios</tspan></text>
+  </g>
+<g>
+    <rect x="446" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M455 351 H573" stroke="#F0C573" stroke-width="2"/>
+    <text x="514" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="514" dy="0">COMPLIANCE &amp;</tspan><tspan x="514" dy="13">LEGAL</tspan></text>
+    <text x="514" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="514" dy="0">CCO /</tspan><tspan x="514" dy="11">General Counsel</tspan></text>
+    <line x1="455" y1="470" x2="573" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="458" cy="486" r="2" fill="#F0C573"/><text x="465" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Regulatory</tspan><tspan x="465" dy="12.5">Compliance</tspan></text><circle cx="458" cy="516" r="2" fill="#F0C573"/><text x="465" y="519" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Digital Asset</tspan><tspan x="465" dy="12.5">Regulation</tspan></text><circle cx="458" cy="546" r="2" fill="#F0C573"/><text x="465" y="549" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">AML / KYC</tspan></text><circle cx="458" cy="563.5" r="2" fill="#F0C573"/><text x="465" y="566.5" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Transaction</tspan><tspan x="465" dy="12.5">Monitoring</tspan></text><circle cx="458" cy="593.5" r="2" fill="#F0C573"/><text x="465" y="596.5" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Market Surveillance</tspan></text><circle cx="458" cy="611" r="2" fill="#F0C573"/><text x="465" y="614" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Licensing &amp;</tspan><tspan x="465" dy="12.5">Reporting</tspan></text><circle cx="458" cy="641" r="2" fill="#F0C573"/><text x="465" y="644" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Legal &amp; Contracts</tspan></text><circle cx="458" cy="658.5" r="2" fill="#F0C573"/><text x="465" y="661.5" fill="#E7DDD0" font-size="9.4"><tspan x="465" dy="0">Policy &amp; Procedures</tspan></text>
+  </g>
+<g>
+    <rect x="589" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M598 351 H716" stroke="#F0C573" stroke-width="2"/>
+    <text x="657" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="657" dy="0">FINANCE &amp;</tspan><tspan x="657" dy="13">TREASURY</tspan></text>
+    <text x="657" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="657" dy="0">CFO</tspan></text>
+    <line x1="598" y1="470" x2="716" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="601" cy="486" r="2" fill="#F0C573"/><text x="608" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Financial Planning &amp;</tspan><tspan x="608" dy="12.5">Analysis</tspan></text><circle cx="601" cy="516" r="2" fill="#F0C573"/><text x="608" y="519" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Accounting</tspan></text><circle cx="601" cy="533.5" r="2" fill="#F0C573"/><text x="608" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Treasury &amp; Cash Mgmt</tspan></text><circle cx="601" cy="551" r="2" fill="#F0C573"/><text x="608" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Tax</tspan></text><circle cx="601" cy="568.5" r="2" fill="#F0C573"/><text x="608" y="571.5" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">FP&amp;A</tspan></text><circle cx="601" cy="586" r="2" fill="#F0C573"/><text x="608" y="589" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Investor Reporting</tspan></text><circle cx="601" cy="603.5" r="2" fill="#F0C573"/><text x="608" y="606.5" fill="#E7DDD0" font-size="9.4"><tspan x="608" dy="0">Audits &amp; Controls</tspan></text>
+  </g>
+<g>
+    <rect x="732" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M741 351 H859" stroke="#F0C573" stroke-width="2"/>
+    <text x="800" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="800" dy="0">PRODUCT</tspan><tspan x="800" dy="13">MANAGEMENT</tspan></text>
+    <text x="800" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="800" dy="0">CPO</tspan></text>
+    <line x1="741" y1="470" x2="859" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="744" cy="486" r="2" fill="#F0C573"/><text x="751" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Product Strategy</tspan></text><circle cx="744" cy="503.5" r="2" fill="#F0C573"/><text x="751" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Derivatives Product</tspan></text><circle cx="744" cy="521" r="2" fill="#F0C573"/><text x="751" y="524" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Options Product</tspan></text><circle cx="744" cy="538.5" r="2" fill="#F0C573"/><text x="751" y="541.5" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Spot &amp; Margin</tspan><tspan x="751" dy="12.5">Product</tspan></text><circle cx="744" cy="568.5" r="2" fill="#F0C573"/><text x="751" y="571.5" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Trading Platform</tspan></text><circle cx="744" cy="586" r="2" fill="#F0C573"/><text x="751" y="589" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">User Research</tspan></text><circle cx="744" cy="603.5" r="2" fill="#F0C573"/><text x="751" y="606.5" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Roadmap &amp; Delivery</tspan></text><circle cx="744" cy="621" r="2" fill="#F0C573"/><text x="751" y="624" fill="#E7DDD0" font-size="9.4"><tspan x="751" dy="0">Product Analytics</tspan></text>
+  </g>
+<g>
+    <rect x="875" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M884 351 H1002" stroke="#F0C573" stroke-width="2"/>
+    <text x="943" y="369" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="943" dy="0">QUANTITATIVE</tspan><tspan x="943" dy="13">RESEARCH &amp;</tspan><tspan x="943" dy="13">STRATEGY</tspan></text>
+    <text x="943" y="425" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="943" dy="0">Head of Quantitative</tspan><tspan x="943" dy="11">Research &amp; Strategy</tspan></text>
+    <line x1="884" y1="470" x2="1002" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="887" cy="486" r="2" fill="#F0C573"/><text x="894" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Quantitative</tspan><tspan x="894" dy="12.5">Research</tspan></text><circle cx="887" cy="516" r="2" fill="#F0C573"/><text x="894" y="519" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Pricing &amp; Modeling</tspan></text><circle cx="887" cy="533.5" r="2" fill="#F0C573"/><text x="894" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Risk Modeling</tspan></text><circle cx="887" cy="551" r="2" fill="#F0C573"/><text x="894" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Backtesting &amp;</tspan><tspan x="894" dy="12.5">Simulation</tspan></text><circle cx="887" cy="581" r="2" fill="#F0C573"/><text x="894" y="584" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Strategy Research</tspan></text><circle cx="887" cy="598.5" r="2" fill="#F0C573"/><text x="894" y="601.5" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Quant Trading</tspan></text><circle cx="887" cy="616" r="2" fill="#F0C573"/><text x="894" y="619" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Alpha Development</tspan></text><circle cx="887" cy="633.5" r="2" fill="#F0C573"/><text x="894" y="636.5" fill="#E7DDD0" font-size="9.4"><tspan x="894" dy="0">Data Science &amp; ML</tspan></text>
+  </g>
+<g>
+    <rect x="1018" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M1027 351 H1145" stroke="#F0C573" stroke-width="2"/>
+    <text x="1086" y="369" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="1086" dy="0">INSTITUTIONAL</tspan><tspan x="1086" dy="13">SALES &amp;</tspan><tspan x="1086" dy="13">PARTNERSHIPS</tspan></text>
+    <text x="1086" y="425" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="1086" dy="0">Head of Institutional</tspan><tspan x="1086" dy="11">Business</tspan></text>
+    <line x1="1027" y1="470" x2="1145" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="1030" cy="486" r="2" fill="#F0C573"/><text x="1037" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Institutional Sales</tspan></text><circle cx="1030" cy="503.5" r="2" fill="#F0C573"/><text x="1037" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Liquidity</tspan><tspan x="1037" dy="12.5">Partnerships</tspan></text><circle cx="1030" cy="533.5" r="2" fill="#F0C573"/><text x="1037" y="536.5" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Prime Brokerage &amp;</tspan><tspan x="1037" dy="12.5">Custody</tspan></text><circle cx="1030" cy="563.5" r="2" fill="#F0C573"/><text x="1037" y="566.5" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Business Development</tspan></text><circle cx="1030" cy="581" r="2" fill="#F0C573"/><text x="1037" y="584" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Ecosystem &amp; Exchange</tspan><tspan x="1037" dy="12.5">Partnerships</tspan></text><circle cx="1030" cy="611" r="2" fill="#F0C573"/><text x="1037" y="614" fill="#E7DDD0" font-size="9.4"><tspan x="1037" dy="0">Client Onboarding</tspan></text>
+  </g>
+<g>
+    <rect x="1161" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M1170 351 H1288" stroke="#F0C573" stroke-width="2"/>
+    <text x="1229" y="378" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="1229" dy="0">PEOPLE / HR &amp;</tspan><tspan x="1229" dy="13">ADMINISTRATION</tspan></text>
+    <text x="1229" y="421" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="1229" dy="0">CHRO</tspan></text>
+    <line x1="1170" y1="470" x2="1288" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="1173" cy="486" r="2" fill="#F0C573"/><text x="1180" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Talent Acquisition</tspan></text><circle cx="1173" cy="503.5" r="2" fill="#F0C573"/><text x="1180" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Human Resources</tspan></text><circle cx="1173" cy="521" r="2" fill="#F0C573"/><text x="1180" y="524" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Training &amp;</tspan><tspan x="1180" dy="12.5">Development</tspan></text><circle cx="1173" cy="551" r="2" fill="#F0C573"/><text x="1180" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Compensation &amp;</tspan><tspan x="1180" dy="12.5">Benefits</tspan></text><circle cx="1173" cy="581" r="2" fill="#F0C573"/><text x="1180" y="584" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Employee Relations</tspan></text><circle cx="1173" cy="598.5" r="2" fill="#F0C573"/><text x="1180" y="601.5" fill="#E7DDD0" font-size="9.4"><tspan x="1180" dy="0">Office</tspan><tspan x="1180" dy="12.5">Administration</tspan></text>
+  </g>
+<g>
+    <rect x="1304" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M1313 351 H1431" stroke="#F0C573" stroke-width="2"/>
+    <text x="1372" y="369" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="1372" dy="0">STRATEGIC</tspan><tspan x="1372" dy="13">COMMUNICATIONS &amp;</tspan><tspan x="1372" dy="13">CORPORATE AFFAIRS</tspan></text>
+    <text x="1372" y="425" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="1372" dy="0">SVP, Strategic</tspan><tspan x="1372" dy="11">Communications</tspan></text>
+    <line x1="1313" y1="470" x2="1431" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="1316" cy="486" r="2" fill="#F0C573"/><text x="1323" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Corporate Messaging</tspan></text><circle cx="1316" cy="503.5" r="2" fill="#F0C573"/><text x="1323" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Media Relations</tspan></text><circle cx="1316" cy="521" r="2" fill="#F0C573"/><text x="1323" y="524" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Brand &amp; Reputation</tspan></text><circle cx="1316" cy="538.5" r="2" fill="#F0C573"/><text x="1323" y="541.5" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Executive</tspan><tspan x="1323" dy="12.5">Communications</tspan></text><circle cx="1316" cy="568.5" r="2" fill="#F0C573"/><text x="1323" y="571.5" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Content &amp; Thought</tspan><tspan x="1323" dy="12.5">Leadership</tspan></text><circle cx="1316" cy="598.5" r="2" fill="#F0C573"/><text x="1323" y="601.5" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Public Affairs</tspan></text><circle cx="1316" cy="616" r="2" fill="#F0C573"/><text x="1323" y="619" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Crisis</tspan><tspan x="1323" dy="12.5">Communications</tspan></text><circle cx="1316" cy="646" r="2" fill="#F0C573"/><text x="1323" y="649" fill="#E7DDD0" font-size="9.4"><tspan x="1323" dy="0">Internal</tspan><tspan x="1323" dy="12.5">Communications</tspan></text>
+  </g>
+<g>
+    <rect x="1447" y="350" width="136" height="440" rx="9" fill="#0B0704" stroke="#D9A13F" stroke-width="1.15"/>
+    <path d="M1456 351 H1574" stroke="#F0C573" stroke-width="2"/>
+    <text x="1515" y="369" text-anchor="middle" fill="#F7EFE3" font-size="10.7" font-weight="800" letter-spacing=".12"><tspan x="1515" dy="0">SECURITY &amp;</tspan><tspan x="1515" dy="13">BUSINESS</tspan><tspan x="1515" dy="13">CONTINUITY</tspan></text>
+    <text x="1515" y="425" text-anchor="middle" fill="#F0C573" font-size="9.1" font-weight="700"><tspan x="1515" dy="0">CISO</tspan></text>
+    <line x1="1456" y1="470" x2="1574" y2="470" stroke="#D9A13F" stroke-opacity=".48"/>
+    <circle cx="1459" cy="486" r="2" fill="#F0C573"/><text x="1466" y="489" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Information Security</tspan></text><circle cx="1459" cy="503.5" r="2" fill="#F0C573"/><text x="1466" y="506.5" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Application Security</tspan></text><circle cx="1459" cy="521" r="2" fill="#F0C573"/><text x="1466" y="524" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Infrastructure</tspan><tspan x="1466" dy="12.5">Security</tspan></text><circle cx="1459" cy="551" r="2" fill="#F0C573"/><text x="1466" y="554" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Threat Detection &amp;</tspan><tspan x="1466" dy="12.5">Response</tspan></text><circle cx="1459" cy="581" r="2" fill="#F0C573"/><text x="1466" y="584" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Security Operations</tspan></text><circle cx="1459" cy="598.5" r="2" fill="#F0C573"/><text x="1466" y="601.5" fill="#E7DDD0" font-size="9.4"><tspan x="1466" dy="0">Business Continuity</tspan></text>
+  </g>
+<rect x="42" y="805" width="1516" height="112" rx="13" fill="#0C0704" stroke="#D9A13F" stroke-width="1.35"/>
+<path d="M292 817 V905 M550 817 V905 M808 817 V905" stroke="#D9A13F" stroke-opacity=".65"/>
+<text x="167" y="838" text-anchor="middle" fill="#F0C573" font-size="14" font-weight="900" letter-spacing=".7">CURRENT TEAM</text>
+<text x="167" y="872" text-anchor="middle" fill="#F7EFE3" font-size="23" font-weight="900">35 EMPLOYEES</text>
+<text x="167" y="895" text-anchor="middle" fill="#D7CFC3" font-size="10.5">Excludes external personnel</text>
+<text x="421" y="838" text-anchor="middle" fill="#F0C573" font-size="14" font-weight="900" letter-spacing=".55">PLANNED INITIAL OPERATIONS</text>
+<text x="421" y="872" text-anchor="middle" fill="#F7EFE3" font-size="23" font-weight="900">~90 EMPLOYEES</text>
+<text x="421" y="895" text-anchor="middle" fill="#D7CFC3" font-size="10.5">Planned target</text>
+<text x="679" y="838" text-anchor="middle" fill="#F0C573" font-size="14" font-weight="900" letter-spacing=".65">FUTURE EXPANSION</text>
+<text x="679" y="872" text-anchor="middle" fill="#F7EFE3" font-size="21" font-weight="900">SCALABLE GROWTH</text>
+<text x="679" y="895" text-anchor="middle" fill="#D7CFC3" font-size="10.5">As business develops</text>
+<text x="1183" y="839" text-anchor="middle" fill="#F0C573" font-size="14" font-weight="900" letter-spacing=".55">ORGANIZATIONAL PLANNING NOTE</text>
+<text x="1183" y="865" text-anchor="middle" fill="#E7DDD0" font-size="11.2">Approximately 90 employees is a planned initial operating target, not current staffing.</text>
+<text x="1183" y="885" text-anchor="middle" fill="#E7DDD0" font-size="11.2">Team size and structure may evolve with business development, market needs and regulatory requirements.</text>
+<rect x="42" y="932" width="1516" height="58" rx="11" fill="#0C0704" stroke="#D9A13F" stroke-width="1.2"/>
+<text x="60" y="967" fill="#F0C573" font-size="13" font-weight="900" letter-spacing=".65">CRYPTO DERIVATIVES FOCUS</text>
+<path d="M282 944 V978" stroke="#D9A13F" stroke-opacity=".7"/>
+<g fill="#F7EFE3" font-size="10.5" font-weight="700" letter-spacing=".25">
+  <text x="320" y="970" fill="#F0C573" font-size="21">∞</text><text x="343" y="967">PERPETUAL FUTURES</text>
+  <text x="545" y="970" fill="#F0C573" font-size="21">◇</text><text x="568" y="967">OPTIONS</text>
+  <text x="710" y="970" fill="#F0C573" font-size="21">◈</text><text x="733" y="967">MARGIN &amp; COLLATERAL</text>
+  <text x="950" y="970" fill="#F0C573" font-size="21">◆</text><text x="973" y="967">LIQUIDITY &amp; MARKET MAKING</text>
+  <text x="1220" y="970" fill="#F0C573" font-size="21">⚡</text><text x="1243" y="967">REAL-TIME RISK ENGINE</text>
+  <text x="1450" y="970" fill="#F0C573" font-size="21">▣</text><text x="1473" y="967">INSTITUTIONAL</text>
+</g>
+</svg>
