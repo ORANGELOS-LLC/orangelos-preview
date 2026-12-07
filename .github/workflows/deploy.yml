@@ -23,6 +23,47 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Validate inline JavaScript
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class InlineScripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.capture = False
+                  self.parts = []
+                  self.scripts = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attributes = dict(attrs)
+                      self.capture = "src" not in attributes
+                      self.parts = []
+
+              def handle_data(self, data):
+                  if self.capture:
+                      self.parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.capture:
+                      source = "".join(self.parts).strip()
+                      if source:
+                          self.scripts.append(source)
+                      self.capture = False
+                      self.parts = []
+
+          source = Path("amber/index.html").read_text(encoding="utf-8")
+          parser = InlineScripts()
+          parser.feed(source)
+          if not parser.scripts:
+              raise SystemExit("No inline JavaScript blocks were found.")
+          for index, script in enumerate(parser.scripts, 1):
+              Path(f"/tmp/orangelos-inline-{index}.js").write_text(script, encoding="utf-8")
+          print(f"Extracted {len(parser.scripts)} inline JavaScript blocks.")
+          PY
+          for file in /tmp/orangelos-inline-*.js; do node --check "$file"; done
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
