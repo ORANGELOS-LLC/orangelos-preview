@@ -111,10 +111,10 @@ jobs:
           if missing:
               raise SystemExit("Broken in-page anchors: " + ", ".join(missing))
           if audit.errors:
-              raise SystemExit("\\n".join(audit.errors))
+              raise SystemExit("\n".join(audit.errors))
 
-          asset_refs = set(re.findall(r'(?:src|href)=["\\'](\\.\\./assets/[^"\\']+)', source))
-          asset_refs.update(re.findall(r'url\\(\\s*["\\']?(\\.\\./assets/[^)"\\']+)', source))
+          asset_refs = set(re.findall(r"""(?:src|href)=["'](\.\./assets/[^"']+)""", source))
+          asset_refs.update(re.findall(r"""url\(\s*["']?(\.\./assets/[^)"']+)""", source))
           for ref in sorted(asset_refs):
               asset_path = (page.parent / ref).resolve()
               if not asset_path.is_file():
@@ -122,7 +122,7 @@ jobs:
 
           start_marker = "const translations = "
           start = source.index(start_marker) + len(start_marker)
-          end = source.index(";\\n\\n\\n  const marketUiTranslations", start)
+          end = source.index(";\n\n\n  const marketUiTranslations", start)
           translations = json.loads(source[start:end])
           required_news_keys = [
               "news.intro", "news.feed.link", "news.placeholder.status",
