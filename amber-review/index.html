@@ -42,19 +42,19 @@ h1,h2,h3{margin:0}
 
 /* Header and navigation */
 .site-header{position:sticky;top:0;z-index:80;background:rgba(8,5,3,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
-.header-inner{min-height:84px;display:flex;align-items:center;gap:18px}
+.header-inner{min-height:76px;display:flex;align-items:center;gap:clamp(12px,1.4vw,18px)}
 .brand{display:flex;align-items:center;flex:0 0 auto;line-height:0}
-.brand img{width:156px;height:auto;max-height:60px;object-fit:contain;object-position:left center}
-.main-nav{display:flex;align-items:center;gap:clamp(12px,1.35vw,20px);margin-left:auto}
-.main-nav a{font-size:12px;color:rgba(255,255,255,.76);white-space:nowrap}
+.brand img{width:150px;height:auto;max-height:42px;object-fit:contain;object-position:left center}
+.main-nav{display:flex;align-items:center;gap:clamp(9px,1.05vw,16px);margin-left:auto}
+.main-nav a{font-size:11.5px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.82);white-space:nowrap}
 .main-nav a:hover{color:var(--gold2)}
-.header-actions{display:flex;align-items:center;gap:12px}
-.header-cta{padding:13px 15px;border-radius:10px;background:var(--gold);color:#140c06;font-size:11px;font-weight:800;letter-spacing:.055em;white-space:nowrap}
+.header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border-radius:7px;background:var(--gold);color:#140c06;font-size:10px;font-weight:800;letter-spacing:.065em;white-space:nowrap}
 .header-cta:hover{background:var(--gold2)}
 .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.18);width:42px;height:42px;border-radius:10px;padding:9px;flex-direction:column;justify-content:center;gap:5px}
 .menu-toggle span{display:block;height:1px;background:#fff}
 .language-dropdown{position:relative}
-.language-trigger{min-width:62px;min-height:42px;padding:10px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#fff;font:700 12px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.language-trigger{min-width:56px;min-height:40px;padding:0 10px;border-radius:7px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#fff;font:700 12px Inter,"Segoe UI",Arial,sans-serif;cursor:pointer}
 .language-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:100;width:200px;max-height:min(70vh,490px);overflow:auto;padding:8px;background:#140b06;border:1px solid rgba(237,171,72,.28);border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
 .language-option{display:block;width:100%;padding:12px 14px;border:0;border-radius:8px;background:transparent;color:#f7efe3;text-align:left;font-size:14px;cursor:pointer}
 .language-option:hover,.language-option.active{background:rgba(217,161,63,.14);color:var(--gold2)}
@@ -80,10 +80,10 @@ h1,h2,h3{margin:0}
 .hero-tags span{padding:11px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,244,232,.82);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 
 /* Live market ticker */
-.ticker-strip{min-height:56px;display:flex;align-items:center;overflow:hidden;background:#0c0704;border-top:1px solid rgba(237,171,72,.18);border-bottom:1px solid rgba(237,171,72,.22)}
+.ticker-strip{min-height:48px;display:flex;align-items:center;overflow:hidden;background:#0c0704;border-top:1px solid rgba(237,171,72,.18);border-bottom:1px solid rgba(237,171,72,.22)}
 .ticker-strip .container{width:100%;max-width:none;padding:0 clamp(18px,3vw,46px)}
-.ticker-strip .tradingview-widget-container{width:100%;height:42px;min-width:0}
-.ticker-strip .tradingview-widget-container__widget{width:100%;height:42px}
+.ticker-strip .tradingview-widget-container{width:100%;height:36px;min-width:0}
+.ticker-strip .tradingview-widget-container__widget{width:100%;height:36px}
 
 /* Shared section layout */
 .section{padding:clamp(88px,6.4vw,108px) 0}
@@ -153,7 +153,7 @@ h1,h2,h3{margin:0}
 .market-terminal-foot>span:last-child{flex:0 0 auto;white-space:nowrap}
 .market-terminal-foot a{color:#f0c573}
 /* Restored original crypto terminal (isolated from the global market terminal) */
-.crypto-market-terminal-container{margin-top:42px}
+.crypto-market-terminal-container{margin-top:0}
 .crypto-market-terminal{width:100%;margin:0 auto;overflow:hidden;border:1px solid rgba(217,161,63,.34);border-radius:16px;background:linear-gradient(155deg,#120b07 0%,#0b0604 100%);box-shadow:0 28px 78px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.025)}
 .crypto-market-terminal-head{display:flex;justify-content:space-between;align-items:center;gap:clamp(18px,2.5vw,34px);padding:30px 32px 25px;border-bottom:1px solid rgba(217,161,63,.15)}
 .crypto-market-terminal-head>div{flex:1 1 420px;min-width:0}
@@ -215,10 +215,10 @@ h1,h2,h3{margin:0}
 /* Tablet */
 @media(max-width:1100px){
   html{scroll-padding-top:92px}
-  .header-inner{min-height:84px;gap:14px}
-  .brand img{width:136px;max-height:56px}
-  .main-nav{gap:12px}
-  .main-nav a{font-size:11px}
+  .header-inner{min-height:76px;gap:12px}
+  .brand img{width:132px;max-height:42px}
+  .main-nav{gap:9px}
+  .main-nav a{font-size:10.5px}
   .header-cta{display:none}
   .section{padding-block:88px}
   .section-head{display:block;margin-bottom:42px}
@@ -234,18 +234,28 @@ h1,h2,h3{margin:0}
   .footer-bottom{grid-template-columns:1fr}
 }
 
+@media(max-width:960px){
+  .header-inner{min-height:76px;gap:12px}
+  .brand img{width:138px;max-height:40px}
+  .menu-toggle{display:flex;order:3;flex:0 0 40px;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:9px;border-radius:7px}
+  .header-actions{order:2;margin-left:auto;gap:9px}
+  .main-nav{display:none;position:absolute;top:76px;left:0;right:0;z-index:90;margin:0;padding:20px var(--gutter) 24px;flex-direction:column;align-items:flex-start;gap:16px;background:rgba(8,5,3,.98);border-bottom:1px solid rgba(255,255,255,.08)}
+  .main-nav.open{display:flex}
+  .main-nav a{font-size:14px;line-height:1.45}
+}
+
 /* Mobile */
 @media(max-width:760px){
   :root{--gutter:22px}
   html{scroll-padding-top:88px}
   .site-header{z-index:80}
-  .header-inner{min-height:82px;gap:12px}
-  .brand img{width:124px;max-height:52px}
+  .header-inner{min-height:74px;gap:12px}
+  .brand img{width:132px;max-height:40px}
   .menu-toggle{display:flex;order:3;flex:0 0 40px;width:40px;height:40px;border-radius:50%;padding:10px}
   .header-actions{order:2;margin-left:auto;gap:9px}
   .language-trigger{min-height:40px;min-width:62px;padding:0 10px}
   .language-menu{top:calc(100% + 9px);right:-8px;width:min(280px,calc(100vw - 24px))}
-  .main-nav{display:none;position:absolute;top:82px;left:0;right:0;z-index:90;margin:0;padding:20px 22px 24px;flex-direction:column;align-items:flex-start;gap:16px;background:rgba(8,5,3,.98);border-bottom:1px solid rgba(255,255,255,.08)}
+  .main-nav{display:none;position:absolute;top:74px;left:0;right:0;z-index:90;margin:0;padding:20px 22px 24px;flex-direction:column;align-items:flex-start;gap:16px;background:rgba(8,5,3,.98);border-bottom:1px solid rgba(255,255,255,.08)}
   .main-nav.open{display:flex}
   .main-nav a{font-size:15px}
   .hero{min-height:680px;background-position:73% center}
@@ -257,8 +267,8 @@ h1,h2,h3{margin:0}
   .btn{width:100%}
   .hero-tags{gap:9px;margin-top:26px}
   .hero-tags span{font-size:9px;padding:9px 11px}
-  .ticker-strip{min-height:56px}
-  .ticker-strip .tradingview-widget-container,.ticker-strip .tradingview-widget-container__widget{height:42px}
+  .ticker-strip{min-height:48px}
+  .ticker-strip .tradingview-widget-container,.ticker-strip .tradingview-widget-container__widget{height:36px}
   .section{padding:72px 0}
   .section-head{margin-bottom:32px}
   .section-head>p{margin-top:18px;font-size:13px}
@@ -288,7 +298,7 @@ h1,h2,h3{margin:0}
   .market-chart-wrap,#orangelosTradingChart{min-height:430px;height:430px}
   .market-terminal-foot{display:block;padding:12px 14px}
   .market-terminal-foot>span:last-child{display:block;margin-top:4px;white-space:normal}
-  .crypto-market-terminal-container{margin-top:28px}
+  .crypto-market-terminal-container{margin-top:0}
   .crypto-market-terminal{border-radius:12px}
   .crypto-market-terminal-head{gap:12px;padding:20px 16px 16px}
   .crypto-market-terminal-head h3{font-size:clamp(28px,7vw,34px)}
@@ -344,6 +354,58 @@ h1,h2,h3{margin:0}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* Integrated reference sections — retain the amber-on-black visual system. */
+.crypto-terminal-section{padding:54px 0 76px;background:var(--bg);border-top:1px solid rgba(237,171,72,.10)}
+.crypto-market-terminal-container{margin-top:0}
+.news-section{background:linear-gradient(180deg,#0c0704 0%,#070403 100%);color:var(--text);border-top:1px solid rgba(237,171,72,.12)}
+.news-section .section-head{margin-bottom:34px}
+.news-section .section-head>p{color:var(--muted)}
+.news-layout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:stretch}
+.news-themes{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.news-themes article{padding:23px 0;border-bottom:1px solid var(--line)}
+.news-themes article>span{color:var(--gold2);font-size:9px;font-weight:800;letter-spacing:.14em}
+.news-themes h3{margin:10px 0 7px;color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:600;line-height:1.15}
+.news-themes p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.news-feed-card{min-width:0;padding:23px;border:1px solid rgba(237,171,72,.24);border-radius:12px;background:linear-gradient(145deg,#160c06,#0b0604);box-shadow:0 18px 42px rgba(0,0,0,.22)}
+.feed-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(237,171,72,.18)}
+.feed-heading h3{margin:8px 0 0;color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:600;line-height:1.1}
+.feed-heading>a{flex:0 0 auto;color:var(--gold2);font-size:10px;font-weight:700;letter-spacing:.06em}
+.feed-heading>a:hover{text-decoration:underline}
+.news-widget{position:relative;height:455px;overflow:hidden;background:#0b0604}
+.news-placeholder{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;padding:18px 20px;background:radial-gradient(ellipse at 80% 5%,rgba(217,161,63,.08),transparent 48%),#0b0604}
+.news-placeholder[hidden]{display:none}
+.placeholder-status{display:flex;align-items:center;gap:9px;padding-bottom:14px;color:var(--gold2);font-size:8px;font-weight:800;letter-spacing:.14em;border-bottom:1px solid rgba(237,171,72,.16)}
+.placeholder-story{display:flex;flex-direction:column;gap:6px;padding:15px 0;border-bottom:1px solid rgba(237,171,72,.12)}
+.placeholder-story>span{color:rgba(240,197,115,.72);font-size:8px;font-weight:800;letter-spacing:.14em}
+.placeholder-story strong{color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;font-weight:600}
+.placeholder-story p{margin:0;color:rgba(247,239,227,.56);font-size:11px;line-height:1.6}
+.placeholder-foot{margin-top:auto;color:rgba(247,239,227,.4);font-size:9px;line-height:1.5}
+.news-widget .tradingview-widget-container__widget{position:relative;z-index:2;height:100%;background:transparent}
+.news-fallback{margin:9px 0 0;color:rgba(247,239,227,.42);font-size:9px;line-height:1.5}
+.careers-section{padding:52px 0;background:linear-gradient(105deg,#120b06,#0b0604);border-top:1px solid rgba(237,171,72,.2);border-bottom:1px solid rgba(237,171,72,.2)}
+.careers-inner{display:flex;justify-content:space-between;align-items:center;gap:34px}
+.careers-inner h2{margin:11px 0 8px;color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(34px,3.4vw,46px);font-weight:600;line-height:1.05}
+.careers-inner p{max-width:680px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.careers-inner .btn{flex:0 0 auto;min-height:46px;border-radius:7px}
+.market-information-section{padding:32px 0;background:#080503;border-top:1px solid rgba(237,171,72,.14)}
+.market-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.market-info-item{min-width:0;padding:3px 0 3px 18px;border-left:2px solid rgba(217,161,63,.52)}
+.market-info-item h3{margin:9px 0 7px;color:var(--text);font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600}
+.market-info-item p{max-width:620px;margin:0;color:rgba(247,239,227,.62);font-size:11px;line-height:1.75}
+@media(max-width:760px){
+  .crypto-terminal-section{padding:36px 0 56px}
+  .news-layout{grid-template-columns:1fr;gap:22px}
+  .news-themes article{padding:18px 0}
+  .news-feed-card{padding:17px;min-height:0}
+  .news-widget{height:420px}
+  .careers-section{padding:38px 0}
+  .careers-inner{align-items:flex-start;flex-direction:column;gap:22px}
+  .careers-inner .btn{width:100%}
+  .market-info-grid{grid-template-columns:1fr;gap:22px}
+  .market-information-section{padding:26px 0}
+}
+
 </style>
 </head>
 <body>
@@ -354,9 +416,10 @@ h1,h2,h3{margin:0}
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#business" data-i18n="nav.business">Business</a>
+        <a href="#crypto" data-i18n="nav.crypto">Crypto</a>
         <a href="#markets" data-i18n="nav.markets">Markets</a>
+        <a href="#news" data-i18n="nav.news">News</a>
         <a href="#strategy" data-i18n="nav.strategy">Strategy</a>
-        <a href="#trading" data-i18n="nav.team">Team</a>
         <a href="#company" data-i18n="nav.company">Company</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -447,7 +510,7 @@ h1,h2,h3{margin:0}
           <div class="eyebrow" data-i18n="markets.eyebrow">MARKET BACKDROP</div>
           <h2 data-i18n-html="markets.title">Derivatives &amp;<br><span>global markets</span></h2>
           <p class="lead-dark" data-i18n="markets.text">Explore digital asset derivatives alongside global equity indices, commodities and foreign exchange in one market view.</p>
-          <a class="text-link light" href="#crypto-market-terminal" data-i18n="markets.link">Explore global markets</a>
+          <a class="text-link light" href="#trading" data-i18n="markets.link">Explore global markets</a>
         </div>
         <div class="market-cards">
           <article class="market-card"><span data-i18n="markets.card1.kicker">01 / CRYPTO DERIVATIVES</span><strong data-i18n="markets.card1.title">Bitcoin perpetual futures</strong></article>
@@ -459,62 +522,49 @@ h1,h2,h3{margin:0}
 
     
 
-        <div class="container crypto-crypto-market-terminal-container">
-        <div class="crypto-market-terminal" id="crypto-market-terminal" aria-label="Cryptocurrency market terminal">
-          <div class="crypto-crypto-market-terminal-head">
-            <div>
-              <div class="eyebrow" data-i18n="cryptoTerminal.eyebrow">DIGITAL ASSET MARKETS</div>
-              <h3 data-i18n="cryptoTerminal.title">Cryptocurrency Market Terminal</h3>
-            </div>
-            <p data-i18n="cryptoTerminal.description">Select a digital asset to view its live price chart, compare market trends and explore historical price action.</p>
-          </div>
-          <div class="crypto-market-chart-bar">
-            <div class="crypto-market-chart-pair">
-              <img id="cryptoMarketPairIcon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="24" height="24">
-              <strong id="cryptoMarketPairTitle" aria-live="polite">Bitcoin / USD</strong>
-            </div>
-            <a id="cryptoMarketOpenTradingView" href="https://www.tradingview.com/chart/?symbol=COINBASE%3ABTCUSD" target="_blank" rel="noopener noreferrer" data-i18n="cryptoTerminal.open">Open on TradingView</a>
-          </div>
-          <div class="crypto-crypto-market-terminal-body">
-            <div class="crypto-crypto-market-assets" role="group" aria-label="Select cryptocurrency">
-              <button class="crypto-market-asset" type="button" data-symbol="COINBASE:BTCUSD" data-code="BTC" data-pair="Bitcoin / USD" aria-label="Select Bitcoin" aria-pressed="true"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>BTC</strong><span>Bitcoin</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ETHUSD" data-code="ETH" data-pair="Ethereum / USD" aria-label="Select Ethereum" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>ETH</strong><span>Ethereum</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="COINBASE:SOLUSD" data-code="SOL" data-pair="Solana / USD" aria-label="Select Solana" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>SOL</strong><span>Solana</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="BITSTAMP:XRPUSD" data-code="XRP" data-pair="XRP / USD" aria-label="Select XRP" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>XRP</strong><span>XRP</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="BINANCE:BNBUSDT" data-code="BNB" data-pair="BNB / USDT" aria-label="Select BNB" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>BNB</strong><span>BNB</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ADAUSD" data-code="ADA" data-pair="Cardano / USD" aria-label="Select Cardano" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCADA.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>ADA</strong><span>Cardano</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="BINANCE:DOGEUSDT" data-code="DOGE" data-pair="Dogecoin / USDT" aria-label="Select Dogecoin" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>DOGE</strong><span>Dogecoin</span></span></button>
-              <button class="crypto-market-asset" type="button" data-symbol="BINANCE:LINKUSDT" data-code="LINK" data-pair="Chainlink / USDT" aria-label="Select Chainlink" aria-pressed="false"><img class="crypto-crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-crypto-market-asset-copy"><strong>LINK</strong><span>Chainlink</span></span></button>
-            </div>
-            <div class="crypto-market-chart-wrap">
-              <div id="orangelosCryptoChart" aria-label="Interactive TradingView price chart"></div>
-              <div class="crypto-market-chart-loading" id="cryptoMarketChartLoading">Loading live market chart…</div>
-            </div>
-          </div>
-          <div class="crypto-crypto-market-terminal-foot">
-            <span data-i18n="cryptoTerminal.disclaimer">Market data supplied by TradingView and its data providers. Quotes, exchange availability and delays vary by instrument.</span>
-            <span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView ↗</a></span>
-          </div>
-        </div>
-      </div>
+        
 
 </section>
 
-    <section class="section dark-section" id="strategy">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow" data-i18n="strategy.eyebrow">OUR GLOBAL STRATEGY</div>
-            <h2 data-i18n-html="strategy.title">Global perspective.<br><span>Disciplined development.</span></h2>
-          </div>
-          <p data-i18n="strategy.intro">Our development priorities focus on the technical foundation, practical asset management capabilities and the requirements of international markets.</p>
-        </div>
-        <div class="strategy-grid">
-          <article class="strategy-card"><span class="strategy-index">01</span><h3 data-i18n="strategy.card1.title">Platform Foundation</h3><p data-i18n="strategy.card1.text">Build a stable technical foundation for blockchain services, including the infrastructure that supports asset custody and on-chain transfers.</p></article>
-          <article class="strategy-card"><span class="strategy-index">02</span><h3 data-i18n="strategy.card2.title">Everyday Asset Management</h3><p data-i18n="strategy.card2.text">Develop mobile products that help users access their assets and use automated strategies within the platform.</p></article>
-          <article class="strategy-card"><span class="strategy-index">03</span><h3 data-i18n="strategy.card3.title">International Reach</h3><p data-i18n="strategy.card3.text">Advance cross-border settlement as the platform expands into international markets.</p></article>
-        </div>
-      </div>
+    <section class="section crypto-terminal-section" id="crypto" aria-label="Cryptocurrency markets">
+      <div class="container crypto-market-terminal-container">
+              <div class="crypto-market-terminal" id="crypto-market-terminal" aria-label="Cryptocurrency market terminal">
+                <div class="crypto-market-terminal-head">
+                  <div>
+                    <div class="eyebrow" data-i18n="cryptoTerminal.eyebrow">DIGITAL ASSET MARKETS</div>
+                    <h3 data-i18n="cryptoTerminal.title">Cryptocurrency Market Terminal</h3>
+                  </div>
+                  <p data-i18n="cryptoTerminal.description">Select a digital asset to view its live price chart, compare market trends and explore historical price action.</p>
+                </div>
+                <div class="crypto-market-chart-bar">
+                  <div class="crypto-market-chart-pair">
+                    <img id="cryptoMarketPairIcon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="24" height="24">
+                    <strong id="cryptoMarketPairTitle" aria-live="polite">Bitcoin / USD</strong>
+                  </div>
+                  <a id="cryptoMarketOpenTradingView" href="https://www.tradingview.com/chart/?symbol=COINBASE%3ABTCUSD" target="_blank" rel="noopener noreferrer" data-i18n="cryptoTerminal.open">Open on TradingView</a>
+                </div>
+                <div class="crypto-market-terminal-body">
+                  <div class="crypto-market-assets" role="group" aria-label="Select cryptocurrency">
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:BTCUSD" data-code="BTC" data-pair="Bitcoin / USD" aria-label="Select Bitcoin" aria-pressed="true"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BTC</strong><span>Bitcoin</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ETHUSD" data-code="ETH" data-pair="Ethereum / USD" aria-label="Select Ethereum" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ETH</strong><span>Ethereum</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:SOLUSD" data-code="SOL" data-pair="Solana / USD" aria-label="Select Solana" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>SOL</strong><span>Solana</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BITSTAMP:XRPUSD" data-code="XRP" data-pair="XRP / USD" aria-label="Select XRP" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>XRP</strong><span>XRP</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:BNBUSDT" data-code="BNB" data-pair="BNB / USDT" aria-label="Select BNB" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>BNB</strong><span>BNB</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="COINBASE:ADAUSD" data-code="ADA" data-pair="Cardano / USD" aria-label="Select Cardano" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCADA.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>ADA</strong><span>Cardano</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:DOGEUSDT" data-code="DOGE" data-pair="Dogecoin / USDT" aria-label="Select Dogecoin" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>DOGE</strong><span>Dogecoin</span></span></button>
+                    <button class="crypto-market-asset" type="button" data-symbol="BINANCE:LINKUSDT" data-code="LINK" data-pair="Chainlink / USDT" aria-label="Select Chainlink" aria-pressed="false"><img class="crypto-market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="crypto-market-asset-copy"><strong>LINK</strong><span>Chainlink</span></span></button>
+                  </div>
+                  <div class="crypto-market-chart-wrap">
+                    <div id="orangelosCryptoChart" aria-label="Interactive TradingView price chart"></div>
+                    <div class="crypto-market-chart-loading" id="cryptoMarketChartLoading">Loading live market chart…</div>
+                  </div>
+                </div>
+                <div class="crypto-market-terminal-foot">
+                  <span data-i18n="cryptoTerminal.disclaimer">Market data supplied by TradingView and its data providers. Quotes, exchange availability and delays vary by instrument.</span>
+                  <span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView ↗</a></span>
+                </div>
+              </div>
+            </div>
     </section>
 
     <section class="section trading-terminal-section" id="trading" aria-labelledby="tradingTitle">
@@ -562,6 +612,91 @@ h1,h2,h3{margin:0}
       </div>
     </section>
 
+
+    
+    
+    <section class="section news-section" id="news" aria-labelledby="newsTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="news.eyebrow">DIGITAL ASSET NEWS</div>
+            <h2 id="newsTitle" data-i18n-html="news.title">Understanding the markets<br><span>we help connect.</span></h2>
+          </div>
+          <p data-i18n="news.intro">Follow developments in cryptocurrency markets, derivatives and blockchain technology. Headlines and market coverage are supplied by TradingView.</p>
+        </div>
+        <div class="news-layout">
+          <div class="news-themes">
+            <article>
+              <span data-i18n="news.theme1.kicker">01 / MARKET THEMES</span>
+              <h3 data-i18n="news.theme1.title">Digital Asset Markets</h3>
+              <p data-i18n="news.theme1.text">Market developments across cryptocurrencies and digital asset ecosystems.</p>
+            </article>
+            <article>
+              <span data-i18n="news.theme2.kicker">02 / MARKET STRUCTURE</span>
+              <h3 data-i18n="news.theme2.title">Derivatives</h3>
+              <p data-i18n="news.theme2.text">Pricing and market trends in crypto futures and perpetual contracts.</p>
+            </article>
+            <article>
+              <span data-i18n="news.theme3.kicker">03 / TECHNOLOGY</span>
+              <h3 data-i18n="news.theme3.title">Blockchain Infrastructure</h3>
+              <p data-i18n="news.theme3.text">Technology behind custody, transfers and settlement.</p>
+            </article>
+          </div>
+          <div class="news-feed-card">
+            <div class="feed-heading">
+              <div>
+                <span class="micro" data-i18n="news.feed.kicker">MARKET INTELLIGENCE</span>
+                <h3 data-i18n="news.feed.title">Latest Crypto Headlines</h3>
+              </div>
+              <a href="https://www.tradingview.com/news/" target="_blank" rel="noopener noreferrer" data-i18n="news.feed.link">View all ↗</a>
+            </div>
+            <div class="tradingview-widget-container news-widget" id="orangelosNewsFeed">
+              <div class="news-placeholder">
+                <div class="placeholder-status"><span class="live-dot"></span><span data-i18n="news.placeholder.status">TRADINGVIEW MARKET NEWS</span></div>
+                <div class="placeholder-story">
+                  <span data-i18n="news.placeholder1.kicker">MARKET COVERAGE</span>
+                  <strong data-i18n="news.placeholder1.title">Digital asset markets</strong>
+                  <p data-i18n="news.placeholder1.text">Cryptocurrency market developments and ecosystem updates.</p>
+                </div>
+                <div class="placeholder-story">
+                  <span data-i18n="news.placeholder2.kicker">DERIVATIVES</span>
+                  <strong data-i18n="news.placeholder2.title">Futures &amp; perpetual contracts</strong>
+                  <p data-i18n="news.placeholder2.text">Market structure, pricing and derivatives activity.</p>
+                </div>
+                <div class="placeholder-story">
+                  <span data-i18n="news.placeholder3.kicker">INFRASTRUCTURE</span>
+                  <strong data-i18n="news.placeholder3.title">Blockchain technology</strong>
+                  <p data-i18n="news.placeholder3.text">Developments in custody, transfers and settlement.</p>
+                </div>
+                <div class="placeholder-foot" data-i18n="news.placeholder.foot">Live headlines load from TradingView when the feed is available.</div>
+              </div>
+              <div class="tradingview-widget-container__widget"></div>
+            </div>
+            <p class="news-fallback" data-i18n="news.fallback">Latest digital asset headlines are provided by TradingView. Feed availability may vary.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section dark-section" id="strategy">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow" data-i18n="strategy.eyebrow">OUR GLOBAL STRATEGY</div>
+            <h2 data-i18n-html="strategy.title">Global perspective.<br><span>Disciplined development.</span></h2>
+          </div>
+          <p data-i18n="strategy.intro">Our development priorities focus on the technical foundation, practical asset management capabilities and the requirements of international markets.</p>
+        </div>
+        <div class="strategy-grid">
+          <article class="strategy-card"><span class="strategy-index">01</span><h3 data-i18n="strategy.card1.title">Platform Foundation</h3><p data-i18n="strategy.card1.text">Build a stable technical foundation for blockchain services, including the infrastructure that supports asset custody and on-chain transfers.</p></article>
+          <article class="strategy-card"><span class="strategy-index">02</span><h3 data-i18n="strategy.card2.title">Everyday Asset Management</h3><p data-i18n="strategy.card2.text">Develop mobile products that help users access their assets and use automated strategies within the platform.</p></article>
+          <article class="strategy-card"><span class="strategy-index">03</span><h3 data-i18n="strategy.card3.title">International Reach</h3><p data-i18n="strategy.card3.text">Advance cross-border settlement as the platform expands into international markets.</p></article>
+        </div>
+      </div>
+    </section>
+
+    
+
     <section class="section company-section" id="company">
       <div class="container split company-layout">
         <div>
@@ -583,7 +718,20 @@ h1,h2,h3{margin:0}
       </div>
     </section>
 
-    <section class="section dark-section" id="contact">
+    
+    
+    <section class="careers-section" id="careers">
+      <div class="container careers-inner">
+        <div>
+          <div class="eyebrow" data-i18n="careers.eyebrow">CAREERS AT ORANGELOS</div>
+          <h2 data-i18n="careers.title">Build what comes next.</h2>
+          <p data-i18n="careers.text">We are assembling the capabilities and leadership needed to develop the next generation of digital finance infrastructure.</p>
+        </div>
+        <a class="btn btn-gold" href="mailto:irinasokolova@orangelos.com?subject=Careers%20at%20ORANGELOS" data-i18n="careers.cta">Recruitment enquiries <span>↗</span></a>
+      </div>
+    </section>
+
+<section class="section dark-section" id="contact">
       <div class="container">
         <div class="section-head">
           <div>
@@ -599,6 +747,23 @@ h1,h2,h3{margin:0}
         </div>
       </div>
     </section>
+
+    
+    <section class="market-information-section" aria-label="Market information and risk disclosures">
+      <div class="container market-info-grid">
+        <article class="market-info-item">
+          <div class="eyebrow" data-i18n="marketInfo.eyebrow">MARKET INFORMATION</div>
+          <h3 data-i18n="marketInfo.dataTitle">Market Data</h3>
+          <p data-i18n="marketInfo.dataText">Charts and quotes are provided by TradingView and its data sources. Quote currencies, timing and data availability depend on the selected market.</p>
+        </article>
+        <article class="market-info-item">
+          <div class="eyebrow" data-i18n="marketInfo.riskEyebrow">RISK DISCLOSURE</div>
+          <h3 data-i18n="marketInfo.riskTitle">Digital Asset &amp; Derivatives Risk</h3>
+          <p data-i18n="marketInfo.riskText">Digital asset prices can be volatile. Leveraged derivatives can amplify gains and losses. Charts and headlines are provided for general information.</p>
+        </article>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
@@ -607,9 +772,10 @@ h1,h2,h3{margin:0}
       <div class="footer-nav">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#business" data-i18n="nav.business">Business</a>
+        <a href="#crypto" data-i18n="nav.crypto">Crypto</a>
         <a href="#markets" data-i18n="nav.markets">Markets</a>
+        <a href="#news" data-i18n="nav.news">News</a>
         <a href="#strategy" data-i18n="nav.strategy">Strategy</a>
-        <a href="#trading" data-i18n="nav.team">Team</a>
         <a href="#company" data-i18n="nav.company">Company</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </div>
@@ -627,12 +793,11 @@ h1,h2,h3{margin:0}
 <script>
 
 (function(){
-  const translations = {"en":{"meta.title":"ORANGELOS | Digital Finance. Built for Global Markets.","header.cta":"Partner with ORANGELOS","nav.about":"About","nav.business":"Business","nav.markets":"Markets","nav.strategy":"Strategy","nav.company":"Company","nav.contact":"Contact","hero.eyebrow":"DIGITAL FINANCE INFRASTRUCTURE","hero.title":"Digital finance.<br><span>Built for global markets.</span>","hero.text":"Blockchain-based infrastructure for crypto derivatives trading, digital asset management, and cross-border settlement.","hero.btn1":"Explore Our Business","hero.btn2":"Company Profile","hero.tag1":"Infrastructure-first","hero.tag2":"Risk-aware","hero.tag3":"Global by design","about.eyebrow":"ABOUT ORANGELOS","about.title":"Building for a more connected <span>financial system.</span>","about.lead":"ORANGELOS LLC is a financial technology startup focused on digital finance infrastructure. Blockchain is the foundation for our work in crypto derivatives trading and digital asset management.","about.link":"Our development strategy","about.panelLabel":"LONG-TERM VISION","about.panelTitle":"Digital assets<br>for everyday use.","about.panelText":"We are building toward a global digital finance platform that makes it easier to hold, manage and transfer assets through secure, stable and efficient infrastructure.","business.eyebrow":"OUR BUSINESS","business.title":"Infrastructure for every layer<br><span>of digital finance.</span>","business.intro":"From digital asset trading and custody to on-chain transfers and international settlement, our development roadmap connects the systems behind digital value.","business.card1.kicker":"01 / MARKETS","business.card1.title":"Crypto Derivatives Trading","business.card1.text":"Blockchain-based infrastructure and related services for trading in crypto derivatives markets.","business.card2.kicker":"02 / ASSET MANAGEMENT","business.card2.title":"Digital Asset Management","business.card2.text":"Tools for managing digital assets in everyday use, with support for strategies designed to help preserve asset value.","business.card3.kicker":"03 / STRATEGIES","business.card3.title":"Automated Yield Strategies","business.card3.text":"Support for rule-based yield strategies as part of the digital asset management platform.","business.card4.kicker":"04 / BLOCKCHAIN","business.card4.title":"On-Chain Transfers","business.card4.text":"Move digital assets using blockchain-based transfer infrastructure.","business.card5.kicker":"05 / SETTLEMENT","business.card5.title":"Cross-Border Settlement","business.card5.text":"Settle transfers across borders using infrastructure built for digital assets.","business.card6.kicker":"06 / ACCESS","business.card6.title":"Custody & Mobile Access","business.card6.text":"Manage and access digital assets through a secure custody system and mobile products.","markets.eyebrow":"MARKET BACKDROP","markets.title":"Derivatives &amp;<br><span>global markets</span>","markets.text":"Explore digital asset derivatives alongside global equity indices, commodities and foreign exchange in one market view.","markets.link":"Explore global markets","markets.card1.kicker":"01 / CRYPTO DERIVATIVES","markets.card1.title":"Bitcoin perpetual futures","markets.card2.kicker":"02 / EQUITY INDICES","markets.card2.title":"Global equity benchmarks","markets.card3.kicker":"03 / COMMODITIES","markets.card3.title":"Gold & foreign exchange","markets.card4.kicker":"04 / FOREIGN EXCHANGE","markets.card4.title":"Currency markets","strategy.eyebrow":"OUR GLOBAL STRATEGY","strategy.title":"Global perspective.<br><span>Disciplined development.</span>","strategy.intro":"Our development priorities focus on the technical foundation, practical asset management capabilities and the requirements of international markets.","strategy.card1.title":"Platform Foundation","strategy.card1.text":"Build a stable technical foundation for blockchain services, including the infrastructure that supports asset custody and on-chain transfers.","strategy.card2.title":"Everyday Asset Management","strategy.card2.text":"Develop mobile products that help users access their assets and use automated strategies within the platform.","strategy.card3.title":"International Reach","strategy.card3.text":"Advance cross-border settlement as the platform expands into international markets.","company.eyebrow":"CORPORATE PROFILE","company.title":"A company built for<br><span>long-term infrastructure.</span>","company.text":"ORANGELOS LLC is a California limited liability company focused on digital finance infrastructure, digital assets and derivatives.","company.link":"California business registry","company.fact1.label":"LEGAL ENTITY NAME","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"STATE OF FORMATION","company.fact2.value":"California, United States","company.fact3.label":"SECRETARY OF STATE FILE NUMBER","company.fact4.label":"REGISTRATION DATE","company.fact4.value":"June 10, 2026","company.fact5.label":"COMPANY BUSINESS FOCUS","company.fact5.value":"Digital Finance Infrastructure","company.fact6.label":"OPERATING FOCUS","company.fact6.value":"Digital Assets & Derivatives","company.fact7.label":"ENTITY CLASSIFICATION","company.fact7.value":"Limited Liability Company","company.fact8.label":"PRINCIPAL OFFICE ADDRESS","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"CONTACT OUR TEAM","contact.title":"Connect with<br><span>the right people.</span>","contact.intro":"For business, partnership, company and recruitment inquiries, contact the appropriate team below.","contact.card1.kicker":"01 / BUSINESS & PARTNERSHIPS","contact.card1.title":"Company Leadership","contact.card1.text":"Business, partnership and company inquiries.","contact.card2.kicker":"02 / PEOPLE & CULTURE","contact.card2.title":"Human Resources","contact.card2.text":"Recruitment and employment inquiries.","contact.card3.kicker":"03 / START A CONVERSATION","contact.card3.title":"Partner with ORANGELOS","contact.card3.text":"Connect with our team to discuss business and strategic partnership inquiries.","contact.card3.link":"Contact our team <b>↗</b>","footer.back":"Back to top ↑","footer.sub":"Digital finance infrastructure","footer.text":"Digital asset prices can be volatile. Leveraged derivatives can amplify gains and losses. Product features and services described on this website are in development or planned.","nav.team":"Team"},"zh":{"meta.title":"ORANGELOS｜数字金融基础设施","header.cta":"与 ORANGELOS 合作","nav.about":"关于我们","nav.business":"业务","nav.markets":"市场","nav.strategy":"战略","nav.company":"公司","nav.contact":"联系","hero.eyebrow":"数字金融基础设施","hero.title":"数字金融。<br><span>为全球市场而构建。</span>","hero.text":"面向加密衍生品交易、数字资产管理与跨境结算的区块链基础设施。","hero.btn1":"查看我们的业务","hero.btn2":"公司简介","hero.tag1":"基础设施优先","hero.tag2":"风险意识","hero.tag3":"全球化设计","about.eyebrow":"关于 ORANGELOS","about.title":"为更互联的<span>金融体系</span>而建设。","about.lead":"ORANGELOS LLC 是一家专注于数字金融基础设施的金融科技初创公司。区块链是我们开展加密衍生品交易和数字资产管理相关工作的基础。","about.link":"查看发展战略","about.panelLabel":"长期愿景","about.panelTitle":"让数字资产<br>更贴近日常使用。","about.panelText":"我们正朝着全球数字金融平台的方向建设，通过安全、稳定、高效的基础设施，让资产持有、管理和转移更加便捷。","business.eyebrow":"我们的业务","business.title":"覆盖数字金融每一层的<br><span>基础设施。</span>","business.intro":"从数字资产交易与管理，到托管、链上转账和跨境结算，我们的发展路线图正连接数字价值背后的核心系统。","business.card1.kicker":"01 / 市场","business.card1.title":"加密衍生品交易","business.card1.text":"面向加密衍生品市场交易的区块链基础设施及相关服务。","business.card2.kicker":"02 / 资产管理","business.card2.title":"数字资产管理","business.card2.text":"帮助用户在日常使用中管理数字资产，并支持以保值为导向的策略工具。","business.card3.kicker":"03 / 策略","business.card3.title":"自动化收益策略","business.card3.text":"作为数字资产管理平台的一部分，支持规则化收益策略。","business.card4.kicker":"04 / 区块链","business.card4.title":"链上转账","business.card4.text":"通过区块链转账基础设施实现数字资产转移。","business.card5.kicker":"05 / 结算","business.card5.title":"跨境结算","business.card5.text":"以数字资产基础设施支持跨境交易结算。","business.card6.kicker":"06 / 访问","business.card6.title":"托管与移动端访问","business.card6.text":"通过安全托管系统与移动产品管理和访问数字资产。","markets.eyebrow":"市场背景","markets.title":"衍生品与<br><span>全球市场</span>","markets.text":"在同一市场视图中了解数字资产衍生品、全球股票指数、大宗商品与外汇市场。","markets.link":"浏览全球市场","markets.card1.kicker":"01 / 加密衍生品","markets.card1.title":"比特币永续期货","markets.card2.kicker":"02 / 全球指数","markets.card2.title":"全球股票指数","markets.card3.kicker":"03 / 大宗商品","markets.card3.title":"黄金与外汇","markets.card4.kicker":"04 / 外汇市场","markets.card4.title":"货币市场","strategy.eyebrow":"我们的全球战略","strategy.title":"全球视角。<br><span>稳健发展。</span>","strategy.intro":"我们的发展重点聚焦于技术基础、实用的资产管理能力以及国际市场的要求。","strategy.card1.title":"平台基础","strategy.card1.text":"构建稳定的区块链服务技术底座，包括支持资产托管与链上转账的基础设施。","strategy.card2.title":"日常资产管理","strategy.card2.text":"开发移动产品，帮助用户访问资产，并在平台内使用自动化策略。","strategy.card3.title":"国际布局","strategy.card3.text":"随着平台面向国际市场拓展，逐步推进跨境结算能力。","company.eyebrow":"公司概况","company.title":"一家为<br><span>长期基础设施</span>而构建的公司。","company.text":"ORANGELOS LLC 是一家加州有限责任公司，专注于数字金融基础设施、数字资产及衍生品。","company.link":"加州商业登记查询","company.fact1.label":"公司名称","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"注册地","company.fact2.value":"美国加利福尼亚州","company.fact3.label":"州务卿档案编号","company.fact4.label":"注册日期","company.fact4.value":"2026年6月10日","company.fact5.label":"公司业务重点","company.fact5.value":"数字金融基础设施","company.fact6.label":"运营重点","company.fact6.value":"数字资产与衍生品","company.fact7.label":"实体类型","company.fact7.value":"有限责任公司","company.fact8.label":"主要办公地址","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"联系我们的团队","contact.title":"联系<br><span>合适的人。</span>","contact.intro":"如有业务、合作、公司或招聘相关咨询，请联系下方对应团队。","contact.card1.kicker":"01 / 商务与合作","contact.card1.title":"公司管理层","contact.card1.text":"业务、合作及公司相关咨询。","contact.card2.kicker":"02 / 人才与文化","contact.card2.title":"人力资源","contact.card2.text":"招聘与雇佣相关咨询。","contact.card3.kicker":"03 / 开启沟通","contact.card3.title":"与 ORANGELOS 合作","contact.card3.text":"如需讨论业务与战略合作，请与我们的团队联系。","contact.card3.link":"联系我们的团队 <b>↗</b>","footer.back":"返回顶部 ↑","footer.sub":"数字金融基础设施","footer.text":"数字资产价格波动较大，杠杆衍生品可能放大收益与损失。网站所述产品与服务仍处于开发或规划阶段。","nav.team":"团队"},"ja":{"meta.title":"ORANGELOS｜デジタル金融インフラ","header.cta":"ORANGELOS と提携する","nav.about":"概要","nav.business":"事業","nav.markets":"市場","nav.strategy":"戦略","nav.company":"会社","nav.contact":"連絡","hero.eyebrow":"デジタル金融インフラ","hero.title":"デジタル金融。<br><span>グローバル市場のために。</span>","hero.text":"暗号デリバティブ取引、デジタル資産管理、クロスボーダー決済のためのブロックチェーン基盤。","hero.btn1":"事業を見る","hero.btn2":"会社概要","hero.tag1":"インフラ優先","hero.tag2":"リスク意識","hero.tag3":"グローバル設計","about.eyebrow":"ORANGELOS について","about.title":"よりつながる<span>金融システム</span>のために。","about.lead":"ORANGELOS LLC はデジタル金融インフラに注力するフィンテック企業です。ブロックチェーンは暗号デリバティブ取引とデジタル資産管理を支える基盤です。","about.link":"開発戦略を見る","about.panelLabel":"長期ビジョン","about.panelTitle":"デジタル資産を<br>日常へ。","about.panelText":"安全で安定した効率的な基盤を通じて、資産の保有・管理・移転をより容易にするグローバルなデジタル金融プラットフォームを目指しています。","business.eyebrow":"事業領域","business.title":"デジタル金融のあらゆる層を支える<br><span>インフラ。</span>","business.intro":"デジタル資産取引と管理から、カストディ、オンチェーン送金、国際決済まで、当社のロードマップはデジタル価値の裏側にある仕組みをつなぎます。","business.card1.kicker":"01 / 市場","business.card1.title":"暗号デリバティブ取引","business.card1.text":"暗号デリバティブ市場向けのブロックチェーン基盤と関連サービス。","business.card2.kicker":"02 / 資産管理","business.card2.title":"デジタル資産管理","business.card2.text":"日常利用のためのデジタル資産管理ツールと価値保全を支える戦略機能。","business.card3.kicker":"03 / 戦略","business.card3.title":"自動利回り戦略","business.card3.text":"デジタル資産管理プラットフォームの一部として、ルールベースの利回り戦略を支援。","business.card4.kicker":"04 / ブロックチェーン","business.card4.title":"オンチェーン送金","business.card4.text":"ブロックチェーン送金基盤を通じてデジタル資産を移動。","business.card5.kicker":"05 / 決済","business.card5.title":"クロスボーダー決済","business.card5.text":"デジタル資産向けインフラにより国境を越える決済を支援。","business.card6.kicker":"06 / アクセス","business.card6.title":"カストディとモバイルアクセス","business.card6.text":"安全なカストディシステムとモバイル製品を通じて資産を管理・利用。","markets.eyebrow":"市場背景","markets.title":"デリバティブと<br><span>グローバル市場</span>","markets.text":"デジタル資産デリバティブに加え、世界の株価指数、コモディティ、外国為替をひとつの市場ビューで確認できます。","markets.link":"グローバル市場を見る","markets.card1.kicker":"01 / 暗号デリバティブ","markets.card1.title":"ビットコイン無期限先物","markets.card2.kicker":"02 / 株価指数","markets.card2.title":"世界の株価指数","markets.card3.kicker":"03 / コモディティ","markets.card3.title":"金と外国為替","markets.card4.kicker":"04 / 外国為替","markets.card4.title":"通貨市場","strategy.eyebrow":"グローバル戦略","strategy.title":"グローバルな視点。<br><span>規律ある開発。</span>","strategy.intro":"当社の開発優先事項は、技術基盤、実用的な資産管理機能、国際市場の要件に焦点を当てています。","strategy.card1.title":"プラットフォーム基盤","strategy.card1.text":"資産カストディとオンチェーン送金を支える安定したブロックチェーンサービス基盤を構築。","strategy.card2.title":"日常の資産管理","strategy.card2.text":"ユーザーが資産へアクセスし、自動化戦略を利用できるモバイル製品を開発。","strategy.card3.title":"国際展開","strategy.card3.text":"プラットフォームの国際展開に合わせ、クロスボーダー決済能力を拡大。","company.eyebrow":"企業情報","company.title":"長期的な<span>インフラ</span>のために築かれた企業。","company.text":"ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに注力するカリフォルニア州の合同会社です。","company.link":"カリフォルニア州の登記情報","company.fact1.label":"法人名","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"設立州","company.fact2.value":"アメリカ合衆国カリフォルニア州","company.fact3.label":"州務長官ファイル番号","company.fact4.label":"登録日","company.fact4.value":"2026年6月10日","company.fact5.label":"事業分野","company.fact5.value":"デジタル金融インフラ","company.fact6.label":"運営重点","company.fact6.value":"デジタル資産とデリバティブ","company.fact7.label":"法人区分","company.fact7.value":"合同会社","company.fact8.label":"主要オフィス住所","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"チームへの連絡","contact.title":"適切な担当者に<br><span>つながる。</span>","contact.intro":"事業、提携、会社、採用に関するお問い合わせは、以下の適切なチームまでご連絡ください。","contact.card1.kicker":"01 / 事業と提携","contact.card1.title":"経営陣","contact.card1.text":"事業、提携、会社に関するお問い合わせ。","contact.card2.kicker":"02 / 人材とカルチャー","contact.card2.title":"人事","contact.card2.text":"採用および雇用に関するお問い合わせ。","contact.card3.kicker":"03 / コンタクト開始","contact.card3.title":"ORANGELOS と提携","contact.card3.text":"事業や戦略的パートナーシップについてはチームへご連絡ください。","contact.card3.link":"チームに連絡する <b>↗</b>","footer.back":"トップへ戻る ↑","footer.sub":"デジタル金融インフラ","footer.text":"デジタル資産価格は変動性が高く、レバレッジ型デリバティブは損益を拡大させる可能性があります。本サイトに記載された機能やサービスは開発中または計画段階です。","nav.team":"組織"},"ko":{"meta.title":"ORANGELOS｜디지털 금융 인프라","header.cta":"ORANGELOS와 협력하기","nav.about":"소개","nav.business":"비즈니스","nav.markets":"시장","nav.strategy":"전략","nav.company":"회사","nav.contact":"연락처","hero.eyebrow":"디지털 금융 인프라","hero.title":"디지털 금융.<br><span>글로벌 시장을 위해 구축됩니다.</span>","hero.text":"암호화폐 파생상품 거래, 디지털 자산 관리, 국가 간 결제를 위한 블록체인 기반 인프라입니다.","hero.btn1":"비즈니스 보기","hero.btn2":"회사 소개","hero.tag1":"인프라 우선","hero.tag2":"리스크 인식","hero.tag3":"글로벌 설계","about.eyebrow":"ORANGELOS 소개","about.title":"더 연결된 <span>금융 시스템</span>을 위해 구축합니다.","about.lead":"ORANGELOS LLC는 디지털 금융 인프라에 집중하는 핀테크 스타트업입니다. 블록체인은 암호화폐 파생상품 거래와 디지털 자산 관리를 위한 기반입니다.","about.link":"개발 전략 보기","about.panelLabel":"장기 비전","about.panelTitle":"디지털 자산을<br>일상으로.","about.panelText":"안전하고 안정적이며 효율적인 인프라를 통해 자산 보유, 관리, 이전을 더 쉽게 만드는 글로벌 디지털 금융 플랫폼을 향해 나아가고 있습니다.","business.eyebrow":"우리의 비즈니스","business.title":"디지털 금융의 모든 층을 위한<br><span>인프라.</span>","business.intro":"디지털 자산 거래와 관리부터 수탁, 온체인 전송, 국제 결제까지 우리의 로드맵은 디지털 가치 뒤의 시스템을 연결합니다。","business.card1.kicker":"01 / 시장","business.card1.title":"암호화폐 파생상품 거래","business.card1.text":"암호화폐 파생상품 시장 거래를 위한 블록체인 기반 인프라와 관련 서비스입니다.","business.card2.kicker":"02 / 자산 관리","business.card2.title":"디지털 자산 관리","business.card2.text":"일상적인 디지털 자산 관리를 위한 도구와 가치 보존을 지원하는 전략 기능입니다.","business.card3.kicker":"03 / 전략","business.card3.title":"자동화 수익 전략","business.card3.text":"디지털 자산 관리 플랫폼의 일부로 규칙 기반 수익 전략을 지원합니다.","business.card4.kicker":"04 / 블록체인","business.card4.title":"온체인 전송","business.card4.text":"블록체인 기반 전송 인프라를 사용해 디지털 자산을 이동합니다.","business.card5.kicker":"05 / 결제","business.card5.title":"국가 간 결제","business.card5.text":"디지털 자산 인프라를 기반으로 국경 간 결제를 지원합니다.","business.card6.kicker":"06 / 접근","business.card6.title":"수탁 및 모바일 접근","business.card6.text":"안전한 수탁 시스템과 모바일 제품으로 디지털 자산을 관리하고 접근합니다.","markets.eyebrow":"시장 배경","markets.title":"파생상품과<br><span>글로벌 시장</span>","markets.text":"하나의 시장 화면에서 디지털 자산 파생상품과 글로벌 주가지수, 원자재 및 외환 시장을 살펴보세요.","markets.link":"글로벌 시장 보기","markets.card1.kicker":"01 / 암호화폐 파생상품","markets.card1.title":"비트코인 무기한 선물","markets.card2.kicker":"02 / 글로벌 지수","markets.card2.title":"글로벌 주가지수","markets.card3.kicker":"03 / 원자재","markets.card3.title":"금 및 외환","markets.card4.kicker":"04 / 외환 시장","markets.card4.title":"통화 시장","strategy.eyebrow":"글로벌 전략","strategy.title":"글로벌 관점.<br><span>절제된 개발.</span>","strategy.intro":"우리의 개발 우선순위는 기술 기반, 실용적인 자산 관리 역량, 그리고 국제 시장의 요구에 초점을 맞춥니다.","strategy.card1.title":"플랫폼 기반","strategy.card1.text":"자산 수탁과 온체인 전송을 지원하는 안정적인 블록체인 서비스 기반을 구축합니다.","strategy.card2.title":"일상적 자산 관리","strategy.card2.text":"사용자가 자산에 접근하고 플랫폼 안에서 자동화 전략을 사용할 수 있는 모바일 제품을 개발합니다.","strategy.card3.title":"국제 확장","strategy.card3.text":"플랫폼이 국제 시장으로 확장됨에 따라 국가 간 결제 역량을 발전시킵니다.","company.eyebrow":"회사 개요","company.title":"장기적 <span>인프라</span>를 위해 구축된 회사.","company.text":"ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품에 집중하는 캘리포니아 유한책임회사입니다.","company.link":"캘리포니아 기업 등록 조회","company.fact1.label":"법인명","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"설립 주","company.fact2.value":"미국 캘리포니아주","company.fact3.label":"주 국무장관 등록 번호","company.fact4.label":"등록일","company.fact4.value":"2026년 6월 10일","company.fact5.label":"사업 분야","company.fact5.value":"디지털 금융 인프라","company.fact6.label":"운영 중점","company.fact6.value":"디지털 자산 및 파생상품","company.fact7.label":"법인 형태","company.fact7.value":"유한책임회사","company.fact8.label":"주요 사무소","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"팀 연락처","contact.title":"적합한 사람과<br><span>연결되세요.</span>","contact.intro":"비즈니스, 파트너십, 회사 및 채용 문의는 아래 적절한 팀으로 연락해 주세요.","contact.card1.kicker":"01 / 비즈니스 및 파트너십","contact.card1.title":"회사 리더십","contact.card1.text":"비즈니스, 파트너십 및 회사 관련 문의.","contact.card2.kicker":"02 / 인재 및 문화","contact.card2.title":"인사부","contact.card2.text":"채용 및 고용 관련 문의.","contact.card3.kicker":"03 / 대화 시작하기","contact.card3.title":"ORANGELOS와 협력하기","contact.card3.text":"비즈니스와 전략적 파트너십을 논의하려면 팀에 연락해 주세요.","contact.card3.link":"팀에 문의하기 <b>↗</b>","footer.back":"맨 위로 ↑","footer.sub":"디지털 금융 인프라","footer.text":"디지털 자산 가격은 변동성이 크며 레버리지 파생상품은 수익과 손실을 확대할 수 있습니다. 본 사이트에 설명된 기능과 서비스는 개발 중이거나 계획 단계에 있습니다.","nav.team":"조직"},"es":{"meta.title":"ORANGELOS | Infraestructura financiera digital","header.cta":"Asóciate con ORANGELOS","nav.about":"Acerca de","nav.business":"Negocio","nav.markets":"Mercados","nav.strategy":"Estrategia","nav.company":"Empresa","nav.contact":"Contacto","hero.eyebrow":"INFRAESTRUCTURA FINANCIERA DIGITAL","hero.title":"Finanzas digitales.<br><span>Construidas para los mercados globales.</span>","hero.text":"Infraestructura basada en blockchain para derivados cripto, gestión de activos digitales y liquidación transfronteriza.","hero.btn1":"Explorar nuestro negocio","hero.btn2":"Perfil de la empresa","hero.tag1":"Infraestructura primero","hero.tag2":"Consciente del riesgo","hero.tag3":"Diseño global","about.eyebrow":"SOBRE ORANGELOS","about.title":"Construyendo para un <span>sistema financiero</span> más conectado.","about.lead":"ORANGELOS LLC es una startup fintech centrada en infraestructura financiera digital. Blockchain es la base de nuestro trabajo en derivados cripto y gestión de activos digitales.","about.link":"Nuestra estrategia de desarrollo","about.panelLabel":"VISIÓN A LARGO PLAZO","about.panelTitle":"Activos digitales<br>para el uso diario.","about.panelText":"Estamos construyendo una plataforma global de finanzas digitales que facilite mantener, gestionar y transferir activos mediante una infraestructura segura, estable y eficiente.","business.eyebrow":"NUESTRO NEGOCIO","business.title":"Infraestructura para cada capa<br><span>de las finanzas digitales.</span>","business.intro":"Desde el trading y la gestión de activos digitales hasta la custodia, las transferencias on-chain y la liquidación internacional, nuestra hoja de ruta conecta los sistemas detrás del valor digital.","business.card1.kicker":"01 / MERCADOS","business.card1.title":"Trading de derivados cripto","business.card1.text":"Infraestructura basada en blockchain y servicios relacionados para operar en los mercados de derivados cripto.","business.card2.kicker":"02 / GESTIÓN DE ACTIVOS","business.card2.title":"Gestión de activos digitales","business.card2.text":"Herramientas para gestionar activos digitales en el uso diario, con apoyo a estrategias orientadas a preservar el valor.","business.card3.kicker":"03 / ESTRATEGIAS","business.card3.title":"Estrategias automatizadas de rendimiento","business.card3.text":"Soporte para estrategias de rendimiento basadas en reglas como parte de la plataforma de gestión de activos digitales.","business.card4.kicker":"04 / BLOCKCHAIN","business.card4.title":"Transferencias on-chain","business.card4.text":"Mover activos digitales mediante infraestructura de transferencia basada en blockchain.","business.card5.kicker":"05 / LIQUIDACIÓN","business.card5.title":"Liquidación transfronteriza","business.card5.text":"Liquidar transferencias entre países usando infraestructura creada para activos digitales.","business.card6.kicker":"06 / ACCESO","business.card6.title":"Custodia y acceso móvil","business.card6.text":"Gestionar y acceder a activos digitales mediante un sistema de custodia seguro y productos móviles.","markets.eyebrow":"CONTEXTO DE MERCADO","markets.title":"Derivados y<br><span>mercados globales</span>","markets.text":"Explora los derivados de activos digitales junto con los índices bursátiles globales, las materias primas y los mercados de divisas en una sola vista.","markets.link":"Explorar mercados globales","markets.card1.kicker":"01 / DERIVADOS CRIPTO","markets.card1.title":"Futuros perpetuos de Bitcoin","markets.card2.kicker":"02 / ÍNDICES BURSÁTILES","markets.card2.title":"Índices globales de renta variable","markets.card3.kicker":"03 / MATERIAS PRIMAS","markets.card3.title":"Oro y divisas","markets.card4.kicker":"04 / DIVISAS","markets.card4.title":"Mercados de monedas","strategy.eyebrow":"NUESTRA ESTRATEGIA GLOBAL","strategy.title":"Perspectiva global.<br><span>Desarrollo disciplinado.</span>","strategy.intro":"Nuestras prioridades de desarrollo se centran en la base técnica, las capacidades prácticas de gestión de activos y los requisitos de los mercados internacionales.","strategy.card1.title":"Base de la plataforma","strategy.card1.text":"Construir una base técnica estable para servicios blockchain, incluida la infraestructura que respalda la custodia de activos y las transferencias on-chain.","strategy.card2.title":"Gestión diaria de activos","strategy.card2.text":"Desarrollar productos móviles que ayuden a los usuarios a acceder a sus activos y utilizar estrategias automatizadas dentro de la plataforma.","strategy.card3.title":"Alcance internacional","strategy.card3.text":"Impulsar la liquidación transfronteriza a medida que la plataforma se expande a mercados internacionales.","company.eyebrow":"PERFIL CORPORATIVO","company.title":"Una empresa construida para una<br><span>infraestructura de largo plazo.</span>","company.text":"ORANGELOS LLC es una sociedad de responsabilidad limitada de California centrada en infraestructura financiera digital, activos digitales y derivados.","company.link":"Registro comercial de California","company.fact1.label":"NOMBRE LEGAL","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"ESTADO DE CONSTITUCIÓN","company.fact2.value":"California, Estados Unidos","company.fact3.label":"NÚMERO DE ARCHIVO DEL SECRETARIO DE ESTADO","company.fact4.label":"FECHA DE REGISTRO","company.fact4.value":"10 de junio de 2026","company.fact5.label":"ENFOQUE DEL NEGOCIO","company.fact5.value":"Infraestructura financiera digital","company.fact6.label":"ENFOQUE OPERATIVO","company.fact6.value":"Activos digitales y derivados","company.fact7.label":"CLASIFICACIÓN DE LA ENTIDAD","company.fact7.value":"Sociedad de responsabilidad limitada","company.fact8.label":"DIRECCIÓN DE LA OFICINA PRINCIPAL","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"CONTACTA A NUESTRO EQUIPO","contact.title":"Conecta con<br><span>las personas adecuadas.</span>","contact.intro":"Para consultas sobre negocios, alianzas, la empresa o reclutamiento, contacta al equipo adecuado a continuación.","contact.card1.kicker":"01 / NEGOCIO Y ALIANZAS","contact.card1.title":"Liderazgo de la empresa","contact.card1.text":"Consultas sobre negocio, alianzas y la empresa.","contact.card2.kicker":"02 / PERSONAS Y CULTURA","contact.card2.title":"Recursos Humanos","contact.card2.text":"Consultas sobre reclutamiento y empleo.","contact.card3.kicker":"03 / INICIAR UNA CONVERSACIÓN","contact.card3.title":"Asóciate con ORANGELOS","contact.card3.text":"Conecta con nuestro equipo para conversar sobre negocios y alianzas estratégicas.","contact.card3.link":"Contactar al equipo <b>↗</b>","footer.back":"Volver arriba ↑","footer.sub":"Infraestructura financiera digital","footer.text":"Los precios de los activos digitales pueden ser volátiles. Los derivados apalancados pueden amplificar ganancias y pérdidas. Las funciones y servicios descritos en este sitio están en desarrollo o planificados.","nav.team":"Equipo"}};
+  const translations = {"en":{"meta.title":"ORANGELOS | Digital Finance. Built for Global Markets.","header.cta":"Partner with ORANGELOS","nav.about":"About","nav.business":"Business","nav.markets":"Markets","nav.strategy":"Strategy","nav.company":"Company","nav.contact":"Contact","hero.eyebrow":"DIGITAL FINANCE INFRASTRUCTURE","hero.title":"Digital finance.<br><span>Built for global markets.</span>","hero.text":"Blockchain-based infrastructure for crypto derivatives trading, digital asset management, and cross-border settlement.","hero.btn1":"Explore Our Business","hero.btn2":"Company Profile","hero.tag1":"Infrastructure-first","hero.tag2":"Risk-aware","hero.tag3":"Global by design","about.eyebrow":"ABOUT ORANGELOS","about.title":"Building for a more connected <span>financial system.</span>","about.lead":"ORANGELOS LLC is a financial technology startup focused on digital finance infrastructure. Blockchain is the foundation for our work in crypto derivatives trading and digital asset management.","about.link":"Our development strategy","about.panelLabel":"LONG-TERM VISION","about.panelTitle":"Digital assets<br>for everyday use.","about.panelText":"We are building toward a global digital finance platform that makes it easier to hold, manage and transfer assets through secure, stable and efficient infrastructure.","business.eyebrow":"OUR BUSINESS","business.title":"Infrastructure for every layer<br><span>of digital finance.</span>","business.intro":"From digital asset trading and custody to on-chain transfers and international settlement, our development roadmap connects the systems behind digital value.","business.card1.kicker":"01 / MARKETS","business.card1.title":"Crypto Derivatives Trading","business.card1.text":"Blockchain-based infrastructure and related services for trading in crypto derivatives markets.","business.card2.kicker":"02 / ASSET MANAGEMENT","business.card2.title":"Digital Asset Management","business.card2.text":"Tools for managing digital assets in everyday use, with support for strategies designed to help preserve asset value.","business.card3.kicker":"03 / STRATEGIES","business.card3.title":"Automated Yield Strategies","business.card3.text":"Support for rule-based yield strategies as part of the digital asset management platform.","business.card4.kicker":"04 / BLOCKCHAIN","business.card4.title":"On-Chain Transfers","business.card4.text":"Move digital assets using blockchain-based transfer infrastructure.","business.card5.kicker":"05 / SETTLEMENT","business.card5.title":"Cross-Border Settlement","business.card5.text":"Settle transfers across borders using infrastructure built for digital assets.","business.card6.kicker":"06 / ACCESS","business.card6.title":"Custody & Mobile Access","business.card6.text":"Manage and access digital assets through a secure custody system and mobile products.","markets.eyebrow":"MARKET BACKDROP","markets.title":"Derivatives &amp;<br><span>global markets</span>","markets.text":"Explore digital asset derivatives alongside global equity indices, commodities and foreign exchange in one market view.","markets.link":"Explore global markets","markets.card1.kicker":"01 / CRYPTO DERIVATIVES","markets.card1.title":"Bitcoin perpetual futures","markets.card2.kicker":"02 / EQUITY INDICES","markets.card2.title":"Global equity benchmarks","markets.card3.kicker":"03 / COMMODITIES","markets.card3.title":"Gold & foreign exchange","markets.card4.kicker":"04 / FOREIGN EXCHANGE","markets.card4.title":"Currency markets","strategy.eyebrow":"OUR GLOBAL STRATEGY","strategy.title":"Global perspective.<br><span>Disciplined development.</span>","strategy.intro":"Our development priorities focus on the technical foundation, practical asset management capabilities and the requirements of international markets.","strategy.card1.title":"Platform Foundation","strategy.card1.text":"Build a stable technical foundation for blockchain services, including the infrastructure that supports asset custody and on-chain transfers.","strategy.card2.title":"Everyday Asset Management","strategy.card2.text":"Develop mobile products that help users access their assets and use automated strategies within the platform.","strategy.card3.title":"International Reach","strategy.card3.text":"Advance cross-border settlement as the platform expands into international markets.","company.eyebrow":"CORPORATE PROFILE","company.title":"A company built for<br><span>long-term infrastructure.</span>","company.text":"ORANGELOS LLC is a California limited liability company focused on digital finance infrastructure, digital assets and derivatives.","company.link":"California business registry","company.fact1.label":"LEGAL ENTITY NAME","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"STATE OF FORMATION","company.fact2.value":"California, United States","company.fact3.label":"SECRETARY OF STATE FILE NUMBER","company.fact4.label":"REGISTRATION DATE","company.fact4.value":"June 10, 2026","company.fact5.label":"COMPANY BUSINESS FOCUS","company.fact5.value":"Digital Finance Infrastructure","company.fact6.label":"OPERATING FOCUS","company.fact6.value":"Digital Assets & Derivatives","company.fact7.label":"ENTITY CLASSIFICATION","company.fact7.value":"Limited Liability Company","company.fact8.label":"PRINCIPAL OFFICE ADDRESS","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"CONTACT OUR TEAM","contact.title":"Connect with<br><span>the right people.</span>","contact.intro":"For business, partnership, company and recruitment inquiries, contact the appropriate team below.","contact.card1.kicker":"01 / BUSINESS & PARTNERSHIPS","contact.card1.title":"Company Leadership","contact.card1.text":"Business, partnership and company inquiries.","contact.card2.kicker":"02 / PEOPLE & CULTURE","contact.card2.title":"Human Resources","contact.card2.text":"Recruitment and employment inquiries.","contact.card3.kicker":"03 / START A CONVERSATION","contact.card3.title":"Partner with ORANGELOS","contact.card3.text":"Connect with our team to discuss business and strategic partnership inquiries.","contact.card3.link":"Contact our team <b>↗</b>","footer.back":"Back to top ↑","footer.sub":"Digital finance infrastructure","footer.text":"Digital asset prices can be volatile. Leveraged derivatives can amplify gains and losses. Charts and headlines are provided for general information. Product features and services described on this website are in development or planned.","nav.crypto":"Crypto","nav.news":"News","news.eyebrow":"DIGITAL ASSET NEWS","news.title":"Understanding the markets<br><span>we help connect.</span>","news.intro":"Follow developments in cryptocurrency markets, derivatives and blockchain technology. Headlines and market coverage are supplied by TradingView.","news.theme1.kicker":"01 / MARKET THEMES","news.theme1.title":"Digital Asset Markets","news.theme1.text":"Market developments across cryptocurrencies and digital asset ecosystems.","news.theme2.kicker":"02 / MARKET STRUCTURE","news.theme2.title":"Derivatives","news.theme2.text":"Pricing and market trends in crypto futures and perpetual contracts.","news.theme3.kicker":"03 / TECHNOLOGY","news.theme3.title":"Blockchain Infrastructure","news.theme3.text":"Technology behind custody, transfers and settlement.","news.feed.kicker":"MARKET INTELLIGENCE","news.feed.title":"Latest Crypto Headlines","news.feed.link":"View all ↗","news.placeholder.status":"TRADINGVIEW MARKET NEWS","news.placeholder1.kicker":"MARKET COVERAGE","news.placeholder1.title":"Digital asset markets","news.placeholder1.text":"Cryptocurrency market developments and ecosystem updates.","news.placeholder2.kicker":"DERIVATIVES","news.placeholder2.title":"Futures & perpetual contracts","news.placeholder2.text":"Market structure, pricing and derivatives activity.","news.placeholder3.kicker":"INFRASTRUCTURE","news.placeholder3.title":"Blockchain technology","news.placeholder3.text":"Developments in custody, transfers and settlement.","news.placeholder.foot":"Live headlines load from TradingView when the feed is available.","news.fallback":"Latest digital asset headlines are provided by TradingView. Feed availability may vary.","careers.eyebrow":"CAREERS AT ORANGELOS","careers.title":"Build what comes next.","careers.text":"We are assembling the capabilities and leadership needed to develop the next generation of digital finance infrastructure.","careers.cta":"Recruitment enquiries ↗","marketInfo.eyebrow":"MARKET INFORMATION","marketInfo.dataTitle":"Market Data","marketInfo.dataText":"Charts and quotes are provided by TradingView and its data sources. Quote currencies, timing and data availability depend on the selected market.","marketInfo.riskEyebrow":"RISK DISCLOSURE","marketInfo.riskTitle":"Digital Asset & Derivatives Risk","marketInfo.riskText":"Digital asset prices can be volatile. Leveraged derivatives can amplify gains and losses. Charts and headlines are provided for general information."},"zh":{"meta.title":"ORANGELOS｜数字金融基础设施","header.cta":"与 ORANGELOS 合作","nav.about":"关于我们","nav.business":"业务","nav.markets":"市场","nav.strategy":"战略","nav.company":"公司","nav.contact":"联系","hero.eyebrow":"数字金融基础设施","hero.title":"数字金融。<br><span>为全球市场而构建。</span>","hero.text":"面向加密衍生品交易、数字资产管理与跨境结算的区块链基础设施。","hero.btn1":"查看我们的业务","hero.btn2":"公司简介","hero.tag1":"基础设施优先","hero.tag2":"风险意识","hero.tag3":"全球化设计","about.eyebrow":"关于 ORANGELOS","about.title":"为更互联的<span>金融体系</span>而建设。","about.lead":"ORANGELOS LLC 是一家专注于数字金融基础设施的金融科技初创公司。区块链是我们开展加密衍生品交易和数字资产管理相关工作的基础。","about.link":"查看发展战略","about.panelLabel":"长期愿景","about.panelTitle":"让数字资产<br>更贴近日常使用。","about.panelText":"我们正朝着全球数字金融平台的方向建设，通过安全、稳定、高效的基础设施，让资产持有、管理和转移更加便捷。","business.eyebrow":"我们的业务","business.title":"覆盖数字金融每一层的<br><span>基础设施。</span>","business.intro":"从数字资产交易与管理，到托管、链上转账和跨境结算，我们的发展路线图正连接数字价值背后的核心系统。","business.card1.kicker":"01 / 市场","business.card1.title":"加密衍生品交易","business.card1.text":"面向加密衍生品市场交易的区块链基础设施及相关服务。","business.card2.kicker":"02 / 资产管理","business.card2.title":"数字资产管理","business.card2.text":"帮助用户在日常使用中管理数字资产，并支持以保值为导向的策略工具。","business.card3.kicker":"03 / 策略","business.card3.title":"自动化收益策略","business.card3.text":"作为数字资产管理平台的一部分，支持规则化收益策略。","business.card4.kicker":"04 / 区块链","business.card4.title":"链上转账","business.card4.text":"通过区块链转账基础设施实现数字资产转移。","business.card5.kicker":"05 / 结算","business.card5.title":"跨境结算","business.card5.text":"以数字资产基础设施支持跨境交易结算。","business.card6.kicker":"06 / 访问","business.card6.title":"托管与移动端访问","business.card6.text":"通过安全托管系统与移动产品管理和访问数字资产。","markets.eyebrow":"市场背景","markets.title":"衍生品与<br><span>全球市场</span>","markets.text":"在同一市场视图中了解数字资产衍生品、全球股票指数、大宗商品与外汇市场。","markets.link":"浏览全球市场","markets.card1.kicker":"01 / 加密衍生品","markets.card1.title":"比特币永续期货","markets.card2.kicker":"02 / 全球指数","markets.card2.title":"全球股票指数","markets.card3.kicker":"03 / 大宗商品","markets.card3.title":"黄金与外汇","markets.card4.kicker":"04 / 外汇市场","markets.card4.title":"货币市场","strategy.eyebrow":"我们的全球战略","strategy.title":"全球视角。<br><span>稳健发展。</span>","strategy.intro":"我们的发展重点聚焦于技术基础、实用的资产管理能力以及国际市场的要求。","strategy.card1.title":"平台基础","strategy.card1.text":"构建稳定的区块链服务技术底座，包括支持资产托管与链上转账的基础设施。","strategy.card2.title":"日常资产管理","strategy.card2.text":"开发移动产品，帮助用户访问资产，并在平台内使用自动化策略。","strategy.card3.title":"国际布局","strategy.card3.text":"随着平台面向国际市场拓展，逐步推进跨境结算能力。","company.eyebrow":"公司概况","company.title":"一家为<br><span>长期基础设施</span>而构建的公司。","company.text":"ORANGELOS LLC 是一家加州有限责任公司，专注于数字金融基础设施、数字资产及衍生品。","company.link":"加州商业登记查询","company.fact1.label":"公司名称","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"注册地","company.fact2.value":"美国加利福尼亚州","company.fact3.label":"州务卿档案编号","company.fact4.label":"注册日期","company.fact4.value":"2026年6月10日","company.fact5.label":"公司业务重点","company.fact5.value":"数字金融基础设施","company.fact6.label":"运营重点","company.fact6.value":"数字资产与衍生品","company.fact7.label":"实体类型","company.fact7.value":"有限责任公司","company.fact8.label":"主要办公地址","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"联系我们的团队","contact.title":"联系<br><span>合适的人。</span>","contact.intro":"如有业务、合作、公司或招聘相关咨询，请联系下方对应团队。","contact.card1.kicker":"01 / 商务与合作","contact.card1.title":"公司管理层","contact.card1.text":"业务、合作及公司相关咨询。","contact.card2.kicker":"02 / 人才与文化","contact.card2.title":"人力资源","contact.card2.text":"招聘与雇佣相关咨询。","contact.card3.kicker":"03 / 开启沟通","contact.card3.title":"与 ORANGELOS 合作","contact.card3.text":"如需讨论业务与战略合作，请与我们的团队联系。","contact.card3.link":"联系我们的团队 <b>↗</b>","footer.back":"返回顶部 ↑","footer.sub":"数字金融基础设施","footer.text":"数字资产价格可能大幅波动，杠杆衍生品可能放大收益与损失。图表及新闻仅供一般信息参考。本网站所述产品功能与服务仍处于开发或规划阶段。","nav.crypto":"加密资产","nav.news":"市场资讯","news.eyebrow":"数字资产资讯","news.title":"了解我们所连接的<br><span>全球市场。</span>","news.intro":"关注加密货币市场、衍生品及区块链技术的发展。市场新闻与报道由 TradingView 提供。","news.theme1.kicker":"01 / 市场主题","news.theme1.title":"数字资产市场","news.theme1.text":"加密货币及数字资产生态系统的市场动态。","news.theme2.kicker":"02 / 市场结构","news.theme2.title":"衍生品","news.theme2.text":"加密期货及永续合约的定价与市场趋势。","news.theme3.kicker":"03 / 技术基础","news.theme3.title":"区块链基础设施","news.theme3.text":"支持资产托管、转账与结算的底层技术。","news.feed.kicker":"市场情报","news.feed.title":"最新加密市场新闻","news.feed.link":"查看全部 ↗","news.placeholder.status":"TRADINGVIEW 市场资讯","news.placeholder1.kicker":"市场动态","news.placeholder1.title":"数字资产市场","news.placeholder1.text":"加密货币市场发展与生态动态。","news.placeholder2.kicker":"衍生品","news.placeholder2.title":"期货与永续合约","news.placeholder2.text":"市场结构、定价与衍生品交易活动。","news.placeholder3.kicker":"基础设施","news.placeholder3.title":"区块链技术","news.placeholder3.text":"托管、转账与结算领域的发展。","news.placeholder.foot":"TradingView 新闻源可用时，将在此加载最新资讯。","news.fallback":"最新数字资产新闻由 TradingView 提供，资讯显示情况可能因数据源而异。","careers.eyebrow":"加入 ORANGELOS","careers.title":"共同构建下一程。","careers.text":"我们正在组建所需的专业能力与领导团队，以推动下一代数字金融基础设施的发展。","careers.cta":"招聘咨询 ↗","marketInfo.eyebrow":"市场信息","marketInfo.dataTitle":"行情数据","marketInfo.dataText":"图表与报价由 TradingView 及其数据源提供。报价货币、更新时间和数据可用性取决于所选市场。","marketInfo.riskEyebrow":"风险提示","marketInfo.riskTitle":"数字资产与衍生品风险","marketInfo.riskText":"数字资产价格可能大幅波动。杠杆衍生品可能放大收益与损失。图表及新闻仅供一般信息参考。"},"ja":{"meta.title":"ORANGELOS｜デジタル金融インフラ","header.cta":"ORANGELOS と提携する","nav.about":"概要","nav.business":"事業","nav.markets":"市場","nav.strategy":"戦略","nav.company":"会社","nav.contact":"連絡","hero.eyebrow":"デジタル金融インフラ","hero.title":"デジタル金融。<br><span>グローバル市場のために。</span>","hero.text":"暗号デリバティブ取引、デジタル資産管理、クロスボーダー決済のためのブロックチェーン基盤。","hero.btn1":"事業を見る","hero.btn2":"会社概要","hero.tag1":"インフラ優先","hero.tag2":"リスク意識","hero.tag3":"グローバル設計","about.eyebrow":"ORANGELOS について","about.title":"よりつながる<span>金融システム</span>のために。","about.lead":"ORANGELOS LLC はデジタル金融インフラに注力するフィンテック企業です。ブロックチェーンは暗号デリバティブ取引とデジタル資産管理を支える基盤です。","about.link":"開発戦略を見る","about.panelLabel":"長期ビジョン","about.panelTitle":"デジタル資産を<br>日常へ。","about.panelText":"安全で安定した効率的な基盤を通じて、資産の保有・管理・移転をより容易にするグローバルなデジタル金融プラットフォームを目指しています。","business.eyebrow":"事業領域","business.title":"デジタル金融のあらゆる層を支える<br><span>インフラ。</span>","business.intro":"デジタル資産取引と管理から、カストディ、オンチェーン送金、国際決済まで、当社のロードマップはデジタル価値の裏側にある仕組みをつなぎます。","business.card1.kicker":"01 / 市場","business.card1.title":"暗号デリバティブ取引","business.card1.text":"暗号デリバティブ市場向けのブロックチェーン基盤と関連サービス。","business.card2.kicker":"02 / 資産管理","business.card2.title":"デジタル資産管理","business.card2.text":"日常利用のためのデジタル資産管理ツールと価値保全を支える戦略機能。","business.card3.kicker":"03 / 戦略","business.card3.title":"自動利回り戦略","business.card3.text":"デジタル資産管理プラットフォームの一部として、ルールベースの利回り戦略を支援。","business.card4.kicker":"04 / ブロックチェーン","business.card4.title":"オンチェーン送金","business.card4.text":"ブロックチェーン送金基盤を通じてデジタル資産を移動。","business.card5.kicker":"05 / 決済","business.card5.title":"クロスボーダー決済","business.card5.text":"デジタル資産向けインフラにより国境を越える決済を支援。","business.card6.kicker":"06 / アクセス","business.card6.title":"カストディとモバイルアクセス","business.card6.text":"安全なカストディシステムとモバイル製品を通じて資産を管理・利用。","markets.eyebrow":"市場背景","markets.title":"デリバティブと<br><span>グローバル市場</span>","markets.text":"デジタル資産デリバティブに加え、世界の株価指数、コモディティ、外国為替をひとつの市場ビューで確認できます。","markets.link":"グローバル市場を見る","markets.card1.kicker":"01 / 暗号デリバティブ","markets.card1.title":"ビットコイン無期限先物","markets.card2.kicker":"02 / 株価指数","markets.card2.title":"世界の株価指数","markets.card3.kicker":"03 / コモディティ","markets.card3.title":"金と外国為替","markets.card4.kicker":"04 / 外国為替","markets.card4.title":"通貨市場","strategy.eyebrow":"グローバル戦略","strategy.title":"グローバルな視点。<br><span>規律ある開発。</span>","strategy.intro":"当社の開発優先事項は、技術基盤、実用的な資産管理機能、国際市場の要件に焦点を当てています。","strategy.card1.title":"プラットフォーム基盤","strategy.card1.text":"資産カストディとオンチェーン送金を支える安定したブロックチェーンサービス基盤を構築。","strategy.card2.title":"日常の資産管理","strategy.card2.text":"ユーザーが資産へアクセスし、自動化戦略を利用できるモバイル製品を開発。","strategy.card3.title":"国際展開","strategy.card3.text":"プラットフォームの国際展開に合わせ、クロスボーダー決済能力を拡大。","company.eyebrow":"企業情報","company.title":"長期的な<span>インフラ</span>のために築かれた企業。","company.text":"ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに注力するカリフォルニア州の合同会社です。","company.link":"カリフォルニア州の登記情報","company.fact1.label":"法人名","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"設立州","company.fact2.value":"アメリカ合衆国カリフォルニア州","company.fact3.label":"州務長官ファイル番号","company.fact4.label":"登録日","company.fact4.value":"2026年6月10日","company.fact5.label":"事業分野","company.fact5.value":"デジタル金融インフラ","company.fact6.label":"運営重点","company.fact6.value":"デジタル資産とデリバティブ","company.fact7.label":"法人区分","company.fact7.value":"合同会社","company.fact8.label":"主要オフィス住所","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"チームへの連絡","contact.title":"適切な担当者に<br><span>つながる。</span>","contact.intro":"事業、提携、会社、採用に関するお問い合わせは、以下の適切なチームまでご連絡ください。","contact.card1.kicker":"01 / 事業と提携","contact.card1.title":"経営陣","contact.card1.text":"事業、提携、会社に関するお問い合わせ。","contact.card2.kicker":"02 / 人材とカルチャー","contact.card2.title":"人事","contact.card2.text":"採用および雇用に関するお問い合わせ。","contact.card3.kicker":"03 / コンタクト開始","contact.card3.title":"ORANGELOS と提携","contact.card3.text":"事業や戦略的パートナーシップについてはチームへご連絡ください。","contact.card3.link":"チームに連絡する <b>↗</b>","footer.back":"トップへ戻る ↑","footer.sub":"デジタル金融インフラ","footer.text":"デジタル資産の価格は変動する可能性があり、レバレッジ型デリバティブは利益と損失を拡大させることがあります。チャートとニュースは一般情報です。本サイトに記載された製品機能とサービスは開発中または計画段階です。","nav.crypto":"暗号資産","nav.news":"ニュース","news.eyebrow":"デジタル資産ニュース","news.title":"私たちがつなぐ市場を<br><span>より深く理解する。</span>","news.intro":"暗号資産市場、デリバティブ、ブロックチェーン技術の動向を紹介します。見出しと市場情報はTradingViewから提供されます。","news.theme1.kicker":"01 / 市場テーマ","news.theme1.title":"デジタル資産市場","news.theme1.text":"暗号資産とデジタル資産エコシステム全体の市場動向。","news.theme2.kicker":"02 / 市場構造","news.theme2.title":"デリバティブ","news.theme2.text":"暗号資産先物および無期限契約の価格と市場動向。","news.theme3.kicker":"03 / テクノロジー","news.theme3.title":"ブロックチェーンインフラ","news.theme3.text":"カストディ、送金、決済を支える技術。","news.feed.kicker":"マーケットインテリジェンス","news.feed.title":"最新の暗号資産ニュース","news.feed.link":"すべて表示 ↗","news.placeholder.status":"TRADINGVIEW MARKET NEWS","news.placeholder1.kicker":"市場動向","news.placeholder1.title":"デジタル資産市場","news.placeholder1.text":"暗号資産市場とエコシステムの最新動向。","news.placeholder2.kicker":"デリバティブ","news.placeholder2.title":"先物と無期限契約","news.placeholder2.text":"市場構造、価格形成、デリバティブ取引の動向。","news.placeholder3.kicker":"インフラ","news.placeholder3.title":"ブロックチェーン技術","news.placeholder3.text":"カストディ、送金、決済分野の進展。","news.placeholder.foot":"TradingViewのフィードが利用可能になると、最新ニュースがここに表示されます。","news.fallback":"最新のデジタル資産ニュースはTradingViewから提供されます。フィードの利用状況は変わる場合があります。","careers.eyebrow":"ORANGELOSの採用情報","careers.title":"次の未来をともに築く。","careers.text":"次世代のデジタル金融インフラを開発するために必要な専門性とリーダーシップを構築しています。","careers.cta":"採用に関するお問い合わせ ↗","marketInfo.eyebrow":"市場情報","marketInfo.dataTitle":"市場データ","marketInfo.dataText":"チャートと価格情報はTradingViewおよびデータ提供元から提供されます。通貨、更新タイミング、データの利用可否は選択した市場によって異なります。","marketInfo.riskEyebrow":"リスク開示","marketInfo.riskTitle":"デジタル資産・デリバティブのリスク","marketInfo.riskText":"デジタル資産の価格は大きく変動する可能性があります。レバレッジ取引は利益と損失の双方を拡大させる可能性があります。チャートとニュースは一般情報として提供されます。"},"ko":{"meta.title":"ORANGELOS｜디지털 금융 인프라","header.cta":"ORANGELOS와 협력하기","nav.about":"소개","nav.business":"비즈니스","nav.markets":"시장","nav.strategy":"전략","nav.company":"회사","nav.contact":"연락처","hero.eyebrow":"디지털 금융 인프라","hero.title":"디지털 금융.<br><span>글로벌 시장을 위해 구축됩니다.</span>","hero.text":"암호화폐 파생상품 거래, 디지털 자산 관리, 국가 간 결제를 위한 블록체인 기반 인프라입니다.","hero.btn1":"비즈니스 보기","hero.btn2":"회사 소개","hero.tag1":"인프라 우선","hero.tag2":"리스크 인식","hero.tag3":"글로벌 설계","about.eyebrow":"ORANGELOS 소개","about.title":"더 연결된 <span>금융 시스템</span>을 위해 구축합니다.","about.lead":"ORANGELOS LLC는 디지털 금융 인프라에 집중하는 핀테크 스타트업입니다. 블록체인은 암호화폐 파생상품 거래와 디지털 자산 관리를 위한 기반입니다.","about.link":"개발 전략 보기","about.panelLabel":"장기 비전","about.panelTitle":"디지털 자산을<br>일상으로.","about.panelText":"안전하고 안정적이며 효율적인 인프라를 통해 자산 보유, 관리, 이전을 더 쉽게 만드는 글로벌 디지털 금융 플랫폼을 향해 나아가고 있습니다.","business.eyebrow":"우리의 비즈니스","business.title":"디지털 금융의 모든 층을 위한<br><span>인프라.</span>","business.intro":"디지털 자산 거래와 관리부터 수탁, 온체인 전송, 국제 결제까지 우리의 로드맵은 디지털 가치 뒤의 시스템을 연결합니다。","business.card1.kicker":"01 / 시장","business.card1.title":"암호화폐 파생상품 거래","business.card1.text":"암호화폐 파생상품 시장 거래를 위한 블록체인 기반 인프라와 관련 서비스입니다.","business.card2.kicker":"02 / 자산 관리","business.card2.title":"디지털 자산 관리","business.card2.text":"일상적인 디지털 자산 관리를 위한 도구와 가치 보존을 지원하는 전략 기능입니다.","business.card3.kicker":"03 / 전략","business.card3.title":"자동화 수익 전략","business.card3.text":"디지털 자산 관리 플랫폼의 일부로 규칙 기반 수익 전략을 지원합니다.","business.card4.kicker":"04 / 블록체인","business.card4.title":"온체인 전송","business.card4.text":"블록체인 기반 전송 인프라를 사용해 디지털 자산을 이동합니다.","business.card5.kicker":"05 / 결제","business.card5.title":"국가 간 결제","business.card5.text":"디지털 자산 인프라를 기반으로 국경 간 결제를 지원합니다.","business.card6.kicker":"06 / 접근","business.card6.title":"수탁 및 모바일 접근","business.card6.text":"안전한 수탁 시스템과 모바일 제품으로 디지털 자산을 관리하고 접근합니다.","markets.eyebrow":"시장 배경","markets.title":"파생상품과<br><span>글로벌 시장</span>","markets.text":"하나의 시장 화면에서 디지털 자산 파생상품과 글로벌 주가지수, 원자재 및 외환 시장을 살펴보세요.","markets.link":"글로벌 시장 보기","markets.card1.kicker":"01 / 암호화폐 파생상품","markets.card1.title":"비트코인 무기한 선물","markets.card2.kicker":"02 / 글로벌 지수","markets.card2.title":"글로벌 주가지수","markets.card3.kicker":"03 / 원자재","markets.card3.title":"금 및 외환","markets.card4.kicker":"04 / 외환 시장","markets.card4.title":"통화 시장","strategy.eyebrow":"글로벌 전략","strategy.title":"글로벌 관점.<br><span>절제된 개발.</span>","strategy.intro":"우리의 개발 우선순위는 기술 기반, 실용적인 자산 관리 역량, 그리고 국제 시장의 요구에 초점을 맞춥니다.","strategy.card1.title":"플랫폼 기반","strategy.card1.text":"자산 수탁과 온체인 전송을 지원하는 안정적인 블록체인 서비스 기반을 구축합니다.","strategy.card2.title":"일상적 자산 관리","strategy.card2.text":"사용자가 자산에 접근하고 플랫폼 안에서 자동화 전략을 사용할 수 있는 모바일 제품을 개발합니다.","strategy.card3.title":"국제 확장","strategy.card3.text":"플랫폼이 국제 시장으로 확장됨에 따라 국가 간 결제 역량을 발전시킵니다.","company.eyebrow":"회사 개요","company.title":"장기적 <span>인프라</span>를 위해 구축된 회사.","company.text":"ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품에 집중하는 캘리포니아 유한책임회사입니다.","company.link":"캘리포니아 기업 등록 조회","company.fact1.label":"법인명","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"설립 주","company.fact2.value":"미국 캘리포니아주","company.fact3.label":"주 국무장관 등록 번호","company.fact4.label":"등록일","company.fact4.value":"2026년 6월 10일","company.fact5.label":"사업 분야","company.fact5.value":"디지털 금융 인프라","company.fact6.label":"운영 중점","company.fact6.value":"디지털 자산 및 파생상품","company.fact7.label":"법인 형태","company.fact7.value":"유한책임회사","company.fact8.label":"주요 사무소","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"팀 연락처","contact.title":"적합한 사람과<br><span>연결되세요.</span>","contact.intro":"비즈니스, 파트너십, 회사 및 채용 문의는 아래 적절한 팀으로 연락해 주세요.","contact.card1.kicker":"01 / 비즈니스 및 파트너십","contact.card1.title":"회사 리더십","contact.card1.text":"비즈니스, 파트너십 및 회사 관련 문의.","contact.card2.kicker":"02 / 인재 및 문화","contact.card2.title":"인사부","contact.card2.text":"채용 및 고용 관련 문의.","contact.card3.kicker":"03 / 대화 시작하기","contact.card3.title":"ORANGELOS와 협력하기","contact.card3.text":"비즈니스와 전략적 파트너십을 논의하려면 팀에 연락해 주세요.","contact.card3.link":"팀에 문의하기 <b>↗</b>","footer.back":"맨 위로 ↑","footer.sub":"디지털 금융 인프라","footer.text":"디지털 자산 가격은 변동성이 클 수 있으며 레버리지 파생상품은 이익과 손실을 확대할 수 있습니다. 차트와 뉴스는 일반 정보로 제공됩니다. 이 웹사이트에 설명된 제품 기능과 서비스는 개발 중이거나 계획 단계입니다.","nav.crypto":"암호자산","nav.news":"시장 뉴스","news.eyebrow":"디지털 자산 뉴스","news.title":"우리가 연결하는 시장을<br><span>더 깊이 이해합니다.</span>","news.intro":"암호화폐 시장, 파생상품 및 블록체인 기술의 동향을 확인하세요. 헤드라인과 시장 보도는 TradingView에서 제공합니다.","news.theme1.kicker":"01 / 시장 주제","news.theme1.title":"디지털 자산 시장","news.theme1.text":"암호화폐와 디지털 자산 생태계 전반의 시장 동향.","news.theme2.kicker":"02 / 시장 구조","news.theme2.title":"파생상품","news.theme2.text":"암호화폐 선물 및 무기한 계약의 가격과 시장 추세.","news.theme3.kicker":"03 / 기술","news.theme3.title":"블록체인 인프라","news.theme3.text":"수탁, 전송 및 결제를 뒷받침하는 기술.","news.feed.kicker":"시장 인텔리전스","news.feed.title":"최신 암호화폐 헤드라인","news.feed.link":"모두 보기 ↗","news.placeholder.status":"TRADINGVIEW MARKET NEWS","news.placeholder1.kicker":"시장 동향","news.placeholder1.title":"디지털 자산 시장","news.placeholder1.text":"암호화폐 시장 발전과 생태계 업데이트.","news.placeholder2.kicker":"파생상품","news.placeholder2.title":"선물 및 무기한 계약","news.placeholder2.text":"시장 구조, 가격 형성 및 파생상품 활동.","news.placeholder3.kicker":"인프라","news.placeholder3.title":"블록체인 기술","news.placeholder3.text":"수탁, 전송 및 결제 분야의 발전.","news.placeholder.foot":"TradingView 피드를 사용할 수 있으면 최신 헤드라인이 여기에 표시됩니다.","news.fallback":"최신 디지털 자산 뉴스는 TradingView에서 제공합니다. 피드 이용 가능 여부는 달라질 수 있습니다.","careers.eyebrow":"ORANGELOS 채용","careers.title":"다음 단계를 함께 만듭니다.","careers.text":"차세대 디지털 금융 인프라를 개발하는 데 필요한 역량과 리더십을 구축하고 있습니다.","careers.cta":"채용 문의 ↗","marketInfo.eyebrow":"시장 정보","marketInfo.dataTitle":"시장 데이터","marketInfo.dataText":"차트와 시세는 TradingView 및 데이터 제공업체에서 제공합니다. 표시 통화, 업데이트 시점 및 데이터 이용 가능 여부는 선택한 시장에 따라 다릅니다.","marketInfo.riskEyebrow":"위험 고지","marketInfo.riskTitle":"디지털 자산 및 파생상품 위험","marketInfo.riskText":"디지털 자산 가격은 변동성이 클 수 있습니다. 레버리지 파생상품은 이익과 손실을 모두 확대할 수 있습니다. 차트와 뉴스는 일반 정보로 제공됩니다."},"es":{"meta.title":"ORANGELOS | Infraestructura financiera digital","header.cta":"Asóciate con ORANGELOS","nav.about":"Acerca de","nav.business":"Negocio","nav.markets":"Mercados","nav.strategy":"Estrategia","nav.company":"Empresa","nav.contact":"Contacto","hero.eyebrow":"INFRAESTRUCTURA FINANCIERA DIGITAL","hero.title":"Finanzas digitales.<br><span>Construidas para los mercados globales.</span>","hero.text":"Infraestructura basada en blockchain para derivados cripto, gestión de activos digitales y liquidación transfronteriza.","hero.btn1":"Explorar nuestro negocio","hero.btn2":"Perfil de la empresa","hero.tag1":"Infraestructura primero","hero.tag2":"Consciente del riesgo","hero.tag3":"Diseño global","about.eyebrow":"SOBRE ORANGELOS","about.title":"Construyendo para un <span>sistema financiero</span> más conectado.","about.lead":"ORANGELOS LLC es una startup fintech centrada en infraestructura financiera digital. Blockchain es la base de nuestro trabajo en derivados cripto y gestión de activos digitales.","about.link":"Nuestra estrategia de desarrollo","about.panelLabel":"VISIÓN A LARGO PLAZO","about.panelTitle":"Activos digitales<br>para el uso diario.","about.panelText":"Estamos construyendo una plataforma global de finanzas digitales que facilite mantener, gestionar y transferir activos mediante una infraestructura segura, estable y eficiente.","business.eyebrow":"NUESTRO NEGOCIO","business.title":"Infraestructura para cada capa<br><span>de las finanzas digitales.</span>","business.intro":"Desde el trading y la gestión de activos digitales hasta la custodia, las transferencias on-chain y la liquidación internacional, nuestra hoja de ruta conecta los sistemas detrás del valor digital.","business.card1.kicker":"01 / MERCADOS","business.card1.title":"Trading de derivados cripto","business.card1.text":"Infraestructura basada en blockchain y servicios relacionados para operar en los mercados de derivados cripto.","business.card2.kicker":"02 / GESTIÓN DE ACTIVOS","business.card2.title":"Gestión de activos digitales","business.card2.text":"Herramientas para gestionar activos digitales en el uso diario, con apoyo a estrategias orientadas a preservar el valor.","business.card3.kicker":"03 / ESTRATEGIAS","business.card3.title":"Estrategias automatizadas de rendimiento","business.card3.text":"Soporte para estrategias de rendimiento basadas en reglas como parte de la plataforma de gestión de activos digitales.","business.card4.kicker":"04 / BLOCKCHAIN","business.card4.title":"Transferencias on-chain","business.card4.text":"Mover activos digitales mediante infraestructura de transferencia basada en blockchain.","business.card5.kicker":"05 / LIQUIDACIÓN","business.card5.title":"Liquidación transfronteriza","business.card5.text":"Liquidar transferencias entre países usando infraestructura creada para activos digitales.","business.card6.kicker":"06 / ACCESO","business.card6.title":"Custodia y acceso móvil","business.card6.text":"Gestionar y acceder a activos digitales mediante un sistema de custodia seguro y productos móviles.","markets.eyebrow":"CONTEXTO DE MERCADO","markets.title":"Derivados y<br><span>mercados globales</span>","markets.text":"Explora los derivados de activos digitales junto con los índices bursátiles globales, las materias primas y los mercados de divisas en una sola vista.","markets.link":"Explorar mercados globales","markets.card1.kicker":"01 / DERIVADOS CRIPTO","markets.card1.title":"Futuros perpetuos de Bitcoin","markets.card2.kicker":"02 / ÍNDICES BURSÁTILES","markets.card2.title":"Índices globales de renta variable","markets.card3.kicker":"03 / MATERIAS PRIMAS","markets.card3.title":"Oro y divisas","markets.card4.kicker":"04 / DIVISAS","markets.card4.title":"Mercados de monedas","strategy.eyebrow":"NUESTRA ESTRATEGIA GLOBAL","strategy.title":"Perspectiva global.<br><span>Desarrollo disciplinado.</span>","strategy.intro":"Nuestras prioridades de desarrollo se centran en la base técnica, las capacidades prácticas de gestión de activos y los requisitos de los mercados internacionales.","strategy.card1.title":"Base de la plataforma","strategy.card1.text":"Construir una base técnica estable para servicios blockchain, incluida la infraestructura que respalda la custodia de activos y las transferencias on-chain.","strategy.card2.title":"Gestión diaria de activos","strategy.card2.text":"Desarrollar productos móviles que ayuden a los usuarios a acceder a sus activos y utilizar estrategias automatizadas dentro de la plataforma.","strategy.card3.title":"Alcance internacional","strategy.card3.text":"Impulsar la liquidación transfronteriza a medida que la plataforma se expande a mercados internacionales.","company.eyebrow":"PERFIL CORPORATIVO","company.title":"Una empresa construida para una<br><span>infraestructura de largo plazo.</span>","company.text":"ORANGELOS LLC es una sociedad de responsabilidad limitada de California centrada en infraestructura financiera digital, activos digitales y derivados.","company.link":"Registro comercial de California","company.fact1.label":"NOMBRE LEGAL","company.fact1.value":"ORANGELOS LLC","company.fact2.label":"ESTADO DE CONSTITUCIÓN","company.fact2.value":"California, Estados Unidos","company.fact3.label":"NÚMERO DE ARCHIVO DEL SECRETARIO DE ESTADO","company.fact4.label":"FECHA DE REGISTRO","company.fact4.value":"10 de junio de 2026","company.fact5.label":"ENFOQUE DEL NEGOCIO","company.fact5.value":"Infraestructura financiera digital","company.fact6.label":"ENFOQUE OPERATIVO","company.fact6.value":"Activos digitales y derivados","company.fact7.label":"CLASIFICACIÓN DE LA ENTIDAD","company.fact7.value":"Sociedad de responsabilidad limitada","company.fact8.label":"DIRECCIÓN DE LA OFICINA PRINCIPAL","company.fact8.value":"2029 Century Park East, 14th Floor, Los Angeles, CA 90067","contact.eyebrow":"CONTACTA A NUESTRO EQUIPO","contact.title":"Conecta con<br><span>las personas adecuadas.</span>","contact.intro":"Para consultas sobre negocios, alianzas, la empresa o reclutamiento, contacta al equipo adecuado a continuación.","contact.card1.kicker":"01 / NEGOCIO Y ALIANZAS","contact.card1.title":"Liderazgo de la empresa","contact.card1.text":"Consultas sobre negocio, alianzas y la empresa.","contact.card2.kicker":"02 / PERSONAS Y CULTURA","contact.card2.title":"Recursos Humanos","contact.card2.text":"Consultas sobre reclutamiento y empleo.","contact.card3.kicker":"03 / INICIAR UNA CONVERSACIÓN","contact.card3.title":"Asóciate con ORANGELOS","contact.card3.text":"Conecta con nuestro equipo para conversar sobre negocios y alianzas estratégicas.","contact.card3.link":"Contactar al equipo <b>↗</b>","footer.back":"Volver arriba ↑","footer.sub":"Infraestructura financiera digital","footer.text":"Los precios de los activos digitales pueden ser volátiles. Los derivados apalancados pueden amplificar ganancias y pérdidas. Los gráficos y titulares se ofrecen con fines informativos generales. Las funciones y servicios descritos en este sitio están en desarrollo o planificados.","nav.crypto":"Cripto","nav.news":"Noticias","news.eyebrow":"NOTICIAS DE ACTIVOS DIGITALES","news.title":"Comprender los mercados<br><span>que ayudamos a conectar.</span>","news.intro":"Sigue la evolución de los mercados de criptomonedas, los derivados y la tecnología blockchain. TradingView proporciona los titulares y la cobertura de mercado.","news.theme1.kicker":"01 / TEMAS DE MERCADO","news.theme1.title":"Mercados de activos digitales","news.theme1.text":"Novedades de mercado en criptomonedas y ecosistemas de activos digitales.","news.theme2.kicker":"02 / ESTRUCTURA DE MERCADO","news.theme2.title":"Derivados","news.theme2.text":"Precios y tendencias de futuros cripto y contratos perpetuos.","news.theme3.kicker":"03 / TECNOLOGÍA","news.theme3.title":"Infraestructura blockchain","news.theme3.text":"Tecnología que respalda la custodia, las transferencias y la liquidación.","news.feed.kicker":"INTELIGENCIA DE MERCADO","news.feed.title":"Últimos titulares cripto","news.feed.link":"Ver todo ↗","news.placeholder.status":"NOTICIAS DE MERCADO DE TRADINGVIEW","news.placeholder1.kicker":"COBERTURA DE MERCADO","news.placeholder1.title":"Mercados de activos digitales","news.placeholder1.text":"Novedades de los mercados de criptomonedas y sus ecosistemas.","news.placeholder2.kicker":"DERIVADOS","news.placeholder2.title":"Futuros y contratos perpetuos","news.placeholder2.text":"Estructura de mercado, precios y actividad de derivados.","news.placeholder3.kicker":"INFRAESTRUCTURA","news.placeholder3.title":"Tecnología blockchain","news.placeholder3.text":"Avances en custodia, transferencias y liquidación.","news.placeholder.foot":"Los titulares en vivo se cargarán desde TradingView cuando el feed esté disponible.","news.fallback":"TradingView proporciona las últimas noticias sobre activos digitales. La disponibilidad del feed puede variar.","careers.eyebrow":"EMPLEO EN ORANGELOS","careers.title":"Construyamos lo que viene.","careers.text":"Estamos reuniendo las capacidades y el liderazgo necesarios para desarrollar la próxima generación de infraestructura financiera digital.","careers.cta":"Consultas de empleo ↗","marketInfo.eyebrow":"INFORMACIÓN DE MERCADO","marketInfo.dataTitle":"Datos de mercado","marketInfo.dataText":"Los gráficos y cotizaciones son proporcionados por TradingView y sus fuentes de datos. Las divisas, los horarios y la disponibilidad dependen del mercado seleccionado.","marketInfo.riskEyebrow":"DIVULGACIÓN DE RIESGOS","marketInfo.riskTitle":"Riesgos de activos digitales y derivados","marketInfo.riskText":"Los precios de los activos digitales pueden ser volátiles. Los derivados apalancados pueden amplificar tanto las ganancias como las pérdidas. Los gráficos y titulares se ofrecen con fines informativos generales."}};
 
 
   const marketUiTranslations = {
     en:{
-      'nav.team':'Trading',
       'terminal.eyebrow':'DERIVATIVES & GLOBAL MARKETS',
       'terminal.sectionTitle':'A connected market view.<br><span>Across global instruments.</span>',
       'terminal.sectionIntro':'Explore selected crypto derivatives and global market benchmarks in one interactive TradingView chart.',
@@ -641,32 +806,28 @@ h1,h2,h3{margin:0}
       'terminal.nasdaq':'Nasdaq 100 CFD','terminal.sp500':'S&P 500 CFD','terminal.loading':'Loading live market chart…',
       'terminal.open':'Open on TradingView','terminal.disclaimer':'Market data supplied by TradingView and its data providers. Quotes, exchange availability and delays vary by instrument. Charting only; no orders are placed on this website.'
     },
-    zh:{
-      'nav.team':'交易终端','terminal.eyebrow':'衍生品与全球市场','terminal.sectionTitle':'连接全球市场。<br><span>洞察多元交易品种。</span>',
+    zh:{'terminal.eyebrow':'衍生品与全球市场','terminal.sectionTitle':'连接全球市场。<br><span>洞察多元交易品种。</span>',
       'terminal.sectionIntro':'通过交互式 TradingView 图表，查看加密货币永续合约及全球主要市场基准。',
       'terminal.choose':'选择市场','terminal.cryptoGroup':'加密货币衍生品','terminal.globalGroup':'全球市场',
       'terminal.btc':'比特币永续合约','terminal.eth':'以太坊永续合约','terminal.gold':'黄金 / 美元','terminal.eur':'欧元 / 美元',
       'terminal.nasdaq':'纳斯达克 100 CFD','terminal.sp500':'标普 500 CFD','terminal.loading':'正在加载实时市场图表…',
       'terminal.open':'在 TradingView 上打开','terminal.disclaimer':'行情数据由 TradingView 及其数据提供方提供。不同品种的报价、交易所可用性和数据延迟可能有所不同。本终端仅提供图表信息，不在本网站执行交易。'
     },
-    ja:{
-      'nav.team':'取引ターミナル','terminal.eyebrow':'デリバティブとグローバル市場','terminal.sectionTitle':'世界の市場を一つに。<br><span>多様な銘柄を見渡す。</span>',
+    ja:{'terminal.eyebrow':'デリバティブとグローバル市場','terminal.sectionTitle':'世界の市場を一つに。<br><span>多様な銘柄を見渡す。</span>',
       'terminal.sectionIntro':'インタラクティブなTradingViewチャートで、暗号資産の無期限先物と主要なグローバル市場を確認できます。',
       'terminal.choose':'市場を選択','terminal.cryptoGroup':'暗号資産デリバティブ','terminal.globalGroup':'グローバル市場',
       'terminal.btc':'ビットコイン無期限先物','terminal.eth':'イーサリアム無期限先物','terminal.gold':'金 / 米ドル','terminal.eur':'ユーロ / 米ドル',
       'terminal.nasdaq':'ナスダック100 CFD','terminal.sp500':'S&P 500 CFD','terminal.loading':'リアルタイム市場チャートを読み込み中…',
       'terminal.open':'TradingViewで開く','terminal.disclaimer':'市場データはTradingViewおよびデータ提供元によって提供されます。銘柄によって価格情報、取引所の対応状況、配信遅延が異なります。本ターミナルはチャート表示専用で、当サイトで注文は実行されません。'
     },
-    ko:{
-      'nav.team':'거래 터미널','terminal.eyebrow':'파생상품 및 글로벌 시장','terminal.sectionTitle':'하나로 연결된 시장.<br><span>다양한 글로벌 상품을 한눈에.</span>',
+    ko:{'terminal.eyebrow':'파생상품 및 글로벌 시장','terminal.sectionTitle':'하나로 연결된 시장.<br><span>다양한 글로벌 상품을 한눈에.</span>',
       'terminal.sectionIntro':'대화형 TradingView 차트에서 암호화폐 무기한 선물과 주요 글로벌 시장 지표를 확인하세요.',
       'terminal.choose':'시장 선택','terminal.cryptoGroup':'암호화폐 파생상품','terminal.globalGroup':'글로벌 시장',
       'terminal.btc':'비트코인 무기한 선물','terminal.eth':'이더리움 무기한 선물','terminal.gold':'금 / 미국 달러','terminal.eur':'유로 / 미국 달러',
       'terminal.nasdaq':'나스닥 100 CFD','terminal.sp500':'S&P 500 CFD','terminal.loading':'실시간 시장 차트를 불러오는 중…',
       'terminal.open':'TradingView에서 열기','terminal.disclaimer':'시장 데이터는 TradingView 및 데이터 제공업체에서 제공합니다. 상품에 따라 시세, 거래소 지원 여부 및 지연 시간이 다를 수 있습니다. 본 터미널은 차트 조회 전용이며 이 웹사이트에서 주문을 실행하지 않습니다.'
     },
-    es:{
-      'nav.team':'Trading','terminal.eyebrow':'DERIVADOS Y MERCADOS GLOBALES','terminal.sectionTitle':'Una visión de mercado conectada.<br><span>Instrumentos de todo el mundo.</span>',
+    es:{'terminal.eyebrow':'DERIVADOS Y MERCADOS GLOBALES','terminal.sectionTitle':'Una visión de mercado conectada.<br><span>Instrumentos de todo el mundo.</span>',
       'terminal.sectionIntro':'Consulta derivados cripto y principales referencias globales en un gráfico interactivo de TradingView.',
       'terminal.choose':'Elegir mercado','terminal.cryptoGroup':'Derivados cripto','terminal.globalGroup':'Mercados globales',
       'terminal.btc':'Futuros perpetuos de Bitcoin','terminal.eth':'Futuros perpetuos de Ethereum','terminal.gold':'Oro / USD','terminal.eur':'Euro / USD',
@@ -764,6 +925,32 @@ h1,h2,h3{margin:0}
       showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'adaptive',locale:tvLocale[lang]||'en'
     });
     host.appendChild(script);
+  }
+  function renderNewsWidget(lang){
+    const host=document.getElementById('orangelosNewsFeed');
+    if(!host) return;
+    const widget=host.querySelector('.tradingview-widget-container__widget');
+    const placeholder=host.querySelector('.news-placeholder');
+    if(!widget) return;
+    if(host._newsObserver) host._newsObserver.disconnect();
+    if(placeholder) placeholder.hidden=false;
+    widget.innerHTML='';
+    const script=document.createElement('script');
+    script.type='text/javascript';
+    script.async=true;
+    script.src='https://s3.tradingview.com/external-embedding/embed-widget-timeline.js';
+    script.text=JSON.stringify({
+      feedMode:'market',market:'crypto',isTransparent:true,displayMode:'regular',
+      width:'100%',height:'455',colorTheme:'dark',locale:tvLocale[lang]||'en'
+    });
+    script.onerror=()=>{if(placeholder) placeholder.hidden=false;};
+    widget.appendChild(script);
+    if('MutationObserver' in window && placeholder){
+      host._newsObserver=new MutationObserver(()=>{
+        if(widget.querySelector('iframe')) placeholder.hidden=true;
+      });
+      host._newsObserver.observe(widget,{childList:true,subtree:true});
+    }
   }
   function drawMarketChart(lang){
     const container = document.getElementById('orangelosTradingChart');
@@ -899,6 +1086,7 @@ h1,h2,h3{margin:0}
     activeMarketLocale = lang || document.documentElement.lang || 'en';
     activeCryptoMarketLocale = activeMarketLocale;
     renderTicker(activeMarketLocale);
+    renderNewsWidget(activeMarketLocale);
     if(window.TradingView && window.TradingView.widget){
       drawMarketChart(activeMarketLocale);
       drawCryptoMarketChart(activeCryptoMarketLocale);
@@ -947,7 +1135,6 @@ h1,h2,h3{margin:0}
   const nav = document.querySelector('.main-nav');
   const toggle = document.querySelector('.menu-toggle');
 
-  function pathGet(obj, path){ return path.split('.').reduce((acc,k)=>acc && acc[k], obj); }
   function setLanguage(lang){
     const dict = translations[lang] || translations.en;
     document.documentElement.lang = lang;
@@ -990,7 +1177,11 @@ h1,h2,h3{margin:0}
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     });
-    nav.querySelectorAll('a').forEach(link=> link.addEventListener('click', ()=> nav.classList.remove('open')));
+    nav.querySelectorAll('a').forEach(link=> link.addEventListener('click', ()=>{
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Open navigation');
+    }));
   }
   setLanguage((()=>{ try{return localStorage.getItem('orangelos-lang') || 'en';}catch(e){ return 'en'; }})());
 })();
