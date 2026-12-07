@@ -365,6 +365,45 @@ section[id]{scroll-margin-top:96px}
   .hero::before{background-position:center 48%;animation-duration:52s}
 }
 
+
+/* Final company-profile refinement: clearer labels, stronger values, and warmer panels */
+.company-section{
+  background:linear-gradient(135deg,#f6f3eb 0%,#eeebe3 100%);
+}
+.company-facts{
+  gap:12px!important;
+  border-top:0!important;
+}
+.company-facts .fact{
+  min-width:0;
+  min-height:120px!important;
+  margin-right:0!important;
+  padding:20px 18px 18px!important;
+  background:rgba(255,255,255,.56);
+  border:1px solid rgba(16,36,58,.12);
+  border-radius:5px;
+}
+.company-facts .fact span{
+  color:#65717e;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.14em;
+  line-height:1.55;
+}
+.company-facts .fact strong{
+  color:#10243a;
+  font-weight:700!important;
+  font-size:15px;
+  line-height:1.55;
+}
+.company-facts .fact:nth-child(3) strong{font-weight:750!important}
+.company-facts .fact:nth-child(8) strong{font-size:14px;line-height:1.55}
+@media(max-width:760px){
+  .company-facts{gap:10px!important}
+  .company-facts .fact{min-height:0!important;padding:17px!important}
+  .company-facts .fact strong{font-size:14px}
+}
+
 </style>
 </head>
 <body>
