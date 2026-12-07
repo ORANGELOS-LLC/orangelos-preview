@@ -1148,7 +1148,7 @@ h1,h2,h3{margin:0}
   ];
   const NEWS_FEED_CACHE_KEY = 'orangelos-news-feed-v2';
   const NEWS_TRANSLATION_PREFIX = 'orangelos-news-translation-v1:';
-  const NEWS_FEED_CACHE_MS = 10 * 60 * 1000;
+  const NEWS_FEED_CACHE_MS = 60 * 60 * 1000;
   const NEWS_MAX_ITEMS = 5;
   const NEWS_TRANSLATION_TARGETS = {zh:'zh-CN',ja:'ja',ko:'ko',es:'es'};
   const NEWS_LOCALES = {en:'en-US',zh:'zh-CN',ja:'ja-JP',ko:'ko-KR',es:'es-ES'};
@@ -1196,9 +1196,9 @@ h1,h2,h3{margin:0}
       if(xml.getElementsByTagName('parsererror').length) throw new Error('Invalid news feed XML');
       const nodes=Array.from(xml.getElementsByTagName('item'));
       return nodes.map(item=>{
-        const title=newsPlainText(newsElementText(item,'title'));
+        const title=newsPlainText(newsElementText(item,'title')).slice(0,110);
         const link=safeNewsUrl(newsElementText(item,'link'));
-        const description=newsPlainText(newsElementText(item,'description')).slice(0,125);
+        const description=newsPlainText(newsElementText(item,'description')).slice(0,110);
         const publishedText=newsElementText(item,'pubDate') || newsElementText(item,'published') || newsElementText(item,'updated');
         const publishedAt=Date.parse(publishedText);
         const source=newsPlainText(newsElementText(item,'source')) || feed.source;
