@@ -1186,6 +1186,30 @@ body:before{z-index:80;inset:10px;pointer-events:none}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+
+/* ORANGELOS quality pass: readable company facts and robust language menu */
+.language-menu{z-index:1201}
+.language-menu[hidden]{display:none!important}
+.language-option{min-height:42px}
+.language-option:focus-visible{outline:2px solid #e69a32;outline-offset:2px}
+.company-facts .fact{
+  background:linear-gradient(145deg,#dedede 0%,#c7c7c7 100%)!important;
+  border:1px solid rgba(20,20,20,.18)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.62)!important;
+}
+.company-facts .fact span{color:#9b4a10!important}
+.company-facts .fact strong{color:#080808!important}
+.company-facts .file-number-prefix{
+  color:#080808!important;
+  background:#e5e5e5!important;
+  border-color:#a95b19!important;
+}
+.company-facts .file-number-digits{color:#080808!important}
+@media(max-width:600px){
+  .language-menu{right:-2px;max-width:calc(100vw - 24px)}
+  .company-facts .fact strong{color:#080808!important}
+}
+
 </style>
 </head>
 <body>
@@ -1483,12 +1507,12 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     toggle.addEventListener('click',()=>{
       const open=nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded',String(open));
-      toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      toggle.setAttribute('aria-label',window.orangelosNavigationLabel?window.orangelosNavigationLabel(open):(open?'Close navigation':'Open navigation'));
     });
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
       nav.classList.remove('open');
       toggle.setAttribute('aria-expanded','false');
-      toggle.setAttribute('aria-label','Open navigation');
+      toggle.setAttribute('aria-label',window.orangelosNavigationLabel?window.orangelosNavigationLabel(false):'Open navigation');
     }));
   }
   // Keep the market ticker single-source: the static row appears only if TradingView fails.
@@ -1703,39 +1727,716 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     ".back-top":"返回顶部 ↑",
     ".footer-bottom > div span":"数字金融基础设施",
     ".footer-bottom > p":"数字资产价格可能波动。杠杆衍生品可能放大收益与损失。图表和新闻仅供一般信息参考。市场数据、报价及更新时间取决于所选数据源和交易品种。",
-    ".footer-bottom > small":"© ORANGELOS LLC. 保留所有权利。市场数据及新闻由 TradingView 提供。"
+    ".footer-bottom > small":"© ORANGELOS LLC. 保留所有权利。市场数据及新闻由 TradingView 提供。",
+    ".market-panel-head > a":"打开完整市场视图 ↗",
+    ".derivatives-cards a:nth-child(4) span":"04 / 外汇市场",
+    ".derivatives-cards a:nth-child(4) strong":"货币市场",
+    ".market-symbols .coin-chip:nth-of-type(1) em":"比特币",
+    ".market-symbols .coin-chip:nth-of-type(2) em":"以太坊",
+    ".market-symbols .coin-chip:nth-of-type(3) em":"Solana",
+    ".market-symbols .coin-chip:nth-of-type(4) em":"XRP",
+    ".market-symbols .coin-chip:nth-of-type(5) em":"BNB",
+    ".market-symbols .coin-chip:nth-of-type(6) em":"Cardano",
+    ".market-symbols .coin-chip:nth-of-type(7) em":"狗狗币",
+    ".market-symbols .coin-chip:nth-of-type(8) em":"Chainlink"
   };
 
-
-  const ja=["会社概要","事業内容","デジタル資産","マーケット","ニュース","戦略","企業情報","お問い合わせ","ORANGELOS と提携する <span>↗</span>","<i></i> デジタル金融インフラ","デジタル金融。<br><em>グローバル市場のために。</em>","暗号資産デリバティブ取引、デジタル資産管理、クロスボーダー決済を支えるブロックチェーン基盤を構築します。","事業内容を見る <span>↗</span>","ORANGELOS について <span>↗</span>","<span>インフラを最優先</span><b></b><span>リスクを重視</span><b></b><span>グローバルな視点</span>","デジタル価値の移動を支える基盤","米国・ロサンゼルス","<span class=\"live-dot\"></span> マーケット情報","市場を見る ↗","<i></i> ORANGELOS について","よりつながる金融システムの構築。","ORANGELOS LLC は、デジタル金融インフラに注力するフィンテック企業です。ブロックチェーンを基盤に、暗号資産デリバティブ取引やデジタル資産管理に関する取り組みを進めています。","戦略を見る <span>↗</span>","長期的なビジョン","デジタル資産を<br>日常の一部に。","安全で安定した効率的なインフラを通じて、資産の保有、管理、移転をより便利にするグローバルなデジタル金融プラットフォームを目指しています。","<i></i> 事業領域","デジタル金融の<br><em>あらゆるインフラ層を支える。</em>","デジタル資産取引やカストディから、オンチェーン送金、国際決済まで。デジタル価値の移動を支える各種システムをつなぐことを目指しています。","01 / マーケット","暗号資産デリバティブ取引","暗号資産デリバティブ市場を支えるブロックチェーンインフラと関連サービス。","詳しく見る <span>↗</span>","02 / 資産管理","デジタル資産管理","日常的なデジタル資産管理ツールと、資産価値の維持を目指す戦略を支援します。","詳しく見る <span>↗</span>","03 / 戦略","自動化された運用戦略","デジタル資産管理プラットフォームの一環として、ルールに基づく運用戦略を支援します。","詳しく見る <span>↗</span>","04 / ブロックチェーン","オンチェーン送金","ブロックチェーンを活用した送金インフラを通じてデジタル資産を移転します。","詳しく見る <span>↗</span>","05 / 決済","クロスボーダー決済","デジタル資産向けに設計されたインフラを活用し、国境を越えた送金と決済を支援します。","詳しく見る <span>↗</span>","06 / アクセス","カストディとモバイルアクセス","安全なカストディシステムとモバイル製品を通じて、デジタル資産を管理・利用できます。","詳しく見る <span>↗</span>","<i></i> デジタル資産の機能","デジタル資産の使われ方を起点に設計。","当社のプラットフォームは、取引、保有資産の管理、資産保護、ネットワークをまたぐ価値の移転など、日常的な資産活動を中心に設計されています。","デジタル資産市場を見る <span>↗</span>","取引インフラ","暗号資産デリバティブ市場へのアクセスを支えるインフラ。","資産管理","デジタル資産の保有状況を確認、管理、保護するためのツール。","オンチェーン移転","ブロックチェーン送金とクロスボーダー決済機能。","<i></i> デジタル資産市場","市場の動きを捉える。<br><em>つながりを理解する。</em>","暗号資産市場、デリバティブ、幅広い市場指標を取り上げます。市場データと価格情報は TradingView およびそのデータ提供元から提供されます。","マーケット端末","暗号資産マーケット端末","デジタル資産を選択し、価格履歴を確認して市場動向を比較できます。","閲覧可能な資産","銘柄を選択すると、このページ内のチャートが切り替わります。外部サイトには移動しません。","BTC / USD · マーケットチャート","TRADINGVIEW データ","チャートプレビュー · ライブ相場は TradingView が読み込みます","市場の背景","デリバティブと<br>グローバル市場","暗号資産デリバティブに加え、株価指数、金、外国為替市場にも注目します。データの提供状況や価格の遅延は銘柄と取引所によって異なります。","グローバル市場を見る <span>↗</span>","01 / 暗号資産デリバティブ","ビットコイン無期限先物","02 / グローバル指数","世界の株価指数","03 / 伝統的市場","金と外国為替","<i></i> デジタル資産ニュース","市場の動きを理解し、<br><em>業界の流れをつなぐ。</em>","暗号資産市場、デリバティブ、ブロックチェーン技術の動向を取り上げます。ニュース見出しと市場レポートは TradingView から提供されます。","01 / 市場テーマ","デジタル資産市場","暗号資産およびデジタル資産エコシステムの市場動向。","02 / 市場構造","デリバティブ","暗号資産先物と無期限契約の価格形成および市場動向。","03 / テクノロジー","ブロックチェーンインフラ","カストディ、送金、決済を支える技術の進展。","マーケットインテリジェンス","最新の暗号資産ニュース","すべて見る ↗","<span class=\"live-dot\"></span> TRADINGVIEW マーケットニュース","市場レポート","デジタル資産市場","暗号資産市場の動向とエコシステムの最新情報。","デリバティブ","先物と無期限契約","市場構造、価格形成、デリバティブ取引の動向。","インフラ","ブロックチェーン技術","カストディ、送金、決済分野の進展。","TradingView のニュースフィードが利用可能になると、最新の見出しがここに表示されます。","TradingView のニュースフィードが利用可能になると、最新のデジタル資産ニュースがここに表示されます。","<i></i> グローバル戦略","グローバルな視点。<br><em>着実な前進。</em>","技術基盤、実用的な資産管理機能、そして国際市場の実務要件を重視して開発を進めています。","テクノロジー","プラットフォーム基盤","資産カストディやオンチェーン送金を支えるインフラを含め、安定したブロックチェーンサービスの技術基盤を構築します。","製品開発","日常的な資産管理","ユーザーが資産にアクセスし、プラットフォーム内で自動化戦略を利用できるモバイル製品を開発します。","市場展開","国際展開","プラットフォームの国際展開に合わせて、クロスボーダー決済機能を段階的に推進します。","<i></i> 会社情報","長期的なインフラ構築に<br><em>取り組む企業。</em>","ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに注力するカリフォルニア州登録の有限責任会社です。","カリフォルニア州の企業登録を確認 <span>↗</span>","法人名","設立州","米国カリフォルニア州","州務長官登録番号","設立日","2026年6月10日","事業領域","デジタル金融インフラ","事業運営の重点","デジタル資産とデリバティブ","法人形態","有限責任会社","主たるオフィス所在地","<i></i> ORANGELOS に参加する","次のステージを共につくる。","次世代のデジタル金融インフラの発展に向けて、チームとリーダーシップ体制を構築しています。","採用に関するお問い合わせ <span>↗</span>","<i></i> チームへのお問い合わせ","担当チームにご連絡ください。<br><em>次の対話を始めましょう。</em>","事業、パートナーシップ、会社情報、採用に関するお問い合わせは、以下の窓口までご連絡ください。","01 / ビジネス・提携","経営チーム","事業、提携、会社関連のお問い合わせ。","Adeline@orangelos.com <b>↗</b>","02 / 人材・カルチャー","人事","採用およびキャリアに関するお問い合わせ。","irinasokolova@orangelos.com <b>↗</b>","03 / 対話を始める","ORANGELOS と提携する","事業開発や戦略的パートナーシップの機会について、ぜひお問い合わせください。","お問い合わせ <b>↗</b>","会社概要","事業内容","マーケット","ニュース","戦略","企業情報","お問い合わせ","トップへ戻る ↑","デジタル金融インフラ","デジタル資産の価格は変動する可能性があります。レバレッジを利用したデリバティブは利益と損失の両方を拡大させる可能性があります。チャートとニュースは一般的な情報提供のみを目的としています。市場データ、価格情報、更新頻度は選択したデータソースおよび銘柄によって異なります。","© ORANGELOS LLC. All rights reserved. 市場データおよびニュースは TradingView から提供されています。"];
-  const ko=["회사 소개","사업","디지털 자산","시장","뉴스","전략","회사 정보","문의하기","ORANGELOS와 파트너십 <span>↗</span>","<i></i> 디지털 금융 인프라","디지털 금융.<br><em>글로벌 시장을 위한 기반.</em>","암호화폐 파생상품 거래, 디지털 자산 관리 및 국가 간 결제를 지원하는 블록체인 인프라를 구축합니다.","사업 살펴보기 <span>↗</span>","ORANGELOS 소개 <span>↗</span>","<span>인프라 우선</span><b></b><span>리스크 중심</span><b></b><span>글로벌 관점</span>","디지털 가치의 이동을 위한 기반","미국 · 로스앤젤레스","<span class=\"live-dot\"></span> 시장 동향","시장 살펴보기 ↗","<i></i> ORANGELOS 소개","더욱 연결된 금융 시스템을 구축합니다.","ORANGELOS LLC는 디지털 금융 인프라에 집중하는 핀테크 기업입니다. 블록체인을 기반으로 암호화폐 파생상품 거래와 디지털 자산 관리 관련 사업을 추진합니다.","전략 살펴보기 <span>↗</span>","장기 비전","디지털 자산을<br>일상의 일부로.","안전하고 안정적이며 효율적인 인프라를 통해 자산의 보유, 관리 및 이전을 더욱 편리하게 만드는 글로벌 디지털 금융 플랫폼을 지향합니다.","<i></i> 핵심 사업","디지털 금융의<br><em>모든 인프라 계층을 연결합니다.</em>","디지털 자산 거래와 수탁부터 온체인 송금 및 국제 결제까지, 디지털 가치의 이동을 뒷받침하는 다양한 시스템을 연결하는 것을 목표로 합니다.","01 / 시장","암호화폐 파생상품 거래","암호화폐 파생상품 시장을 지원하는 블록체인 인프라 및 관련 서비스.","자세히 보기 <span>↗</span>","02 / 자산 관리","디지털 자산 관리","일상적인 디지털 자산 관리를 위한 도구와 자산 가치 유지를 목표로 하는 전략을 지원합니다.","자세히 보기 <span>↗</span>","03 / 전략","자동화된 운용 전략","디지털 자산 관리 플랫폼의 일부로 규칙 기반 운용 전략을 지원합니다.","자세히 보기 <span>↗</span>","04 / 블록체인","온체인 송금","블록체인 기반 송금 인프라를 통해 디지털 자산을 이전합니다.","자세히 보기 <span>↗</span>","05 / 결제","국가 간 결제","디지털 자산을 위해 설계된 인프라를 활용해 국가 간 송금과 결제를 지원합니다.","자세히 보기 <span>↗</span>","06 / 접근성","수탁 및 모바일 액세스","안전한 수탁 시스템과 모바일 제품을 통해 디지털 자산을 관리하고 이용할 수 있습니다.","자세히 보기 <span>↗</span>","<i></i> 디지털 자산 역량","사람들이 디지털 자산을 사용하는 방식에 맞춰 설계합니다.","당사의 플랫폼은 거래, 보유 자산 관리, 자산 보호 및 네트워크 간 가치 이전 등 일상적인 자산 활동을 중심으로 설계되었습니다.","디지털 자산 시장 살펴보기 <span>↗</span>","거래 인프라","암호화폐 파생상품 시장 접근을 지원하는 인프라.","자산 관리","디지털 자산 보유 현황을 확인하고 관리하며 보호하기 위한 도구.","온체인 이동","블록체인 송금 및 국가 간 결제 기능.","<i></i> 디지털 자산 시장","시장 흐름을 이해합니다.<br><em>연결된 관점으로 살펴봅니다.</em>","암호화폐 시장, 파생상품 및 폭넓은 시장 지표를 다룹니다. 시장 데이터와 시세 정보는 TradingView 및 해당 데이터 제공업체가 제공합니다.","마켓 터미널","암호화폐 마켓 터미널","디지털 자산을 선택해 가격 이력을 확인하고 시장 동향을 비교하세요.","조회 가능한 자산","자산을 선택하면 이 페이지의 차트가 바로 전환됩니다. 외부 사이트로 이동하지 않습니다.","BTC / USD · 시장 차트","TRADINGVIEW 데이터","차트 미리보기 · 실시간 시세는 TradingView에서 불러옵니다","시장 환경","파생상품과<br>글로벌 시장","암호화폐 파생상품과 함께 주가지수, 금 및 외환 시장을 살펴봅니다. 데이터 제공 여부와 시세 지연은 상품 및 거래소에 따라 다릅니다.","글로벌 시장 둘러보기 <span>↗</span>","01 / 암호화폐 파생상품","비트코인 무기한 선물","02 / 글로벌 지수","글로벌 주가지수","03 / 전통 시장","금 및 외환","<i></i> 디지털 자산 뉴스","시장 동향을 이해하고,<br><em>산업의 흐름을 연결합니다.</em>","암호화폐 시장, 파생상품 및 블록체인 기술의 동향을 다룹니다. 뉴스 헤드라인과 시장 보도는 TradingView에서 제공합니다.","01 / 시장 주제","디지털 자산 시장","암호화폐 및 디지털 자산 생태계의 시장 동향.","02 / 시장 구조","파생상품","암호화폐 선물 및 무기한 계약의 가격 형성과 시장 동향.","03 / 기술","블록체인 인프라","수탁, 송금 및 결제 기반 기술의 발전.","시장 인텔리전스","최신 암호화폐 시장 뉴스","전체 보기 ↗","<span class=\"live-dot\"></span> TRADINGVIEW 시장 뉴스","시장 보도","디지털 자산 시장","암호화폐 시장 동향 및 생태계 업데이트.","파생상품","선물 및 무기한 계약","시장 구조, 가격 형성 및 파생상품 거래 동향.","인프라","블록체인 기술","수탁, 송금 및 결제 분야의 발전.","TradingView 뉴스 피드를 사용할 수 있게 되면 최신 헤드라인이 여기에 표시됩니다.","TradingView 뉴스 피드를 사용할 수 있게 되면 최신 디지털 자산 뉴스가 여기에 표시됩니다.","<i></i> 글로벌 전략","글로벌 관점.<br><em>체계적인 실행.</em>","기술 기반, 실용적인 자산 관리 역량 및 국제 시장의 실제 요구사항을 중심으로 개발을 추진합니다.","기술","플랫폼 기반","자산 수탁 및 온체인 송금을 지원하는 인프라를 포함해 안정적인 블록체인 서비스 기술 기반을 구축합니다.","제품 개발","일상적인 자산 관리","사용자가 자산에 접근하고 플랫폼 내에서 자동화 전략을 이용할 수 있도록 모바일 제품을 개발합니다.","시장 확장","글로벌 진출","플랫폼의 국제 시장 확장에 맞춰 국가 간 결제 역량을 단계적으로 추진합니다.","<i></i> 회사 정보","장기적인 인프라 구축에<br><em>집중하는 기업.</em>","ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품에 집중하는 캘리포니아주 등록 유한책임회사입니다.","캘리포니아 기업 등록 확인 <span>↗</span>","법인명","설립 주","미국 캘리포니아주","주 국무장관 등록 번호","설립일","2026년 6월 10일","사업 분야","디지털 금융 인프라","운영 중점","디지털 자산 및 파생상품","법인 형태","유한책임회사","주요 사무소","<i></i> ORANGELOS와 함께하기","다음 단계를 함께 만들어갑니다.","차세대 디지털 금융 인프라의 발전을 위해 팀과 리더십을 구축하고 있습니다.","채용 문의 <span>↗</span>","<i></i> 담당 팀에 문의하기","적합한 팀에 연락하세요.<br><em>다음 대화를 시작해 보세요.</em>","사업, 파트너십, 회사 관련 사항 또는 채용 문의는 아래 담당 팀으로 연락해 주세요.","01 / 사업 및 파트너십","경영진","사업, 파트너십 및 회사 관련 문의.","Adeline@orangelos.com <b>↗</b>","02 / 인재 및 문화","인사팀","채용 및 커리어 관련 문의.","irinasokolova@orangelos.com <b>↗</b>","03 / 대화 시작하기","ORANGELOS와 파트너십","사업 개발 및 전략적 파트너십 기회를 논의하려면 문의해 주세요.","문의하기 <b>↗</b>","회사 소개","사업","시장","뉴스","전략","회사 정보","문의하기","맨 위로 ↑","디지털 금융 인프라","디지털 자산 가격은 변동할 수 있습니다. 레버리지 파생상품은 수익과 손실을 모두 확대할 수 있습니다. 차트와 뉴스는 일반적인 정보 제공 목적으로만 제공됩니다. 시장 데이터, 시세 및 업데이트 주기는 선택한 데이터 소스와 상품에 따라 다릅니다.","© ORANGELOS LLC. 모든 권리 보유. 시장 데이터 및 뉴스는 TradingView에서 제공합니다."];
-  const es=["Acerca de","Negocios","Activos digitales","Mercados","Noticias","Estrategia","Empresa","Contacto","Asociarse con ORANGELOS <span>↗</span>","<i></i> INFRAESTRUCTURA FINANCIERA DIGITAL","Finanzas digitales.<br><em>Diseñadas para mercados globales.</em>","Desarrollamos infraestructura blockchain para el trading de derivados cripto, la gestión de activos digitales y la liquidación transfronteriza.","Explorar nuestro negocio <span>↗</span>","Acerca de ORANGELOS <span>↗</span>","<span>Infraestructura primero</span><b></b><span>Enfoque en riesgos</span><b></b><span>Perspectiva global</span>","Construida para el movimiento del valor digital","Los Ángeles · Estados Unidos","<span class=\"live-dot\"></span> Panorama del mercado","Explorar mercados ↗","<i></i> ACERCA DE ORANGELOS","Construyendo un sistema financiero más conectado.","ORANGELOS LLC es una empresa fintech centrada en la infraestructura financiera digital. La tecnología blockchain constituye la base de nuestro trabajo en trading de derivados cripto y gestión de activos digitales.","Conoce nuestra estrategia <span>↗</span>","Visión a largo plazo","Hacer que los activos digitales<br>formen parte de la vida diaria.","Avanzamos hacia una plataforma financiera digital global que facilite la tenencia, gestión y transferencia de activos mediante una infraestructura segura, estable y eficiente.","<i></i> ÁREAS DE NEGOCIO","Infraestructura para<br><em>cada capa de las finanzas digitales.</em>","Desde el trading y la custodia de activos digitales hasta las transferencias on-chain y la liquidación internacional, nuestra hoja de ruta busca conectar los sistemas que hacen posible el movimiento del valor digital.","01 / MERCADOS","Trading de derivados cripto","Infraestructura blockchain y servicios relacionados para los mercados de derivados de criptoactivos.","Explorar <span>↗</span>","02 / GESTIÓN DE ACTIVOS","Gestión de activos digitales","Herramientas para la gestión diaria de activos digitales y estrategias orientadas a preservar su valor.","Explorar <span>↗</span>","03 / ESTRATEGIA","Estrategias automatizadas de rendimiento","Como parte de nuestra plataforma de gestión de activos digitales, ofrecemos soporte para estrategias basadas en reglas.","Explorar <span>↗</span>","04 / BLOCKCHAIN","Transferencias on-chain","Transferencia de activos digitales mediante infraestructura basada en blockchain.","Explorar <span>↗</span>","05 / LIQUIDACIÓN","Liquidación transfronteriza","Infraestructura diseñada para activos digitales que facilita transferencias y liquidaciones entre países.","Explorar <span>↗</span>","06 / ACCESO","Custodia y acceso móvil","Gestión y acceso a activos digitales mediante sistemas de custodia seguros y productos móviles.","Explorar <span>↗</span>","<i></i> CAPACIDADES DE ACTIVOS DIGITALES","Diseñada en torno a cómo las personas utilizan los activos digitales.","Nuestra plataforma se centra en la actividad cotidiana con activos: trading, gestión de posiciones, protección de activos y transferencia de valor entre redes.","Explorar los mercados de activos digitales <span>↗</span>","Infraestructura de trading","Infraestructura para facilitar el acceso a los mercados de derivados cripto.","Gestión de activos","Herramientas para consultar, gestionar y proteger posiciones en activos digitales.","Movimiento on-chain","Capacidades de transferencia blockchain y liquidación transfronteriza.","<i></i> MERCADOS DE ACTIVOS DIGITALES","Comprender el mercado.<br><em>Ver las conexiones.</em>","Seguimos los mercados cripto, los derivados y una gama más amplia de indicadores. Los datos de mercado y las cotizaciones son proporcionados por TradingView y sus proveedores de datos.","Terminal de mercado","Terminal de mercados cripto","Selecciona un activo digital para consultar su historial de precios y comparar tendencias del mercado.","Activos disponibles","Selecciona un activo para actualizar el gráfico en esta misma página, sin abrir otro sitio. La disponibilidad de cotizaciones depende del exchange.","BTC / USD · Gráfico de mercado","DATOS DE TRADINGVIEW","Vista previa del gráfico · TradingView carga los precios en tiempo real","Contexto de mercado","Derivados y<br>mercados globales","Seguimos los derivados cripto, así como los índices bursátiles, el oro y los mercados de divisas. La disponibilidad de datos y los retrasos en las cotizaciones varían según el instrumento y el exchange.","Explorar mercados globales <span>↗</span>","01 / DERIVADOS CRIPTO","Futuros perpetuos de Bitcoin","02 / ÍNDICES GLOBALES","Índices bursátiles globales","03 / MERCADOS TRADICIONALES","Oro y divisas","<i></i> NOTICIAS DE ACTIVOS DIGITALES","Comprender los movimientos del mercado y<br><em>conectar las tendencias del sector.</em>","Seguimos la evolución de los mercados cripto, los derivados y la tecnología blockchain. Los titulares y reportes de mercado son proporcionados por TradingView.","01 / TEMA DE MERCADO","Mercados de activos digitales","Movimientos del mercado en el ecosistema de criptomonedas y activos digitales.","02 / ESTRUCTURA DE MERCADO","Derivados","Precios y tendencias de mercado de futuros cripto y contratos perpetuos.","03 / TECNOLOGÍA","Infraestructura blockchain","Avances tecnológicos detrás de la custodia, las transferencias y la liquidación.","Inteligencia de mercado","Últimas noticias del mercado cripto","Ver todo ↗","<span class=\"live-dot\"></span> NOTICIAS DE MERCADO DE TRADINGVIEW","Noticias de mercado","Mercados de activos digitales","Movimientos del mercado cripto y actualizaciones del ecosistema.","Derivados","Futuros y contratos perpetuos","Estructura de mercado, formación de precios y actividad de trading de derivados.","Infraestructura","Tecnología blockchain","Avances en custodia, transferencias y liquidación.","Los titulares más recientes aparecerán aquí cuando esté disponible el feed de noticias de TradingView.","Las últimas noticias sobre activos digitales aparecerán aquí cuando esté disponible el feed de TradingView.","<i></i> ESTRATEGIA GLOBAL","Perspectiva global.<br><em>Avance disciplinado.</em>","Nuestro desarrollo se centra en las bases tecnológicas, las capacidades prácticas de gestión de activos y las necesidades reales de los mercados internacionales.","Tecnología","Base de la plataforma","Construimos una base tecnológica estable para servicios blockchain, incluida la infraestructura que respalda la custodia de activos y las transferencias on-chain.","Desarrollo de productos","Gestión diaria de activos","Desarrollamos productos móviles que ayudan a los usuarios a acceder a sus activos y utilizar estrategias automatizadas dentro de la plataforma.","Expansión de mercado","Alcance internacional","A medida que la plataforma se expanda a mercados internacionales, desarrollaremos gradualmente capacidades de liquidación transfronteriza.","<i></i> INFORMACIÓN DE LA EMPRESA","Una empresa centrada en<br><em>construir infraestructura a largo plazo.</em>","ORANGELOS LLC es una sociedad de responsabilidad limitada registrada en California, centrada en infraestructura financiera digital, activos digitales y derivados.","Consultar el registro empresarial de California <span>↗</span>","Nombre legal de la entidad","Estado de constitución","California, Estados Unidos","Número de registro ante la Secretaría de Estado","Fecha de constitución","10 de junio de 2026","Enfoque empresarial","Infraestructura financiera digital","Enfoque operativo","Activos digitales y derivados","Tipo de entidad","Sociedad de responsabilidad limitada","Oficina principal","<i></i> ÚNETE A ORANGELOS","Construyamos juntos la siguiente etapa.","Estamos formando un equipo y una estructura de liderazgo para impulsar la próxima generación de infraestructura financiera digital.","Consultas de empleo <span>↗</span>","<i></i> CONTACTA CON NUESTRO EQUIPO","Conecta con el equipo adecuado.<br><em>Iniciemos la conversación.</em>","Para consultas sobre negocios, alianzas, asuntos corporativos o empleo, ponte en contacto con el equipo correspondiente.","01 / NEGOCIOS Y ALIANZAS","Equipo directivo","Consultas sobre negocios, alianzas y asuntos corporativos.","Adeline@orangelos.com <b>↗</b>","02 / TALENTO Y CULTURA","Recursos Humanos","Consultas sobre contratación y oportunidades profesionales.","irinasokolova@orangelos.com <b>↗</b>","03 / INICIAR UNA CONVERSACIÓN","Asociarse con ORANGELOS","Contáctanos para conversar sobre oportunidades de desarrollo empresarial y alianzas estratégicas.","Contáctanos <b>↗</b>","Acerca de","Negocios","Mercados","Noticias","Estrategia","Empresa","Contacto","Volver arriba ↑","Infraestructura financiera digital","Los precios de los activos digitales pueden fluctuar. Los derivados apalancados pueden amplificar tanto las ganancias como las pérdidas. Los gráficos y las noticias se ofrecen únicamente con fines informativos generales. Los datos de mercado, las cotizaciones y la frecuencia de actualización dependen de la fuente de datos y del instrumento seleccionado.","© ORANGELOS LLC. Todos los derechos reservados. Los datos de mercado y las noticias son proporcionados por TradingView."];
 
   const localized = {
-    ja:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,ja[index]])),
-    ko:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,ko[index]])),
-    es:Object.fromEntries(Object.keys(zh).map((key,index)=>[key,es[index]]))
-  };
+  "ja": {
+    ".main-nav a:nth-child(1)": "会社概要",
+    ".main-nav a:nth-child(2)": "事業内容",
+    ".main-nav a:nth-child(3)": "デジタル資産",
+    ".main-nav a:nth-child(4)": "マーケット",
+    ".main-nav a:nth-child(5)": "ニュース",
+    ".main-nav a:nth-child(6)": "戦略",
+    ".main-nav a:nth-child(7)": "企業情報",
+    ".main-nav a:nth-child(8)": "お問い合わせ",
+    ".header-cta": "ORANGELOS と提携する <span>↗</span>",
+    ".hero .eyebrow": "<i></i> デジタル金融インフラ",
+    ".hero h1": "デジタル金融。<br><em>グローバル市場のために。</em>",
+    ".hero-intro": "暗号資産デリバティブ取引、デジタル資産管理、クロスボーダー決済を支えるブロックチェーン基盤を構築します。",
+    ".hero-actions .btn-gold": "事業内容を見る <span>↗</span>",
+    ".hero-actions .btn-glass": "ORANGELOS について <span>↗</span>",
+    ".hero-principles": "<span>インフラを最優先</span><b></b><span>リスクを重視</span><b></b><span>グローバルな視点</span>",
+    ".hero-bottom span:first-child": "デジタル価値の移動を支える基盤",
+    ".hero-bottom span:last-child": "米国・ロサンゼルス",
+    ".ticker-label": "<span class=\"live-dot\"></span> マーケット情報",
+    ".ticker-link": "市場を見る ↗",
+    ".about-section .eyebrow": "<i></i> ORANGELOS について",
+    ".about-section .section-intro h2": "よりつながる金融システムの構築。",
+    ".about-section .lead": "ORANGELOS LLC は、デジタル金融インフラに注力するフィンテック企業です。ブロックチェーンを基盤に、暗号資産デリバティブ取引やデジタル資産管理に関する取り組みを進めています。",
+    ".about-section .text-link": "戦略を見る <span>↗</span>",
+    ".about-feature .micro-label": "長期的なビジョン",
+    ".about-feature h3": "デジタル資産を<br>日常の一部に。",
+    ".about-feature p": "安全で安定した効率的なインフラを通じて、資産の保有、管理、移転をより便利にするグローバルなデジタル金融プラットフォームを目指しています。",
+    ".business-section .section-heading-row .eyebrow": "<i></i> 事業領域",
+    ".business-section .section-heading-row h2": "デジタル金融の<br><em>あらゆるインフラ層を支える。</em>",
+    ".business-section .section-heading-row > p": "デジタル資産取引やカストディから、オンチェーン送金、国際決済まで。デジタル価値の移動を支える各種システムをつなぐことを目指しています。",
+    ".business-card:nth-child(1) .card-top span": "01 / マーケット",
+    ".business-card:nth-child(1) h3": "暗号資産デリバティブ取引",
+    ".business-card:nth-child(1) p": "暗号資産デリバティブ市場を支えるブロックチェーンインフラと関連サービス。",
+    ".business-card:nth-child(1) a": "詳しく見る <span>↗</span>",
+    ".business-card:nth-child(2) .card-top span": "02 / 資産管理",
+    ".business-card:nth-child(2) h3": "デジタル資産管理",
+    ".business-card:nth-child(2) p": "日常的なデジタル資産管理ツールと、資産価値の維持を目指す戦略を支援します。",
+    ".business-card:nth-child(2) a": "詳しく見る <span>↗</span>",
+    ".business-card:nth-child(3) .card-top span": "03 / 戦略",
+    ".business-card:nth-child(3) h3": "自動化された運用戦略",
+    ".business-card:nth-child(3) p": "デジタル資産管理プラットフォームの一環として、ルールに基づく運用戦略を支援します。",
+    ".business-card:nth-child(3) a": "詳しく見る <span>↗</span>",
+    ".business-card:nth-child(4) .card-top span": "04 / ブロックチェーン",
+    ".business-card:nth-child(4) h3": "オンチェーン送金",
+    ".business-card:nth-child(4) p": "ブロックチェーンを活用した送金インフラを通じてデジタル資産を移転します。",
+    ".business-card:nth-child(4) a": "詳しく見る <span>↗</span>",
+    ".business-card:nth-child(5) .card-top span": "05 / 決済",
+    ".business-card:nth-child(5) h3": "クロスボーダー決済",
+    ".business-card:nth-child(5) p": "デジタル資産向けに設計されたインフラを活用し、国境を越えた送金と決済を支援します。",
+    ".business-card:nth-child(5) a": "詳しく見る <span>↗</span>",
+    ".business-card:nth-child(6) .card-top span": "06 / アクセス",
+    ".business-card:nth-child(6) h3": "カストディとモバイルアクセス",
+    ".business-card:nth-child(6) p": "安全なカストディシステムとモバイル製品を通じて、デジタル資産を管理・利用できます。",
+    ".business-card:nth-child(6) a": "詳しく見る <span>↗</span>",
+    ".crypto-copy .eyebrow": "<i></i> デジタル資産の機能",
+    ".crypto-copy h2": "デジタル資産の使われ方を起点に設計。",
+    ".crypto-copy p": "当社のプラットフォームは、取引、保有資産の管理、資産保護、ネットワークをまたぐ価値の移転など、日常的な資産活動を中心に設計されています。",
+    ".crypto-copy .btn": "デジタル資産市場を見る <span>↗</span>",
+    ".crypto-feature:nth-child(1) h3": "取引インフラ",
+    ".crypto-feature:nth-child(1) p": "暗号資産デリバティブ市場へのアクセスを支えるインフラ。",
+    ".crypto-feature:nth-child(2) h3": "資産管理",
+    ".crypto-feature:nth-child(2) p": "デジタル資産の保有状況を確認、管理、保護するためのツール。",
+    ".crypto-feature:nth-child(3) h3": "オンチェーン移転",
+    ".crypto-feature:nth-child(3) p": "ブロックチェーン送金とクロスボーダー決済機能。",
+    ".markets-heading .eyebrow": "<i></i> デジタル資産市場",
+    ".markets-heading h2": "市場の動きを捉える。<br><em>つながりを理解する。</em>",
+    ".markets-heading > p": "暗号資産市場、デリバティブ、幅広い市場指標を取り上げます。市場データと価格情報は TradingView およびそのデータ提供元から提供されます。",
+    ".market-panel-head .micro-label": "マーケット端末",
+    ".market-panel-head h3": "暗号資産マーケット端末",
+    ".market-panel-head p": "デジタル資産を選択し、価格履歴を確認して市場動向を比較できます。",
+    ".market-symbols > span": "閲覧可能な資産",
+    ".market-symbols small": "銘柄を選択すると、このページ内のチャートが切り替わります。外部サイトには移動しません。",
+    ".fallback-top span:first-child": "BTC / USD · マーケットチャート",
+    ".fallback-top span:last-child": "TRADINGVIEW データ",
+    ".fallback-foot span:first-child": "チャートプレビュー · ライブ相場は TradingView が読み込みます",
+    ".derivatives-copy .micro-label": "市場の背景",
+    ".derivatives-copy h3": "デリバティブと<br>グローバル市場",
+    ".derivatives-copy p": "暗号資産デリバティブに加え、株価指数、金、外国為替市場にも注目します。データの提供状況や価格の遅延は銘柄と取引所によって異なります。",
+    ".derivatives-copy .text-link": "グローバル市場を見る <span>↗</span>",
+    ".derivatives-cards a:nth-child(1) span": "01 / 暗号資産デリバティブ",
+    ".derivatives-cards a:nth-child(1) strong": "ビットコイン無期限先物",
+    ".derivatives-cards a:nth-child(2) span": "02 / グローバル指数",
+    ".derivatives-cards a:nth-child(2) strong": "世界の株価指数",
+    ".derivatives-cards a:nth-child(3) span": "03 / 伝統的市場",
+    ".derivatives-cards a:nth-child(3) strong": "金と外国為替",
+    ".news-section .section-heading-row .eyebrow": "<i></i> デジタル資産ニュース",
+    ".news-section .section-heading-row h2": "市場の動きを理解し、<br><em>業界の流れをつなぐ。</em>",
+    ".news-section .section-heading-row > p": "暗号資産市場、デリバティブ、ブロックチェーン技術の動向を取り上げます。ニュース見出しと市場レポートは TradingView から提供されます。",
+    ".news-themes article:nth-child(1) span": "01 / 市場テーマ",
+    ".news-themes article:nth-child(1) h3": "デジタル資産市場",
+    ".news-themes article:nth-child(1) p": "暗号資産およびデジタル資産エコシステムの市場動向。",
+    ".news-themes article:nth-child(2) span": "02 / 市場構造",
+    ".news-themes article:nth-child(2) h3": "デリバティブ",
+    ".news-themes article:nth-child(2) p": "暗号資産先物と無期限契約の価格形成および市場動向。",
+    ".news-themes article:nth-child(3) span": "03 / テクノロジー",
+    ".news-themes article:nth-child(3) h3": "ブロックチェーンインフラ",
+    ".news-themes article:nth-child(3) p": "カストディ、送金、決済を支える技術の進展。",
+    ".feed-heading .micro-label": "マーケットインテリジェンス",
+    ".feed-heading h3": "最新の暗号資産ニュース",
+    ".feed-heading a": "すべて見る ↗",
+    ".placeholder-status": "<span class=\"live-dot\"></span> TRADINGVIEW マーケットニュース",
+    ".placeholder-story:nth-child(1) span": "市場レポート",
+    ".placeholder-story:nth-child(1) strong": "デジタル資産市場",
+    ".placeholder-story:nth-child(1) p": "暗号資産市場の動向とエコシステムの最新情報。",
+    ".placeholder-story:nth-child(2) span": "デリバティブ",
+    ".placeholder-story:nth-child(2) strong": "先物と無期限契約",
+    ".placeholder-story:nth-child(2) p": "市場構造、価格形成、デリバティブ取引の動向。",
+    ".placeholder-story:nth-child(3) span": "インフラ",
+    ".placeholder-story:nth-child(3) strong": "ブロックチェーン技術",
+    ".placeholder-story:nth-child(3) p": "カストディ、送金、決済分野の進展。",
+    ".placeholder-foot": "TradingView のニュースフィードが利用可能になると、最新の見出しがここに表示されます。",
+    ".news-fallback": "TradingView のニュースフィードが利用可能になると、最新のデジタル資産ニュースがここに表示されます。",
+    ".strategy-section .section-heading-row .eyebrow": "<i></i> グローバル戦略",
+    ".strategy-section .section-heading-row h2": "グローバルな視点。<br><em>着実な前進。</em>",
+    ".strategy-section .section-heading-row > p": "技術基盤、実用的な資産管理機能、そして国際市場の実務要件を重視して開発を進めています。",
+    ".strategy-card:nth-child(1) .micro-label": "テクノロジー",
+    ".strategy-card:nth-child(1) h3": "プラットフォーム基盤",
+    ".strategy-card:nth-child(1) p": "資産カストディやオンチェーン送金を支えるインフラを含め、安定したブロックチェーンサービスの技術基盤を構築します。",
+    ".strategy-card:nth-child(2) .micro-label": "製品開発",
+    ".strategy-card:nth-child(2) h3": "日常的な資産管理",
+    ".strategy-card:nth-child(2) p": "ユーザーが資産にアクセスし、プラットフォーム内で自動化戦略を利用できるモバイル製品を開発します。",
+    ".strategy-card:nth-child(3) .micro-label": "市場展開",
+    ".strategy-card:nth-child(3) h3": "国際展開",
+    ".strategy-card:nth-child(3) p": "プラットフォームの国際展開に合わせて、クロスボーダー決済機能を段階的に推進します。",
+    ".company-copy .eyebrow": "<i></i> 会社情報",
+    ".company-copy h2": "長期的なインフラ構築に<br><em>取り組む企業。</em>",
+    ".company-copy > p": "ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに注力するカリフォルニア州登録の有限責任会社です。",
+    ".company-copy .btn": "カリフォルニア州の企業登録を確認 <span>↗</span>",
+    ".fact:nth-child(1) span": "法人名",
+    ".fact:nth-child(2) span": "設立州",
+    ".fact:nth-child(2) strong": "米国カリフォルニア州",
+    ".fact:nth-child(3) span": "州務長官登録番号",
+    ".fact:nth-child(4) span": "設立日",
+    ".fact:nth-child(4) strong": "2026年6月10日",
+    ".fact:nth-child(5) span": "事業領域",
+    ".fact:nth-child(5) strong": "デジタル金融インフラ",
+    ".fact:nth-child(6) span": "事業運営の重点",
+    ".fact:nth-child(6) strong": "デジタル資産とデリバティブ",
+    ".fact:nth-child(7) span": "法人形態",
+    ".fact:nth-child(7) strong": "有限責任会社",
+    ".fact:nth-child(8) span": "主たるオフィス所在地",
+    ".careers-inner .eyebrow": "<i></i> ORANGELOS に参加する",
+    ".careers-inner h2": "次のステージを共につくる。",
+    ".careers-inner p": "次世代のデジタル金融インフラの発展に向けて、チームとリーダーシップ体制を構築しています。",
+    ".careers-inner .btn": "採用に関するお問い合わせ <span>↗</span>",
+    ".contact-section .section-heading-row .eyebrow": "<i></i> チームへのお問い合わせ",
+    ".contact-section .section-heading-row h2": "担当チームにご連絡ください。<br><em>次の対話を始めましょう。</em>",
+    ".contact-section .section-heading-row > p": "事業、パートナーシップ、会社情報、採用に関するお問い合わせは、以下の窓口までご連絡ください。",
+    ".contact-card:nth-child(1) > span": "01 / ビジネス・提携",
+    ".contact-card:nth-child(1) h3": "経営チーム",
+    ".contact-card:nth-child(1) p": "事業、提携、会社関連のお問い合わせ。",
+    ".contact-card:nth-child(1) a": "Adeline@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(2) > span": "02 / 人材・カルチャー",
+    ".contact-card:nth-child(2) h3": "人事",
+    ".contact-card:nth-child(2) p": "採用およびキャリアに関するお問い合わせ。",
+    ".contact-card:nth-child(2) a": "irinasokolova@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(3) > span": "03 / 対話を始める",
+    ".contact-card:nth-child(3) h3": "ORANGELOS と提携する",
+    ".contact-card:nth-child(3) p": "事業開発や戦略的パートナーシップの機会について、ぜひお問い合わせください。",
+    ".contact-card:nth-child(3) a": "お問い合わせ <b>↗</b>",
+    ".footer-nav a:nth-child(1)": "会社概要",
+    ".footer-nav a:nth-child(2)": "事業内容",
+    ".footer-nav a:nth-child(3)": "マーケット",
+    ".footer-nav a:nth-child(4)": "ニュース",
+    ".footer-nav a:nth-child(5)": "戦略",
+    ".footer-nav a:nth-child(6)": "企業情報",
+    ".footer-nav a:nth-child(7)": "お問い合わせ",
+    ".back-top": "トップへ戻る ↑",
+    ".footer-bottom > div span": "デジタル金融インフラ",
+    ".footer-bottom > p": "デジタル資産の価格は変動する可能性があります。レバレッジを利用したデリバティブは利益と損失の両方を拡大させる可能性があります。チャートとニュースは一般的な情報提供のみを目的としています。市場データ、価格情報、更新頻度は選択したデータソースおよび銘柄によって異なります。",
+    ".footer-bottom > small": "© ORANGELOS LLC. All rights reserved. 市場データおよびニュースは TradingView から提供されています。",
+    ".market-panel-head > a": "マーケット全体を見る ↗",
+    ".derivatives-cards a:nth-child(4) span": "04 / 外国為替",
+    ".derivatives-cards a:nth-child(4) strong": "通貨市場",
+    ".market-symbols .coin-chip:nth-of-type(1) em": "ビットコイン",
+    ".market-symbols .coin-chip:nth-of-type(2) em": "イーサリアム",
+    ".market-symbols .coin-chip:nth-of-type(3) em": "ソラナ",
+    ".market-symbols .coin-chip:nth-of-type(4) em": "XRP",
+    ".market-symbols .coin-chip:nth-of-type(5) em": "BNB",
+    ".market-symbols .coin-chip:nth-of-type(6) em": "カルダノ",
+    ".market-symbols .coin-chip:nth-of-type(7) em": "ドージコイン",
+    ".market-symbols .coin-chip:nth-of-type(8) em": "チェーンリンク"
+  },
+  "ko": {
+    ".main-nav a:nth-child(1)": "회사 소개",
+    ".main-nav a:nth-child(2)": "사업",
+    ".main-nav a:nth-child(3)": "디지털 자산",
+    ".main-nav a:nth-child(4)": "시장",
+    ".main-nav a:nth-child(5)": "뉴스",
+    ".main-nav a:nth-child(6)": "전략",
+    ".main-nav a:nth-child(7)": "회사 정보",
+    ".main-nav a:nth-child(8)": "문의하기",
+    ".header-cta": "ORANGELOS와 파트너십 <span>↗</span>",
+    ".hero .eyebrow": "<i></i> 디지털 금융 인프라",
+    ".hero h1": "디지털 금융.<br><em>글로벌 시장을 위한 기반.</em>",
+    ".hero-intro": "암호화폐 파생상품 거래, 디지털 자산 관리 및 국가 간 결제를 지원하는 블록체인 인프라를 구축합니다.",
+    ".hero-actions .btn-gold": "사업 살펴보기 <span>↗</span>",
+    ".hero-actions .btn-glass": "ORANGELOS 소개 <span>↗</span>",
+    ".hero-principles": "<span>인프라 우선</span><b></b><span>리스크 중심</span><b></b><span>글로벌 관점</span>",
+    ".hero-bottom span:first-child": "디지털 가치의 이동을 위한 기반",
+    ".hero-bottom span:last-child": "미국 · 로스앤젤레스",
+    ".ticker-label": "<span class=\"live-dot\"></span> 시장 동향",
+    ".ticker-link": "시장 살펴보기 ↗",
+    ".about-section .eyebrow": "<i></i> ORANGELOS 소개",
+    ".about-section .section-intro h2": "더욱 연결된 금융 시스템을 구축합니다.",
+    ".about-section .lead": "ORANGELOS LLC는 디지털 금융 인프라에 집중하는 핀테크 기업입니다. 블록체인을 기반으로 암호화폐 파생상품 거래와 디지털 자산 관리 관련 사업을 추진합니다.",
+    ".about-section .text-link": "전략 살펴보기 <span>↗</span>",
+    ".about-feature .micro-label": "장기 비전",
+    ".about-feature h3": "디지털 자산을<br>일상의 일부로.",
+    ".about-feature p": "안전하고 안정적이며 효율적인 인프라를 통해 자산의 보유, 관리 및 이전을 더욱 편리하게 만드는 글로벌 디지털 금융 플랫폼을 지향합니다.",
+    ".business-section .section-heading-row .eyebrow": "<i></i> 핵심 사업",
+    ".business-section .section-heading-row h2": "디지털 금융의<br><em>모든 인프라 계층을 연결합니다.</em>",
+    ".business-section .section-heading-row > p": "디지털 자산 거래와 수탁부터 온체인 송금 및 국제 결제까지, 디지털 가치의 이동을 뒷받침하는 다양한 시스템을 연결하는 것을 목표로 합니다.",
+    ".business-card:nth-child(1) .card-top span": "01 / 시장",
+    ".business-card:nth-child(1) h3": "암호화폐 파생상품 거래",
+    ".business-card:nth-child(1) p": "암호화폐 파생상품 시장을 지원하는 블록체인 인프라 및 관련 서비스.",
+    ".business-card:nth-child(1) a": "자세히 보기 <span>↗</span>",
+    ".business-card:nth-child(2) .card-top span": "02 / 자산 관리",
+    ".business-card:nth-child(2) h3": "디지털 자산 관리",
+    ".business-card:nth-child(2) p": "일상적인 디지털 자산 관리를 위한 도구와 자산 가치 유지를 목표로 하는 전략을 지원합니다.",
+    ".business-card:nth-child(2) a": "자세히 보기 <span>↗</span>",
+    ".business-card:nth-child(3) .card-top span": "03 / 전략",
+    ".business-card:nth-child(3) h3": "자동화된 운용 전략",
+    ".business-card:nth-child(3) p": "디지털 자산 관리 플랫폼의 일부로 규칙 기반 운용 전략을 지원합니다.",
+    ".business-card:nth-child(3) a": "자세히 보기 <span>↗</span>",
+    ".business-card:nth-child(4) .card-top span": "04 / 블록체인",
+    ".business-card:nth-child(4) h3": "온체인 송금",
+    ".business-card:nth-child(4) p": "블록체인 기반 송금 인프라를 통해 디지털 자산을 이전합니다.",
+    ".business-card:nth-child(4) a": "자세히 보기 <span>↗</span>",
+    ".business-card:nth-child(5) .card-top span": "05 / 결제",
+    ".business-card:nth-child(5) h3": "국가 간 결제",
+    ".business-card:nth-child(5) p": "디지털 자산을 위해 설계된 인프라를 활용해 국가 간 송금과 결제를 지원합니다.",
+    ".business-card:nth-child(5) a": "자세히 보기 <span>↗</span>",
+    ".business-card:nth-child(6) .card-top span": "06 / 접근성",
+    ".business-card:nth-child(6) h3": "수탁 및 모바일 액세스",
+    ".business-card:nth-child(6) p": "안전한 수탁 시스템과 모바일 제품을 통해 디지털 자산을 관리하고 이용할 수 있습니다.",
+    ".business-card:nth-child(6) a": "자세히 보기 <span>↗</span>",
+    ".crypto-copy .eyebrow": "<i></i> 디지털 자산 역량",
+    ".crypto-copy h2": "사람들이 디지털 자산을 사용하는 방식에 맞춰 설계합니다.",
+    ".crypto-copy p": "당사의 플랫폼은 거래, 보유 자산 관리, 자산 보호 및 네트워크 간 가치 이전 등 일상적인 자산 활동을 중심으로 설계되었습니다.",
+    ".crypto-copy .btn": "디지털 자산 시장 살펴보기 <span>↗</span>",
+    ".crypto-feature:nth-child(1) h3": "거래 인프라",
+    ".crypto-feature:nth-child(1) p": "암호화폐 파생상품 시장 접근을 지원하는 인프라.",
+    ".crypto-feature:nth-child(2) h3": "자산 관리",
+    ".crypto-feature:nth-child(2) p": "디지털 자산 보유 현황을 확인하고 관리하며 보호하기 위한 도구.",
+    ".crypto-feature:nth-child(3) h3": "온체인 이동",
+    ".crypto-feature:nth-child(3) p": "블록체인 송금 및 국가 간 결제 기능.",
+    ".markets-heading .eyebrow": "<i></i> 디지털 자산 시장",
+    ".markets-heading h2": "시장 흐름을 이해합니다.<br><em>연결된 관점으로 살펴봅니다.</em>",
+    ".markets-heading > p": "암호화폐 시장, 파생상품 및 폭넓은 시장 지표를 다룹니다. 시장 데이터와 시세 정보는 TradingView 및 해당 데이터 제공업체가 제공합니다.",
+    ".market-panel-head .micro-label": "마켓 터미널",
+    ".market-panel-head h3": "암호화폐 마켓 터미널",
+    ".market-panel-head p": "디지털 자산을 선택해 가격 이력을 확인하고 시장 동향을 비교하세요.",
+    ".market-symbols > span": "조회 가능한 자산",
+    ".market-symbols small": "자산을 선택하면 이 페이지의 차트가 바로 전환됩니다. 외부 사이트로 이동하지 않습니다.",
+    ".fallback-top span:first-child": "BTC / USD · 시장 차트",
+    ".fallback-top span:last-child": "TRADINGVIEW 데이터",
+    ".fallback-foot span:first-child": "차트 미리보기 · 실시간 시세는 TradingView에서 불러옵니다",
+    ".derivatives-copy .micro-label": "시장 환경",
+    ".derivatives-copy h3": "파생상품과<br>글로벌 시장",
+    ".derivatives-copy p": "암호화폐 파생상품과 함께 주가지수, 금 및 외환 시장을 살펴봅니다. 데이터 제공 여부와 시세 지연은 상품 및 거래소에 따라 다릅니다.",
+    ".derivatives-copy .text-link": "글로벌 시장 둘러보기 <span>↗</span>",
+    ".derivatives-cards a:nth-child(1) span": "01 / 암호화폐 파생상품",
+    ".derivatives-cards a:nth-child(1) strong": "비트코인 무기한 선물",
+    ".derivatives-cards a:nth-child(2) span": "02 / 글로벌 지수",
+    ".derivatives-cards a:nth-child(2) strong": "글로벌 주가지수",
+    ".derivatives-cards a:nth-child(3) span": "03 / 전통 시장",
+    ".derivatives-cards a:nth-child(3) strong": "금 및 외환",
+    ".news-section .section-heading-row .eyebrow": "<i></i> 디지털 자산 뉴스",
+    ".news-section .section-heading-row h2": "시장 동향을 이해하고,<br><em>산업의 흐름을 연결합니다.</em>",
+    ".news-section .section-heading-row > p": "암호화폐 시장, 파생상품 및 블록체인 기술의 동향을 다룹니다. 뉴스 헤드라인과 시장 보도는 TradingView에서 제공합니다.",
+    ".news-themes article:nth-child(1) span": "01 / 시장 주제",
+    ".news-themes article:nth-child(1) h3": "디지털 자산 시장",
+    ".news-themes article:nth-child(1) p": "암호화폐 및 디지털 자산 생태계의 시장 동향.",
+    ".news-themes article:nth-child(2) span": "02 / 시장 구조",
+    ".news-themes article:nth-child(2) h3": "파생상품",
+    ".news-themes article:nth-child(2) p": "암호화폐 선물 및 무기한 계약의 가격 형성과 시장 동향.",
+    ".news-themes article:nth-child(3) span": "03 / 기술",
+    ".news-themes article:nth-child(3) h3": "블록체인 인프라",
+    ".news-themes article:nth-child(3) p": "수탁, 송금 및 결제 기반 기술의 발전.",
+    ".feed-heading .micro-label": "시장 인텔리전스",
+    ".feed-heading h3": "최신 암호화폐 시장 뉴스",
+    ".feed-heading a": "전체 보기 ↗",
+    ".placeholder-status": "<span class=\"live-dot\"></span> TRADINGVIEW 시장 뉴스",
+    ".placeholder-story:nth-child(1) span": "시장 보도",
+    ".placeholder-story:nth-child(1) strong": "디지털 자산 시장",
+    ".placeholder-story:nth-child(1) p": "암호화폐 시장 동향 및 생태계 업데이트.",
+    ".placeholder-story:nth-child(2) span": "파생상품",
+    ".placeholder-story:nth-child(2) strong": "선물 및 무기한 계약",
+    ".placeholder-story:nth-child(2) p": "시장 구조, 가격 형성 및 파생상품 거래 동향.",
+    ".placeholder-story:nth-child(3) span": "인프라",
+    ".placeholder-story:nth-child(3) strong": "블록체인 기술",
+    ".placeholder-story:nth-child(3) p": "수탁, 송금 및 결제 분야의 발전.",
+    ".placeholder-foot": "TradingView 뉴스 피드를 사용할 수 있게 되면 최신 헤드라인이 여기에 표시됩니다.",
+    ".news-fallback": "TradingView 뉴스 피드를 사용할 수 있게 되면 최신 디지털 자산 뉴스가 여기에 표시됩니다.",
+    ".strategy-section .section-heading-row .eyebrow": "<i></i> 글로벌 전략",
+    ".strategy-section .section-heading-row h2": "글로벌 관점.<br><em>체계적인 실행.</em>",
+    ".strategy-section .section-heading-row > p": "기술 기반, 실용적인 자산 관리 역량 및 국제 시장의 실제 요구사항을 중심으로 개발을 추진합니다.",
+    ".strategy-card:nth-child(1) .micro-label": "기술",
+    ".strategy-card:nth-child(1) h3": "플랫폼 기반",
+    ".strategy-card:nth-child(1) p": "자산 수탁 및 온체인 송금을 지원하는 인프라를 포함해 안정적인 블록체인 서비스 기술 기반을 구축합니다.",
+    ".strategy-card:nth-child(2) .micro-label": "제품 개발",
+    ".strategy-card:nth-child(2) h3": "일상적인 자산 관리",
+    ".strategy-card:nth-child(2) p": "사용자가 자산에 접근하고 플랫폼 내에서 자동화 전략을 이용할 수 있도록 모바일 제품을 개발합니다.",
+    ".strategy-card:nth-child(3) .micro-label": "시장 확장",
+    ".strategy-card:nth-child(3) h3": "글로벌 진출",
+    ".strategy-card:nth-child(3) p": "플랫폼의 국제 시장 확장에 맞춰 국가 간 결제 역량을 단계적으로 추진합니다.",
+    ".company-copy .eyebrow": "<i></i> 회사 정보",
+    ".company-copy h2": "장기적인 인프라 구축에<br><em>집중하는 기업.</em>",
+    ".company-copy > p": "ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품에 집중하는 캘리포니아주 등록 유한책임회사입니다.",
+    ".company-copy .btn": "캘리포니아 기업 등록 확인 <span>↗</span>",
+    ".fact:nth-child(1) span": "법인명",
+    ".fact:nth-child(2) span": "설립 주",
+    ".fact:nth-child(2) strong": "미국 캘리포니아주",
+    ".fact:nth-child(3) span": "주 국무장관 등록 번호",
+    ".fact:nth-child(4) span": "설립일",
+    ".fact:nth-child(4) strong": "2026년 6월 10일",
+    ".fact:nth-child(5) span": "사업 분야",
+    ".fact:nth-child(5) strong": "디지털 금융 인프라",
+    ".fact:nth-child(6) span": "운영 중점",
+    ".fact:nth-child(6) strong": "디지털 자산 및 파생상품",
+    ".fact:nth-child(7) span": "법인 형태",
+    ".fact:nth-child(7) strong": "유한책임회사",
+    ".fact:nth-child(8) span": "주요 사무소",
+    ".careers-inner .eyebrow": "<i></i> ORANGELOS와 함께하기",
+    ".careers-inner h2": "다음 단계를 함께 만들어갑니다.",
+    ".careers-inner p": "차세대 디지털 금융 인프라의 발전을 위해 팀과 리더십을 구축하고 있습니다.",
+    ".careers-inner .btn": "채용 문의 <span>↗</span>",
+    ".contact-section .section-heading-row .eyebrow": "<i></i> 담당 팀에 문의하기",
+    ".contact-section .section-heading-row h2": "적합한 팀에 연락하세요.<br><em>다음 대화를 시작해 보세요.</em>",
+    ".contact-section .section-heading-row > p": "사업, 파트너십, 회사 관련 사항 또는 채용 문의는 아래 담당 팀으로 연락해 주세요.",
+    ".contact-card:nth-child(1) > span": "01 / 사업 및 파트너십",
+    ".contact-card:nth-child(1) h3": "경영진",
+    ".contact-card:nth-child(1) p": "사업, 파트너십 및 회사 관련 문의.",
+    ".contact-card:nth-child(1) a": "Adeline@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(2) > span": "02 / 인재 및 문화",
+    ".contact-card:nth-child(2) h3": "인사팀",
+    ".contact-card:nth-child(2) p": "채용 및 커리어 관련 문의.",
+    ".contact-card:nth-child(2) a": "irinasokolova@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(3) > span": "03 / 대화 시작하기",
+    ".contact-card:nth-child(3) h3": "ORANGELOS와 파트너십",
+    ".contact-card:nth-child(3) p": "사업 개발 및 전략적 파트너십 기회를 논의하려면 문의해 주세요.",
+    ".contact-card:nth-child(3) a": "문의하기 <b>↗</b>",
+    ".footer-nav a:nth-child(1)": "회사 소개",
+    ".footer-nav a:nth-child(2)": "사업",
+    ".footer-nav a:nth-child(3)": "시장",
+    ".footer-nav a:nth-child(4)": "뉴스",
+    ".footer-nav a:nth-child(5)": "전략",
+    ".footer-nav a:nth-child(6)": "회사 정보",
+    ".footer-nav a:nth-child(7)": "문의하기",
+    ".back-top": "맨 위로 ↑",
+    ".footer-bottom > div span": "디지털 금융 인프라",
+    ".footer-bottom > p": "디지털 자산 가격은 변동할 수 있습니다. 레버리지 파생상품은 수익과 손실을 모두 확대할 수 있습니다. 차트와 뉴스는 일반적인 정보 제공 목적으로만 제공됩니다. 시장 데이터, 시세 및 업데이트 주기는 선택한 데이터 소스와 상품에 따라 다릅니다.",
+    ".footer-bottom > small": "© ORANGELOS LLC. 모든 권리 보유. 시장 데이터 및 뉴스는 TradingView에서 제공합니다.",
+    ".market-panel-head > a": "전체 시장 보기 ↗",
+    ".derivatives-cards a:nth-child(4) span": "04 / 외환 시장",
+    ".derivatives-cards a:nth-child(4) strong": "통화 시장",
+    ".market-symbols .coin-chip:nth-of-type(1) em": "비트코인",
+    ".market-symbols .coin-chip:nth-of-type(2) em": "이더리움",
+    ".market-symbols .coin-chip:nth-of-type(3) em": "솔라나",
+    ".market-symbols .coin-chip:nth-of-type(4) em": "XRP",
+    ".market-symbols .coin-chip:nth-of-type(5) em": "BNB",
+    ".market-symbols .coin-chip:nth-of-type(6) em": "카르다노",
+    ".market-symbols .coin-chip:nth-of-type(7) em": "도지코인",
+    ".market-symbols .coin-chip:nth-of-type(8) em": "체인링크"
+  },
+  "es": {
+    ".main-nav a:nth-child(1)": "Acerca de",
+    ".main-nav a:nth-child(2)": "Negocios",
+    ".main-nav a:nth-child(3)": "Activos digitales",
+    ".main-nav a:nth-child(4)": "Mercados",
+    ".main-nav a:nth-child(5)": "Noticias",
+    ".main-nav a:nth-child(6)": "Estrategia",
+    ".main-nav a:nth-child(7)": "Empresa",
+    ".main-nav a:nth-child(8)": "Contacto",
+    ".header-cta": "Asociarse con ORANGELOS <span>↗</span>",
+    ".hero .eyebrow": "<i></i> INFRAESTRUCTURA FINANCIERA DIGITAL",
+    ".hero h1": "Finanzas digitales.<br><em>Diseñadas para mercados globales.</em>",
+    ".hero-intro": "Desarrollamos infraestructura blockchain para el trading de derivados cripto, la gestión de activos digitales y la liquidación transfronteriza.",
+    ".hero-actions .btn-gold": "Explorar nuestro negocio <span>↗</span>",
+    ".hero-actions .btn-glass": "Acerca de ORANGELOS <span>↗</span>",
+    ".hero-principles": "<span>Infraestructura primero</span><b></b><span>Enfoque en riesgos</span><b></b><span>Perspectiva global</span>",
+    ".hero-bottom span:first-child": "Construida para el movimiento del valor digital",
+    ".hero-bottom span:last-child": "Los Ángeles · Estados Unidos",
+    ".ticker-label": "<span class=\"live-dot\"></span> Panorama del mercado",
+    ".ticker-link": "Explorar mercados ↗",
+    ".about-section .eyebrow": "<i></i> ACERCA DE ORANGELOS",
+    ".about-section .section-intro h2": "Construyendo un sistema financiero más conectado.",
+    ".about-section .lead": "ORANGELOS LLC es una empresa fintech centrada en la infraestructura financiera digital. La tecnología blockchain constituye la base de nuestro trabajo en trading de derivados cripto y gestión de activos digitales.",
+    ".about-section .text-link": "Conoce nuestra estrategia <span>↗</span>",
+    ".about-feature .micro-label": "Visión a largo plazo",
+    ".about-feature h3": "Hacer que los activos digitales<br>formen parte de la vida diaria.",
+    ".about-feature p": "Avanzamos hacia una plataforma financiera digital global que facilite la tenencia, gestión y transferencia de activos mediante una infraestructura segura, estable y eficiente.",
+    ".business-section .section-heading-row .eyebrow": "<i></i> ÁREAS DE NEGOCIO",
+    ".business-section .section-heading-row h2": "Infraestructura para<br><em>cada capa de las finanzas digitales.</em>",
+    ".business-section .section-heading-row > p": "Desde el trading y la custodia de activos digitales hasta las transferencias on-chain y la liquidación internacional, nuestra hoja de ruta busca conectar los sistemas que hacen posible el movimiento del valor digital.",
+    ".business-card:nth-child(1) .card-top span": "01 / MERCADOS",
+    ".business-card:nth-child(1) h3": "Trading de derivados cripto",
+    ".business-card:nth-child(1) p": "Infraestructura blockchain y servicios relacionados para los mercados de derivados de criptoactivos.",
+    ".business-card:nth-child(1) a": "Explorar <span>↗</span>",
+    ".business-card:nth-child(2) .card-top span": "02 / GESTIÓN DE ACTIVOS",
+    ".business-card:nth-child(2) h3": "Gestión de activos digitales",
+    ".business-card:nth-child(2) p": "Herramientas para la gestión diaria de activos digitales y estrategias orientadas a preservar su valor.",
+    ".business-card:nth-child(2) a": "Explorar <span>↗</span>",
+    ".business-card:nth-child(3) .card-top span": "03 / ESTRATEGIA",
+    ".business-card:nth-child(3) h3": "Estrategias automatizadas de rendimiento",
+    ".business-card:nth-child(3) p": "Como parte de nuestra plataforma de gestión de activos digitales, ofrecemos soporte para estrategias basadas en reglas.",
+    ".business-card:nth-child(3) a": "Explorar <span>↗</span>",
+    ".business-card:nth-child(4) .card-top span": "04 / BLOCKCHAIN",
+    ".business-card:nth-child(4) h3": "Transferencias on-chain",
+    ".business-card:nth-child(4) p": "Transferencia de activos digitales mediante infraestructura basada en blockchain.",
+    ".business-card:nth-child(4) a": "Explorar <span>↗</span>",
+    ".business-card:nth-child(5) .card-top span": "05 / LIQUIDACIÓN",
+    ".business-card:nth-child(5) h3": "Liquidación transfronteriza",
+    ".business-card:nth-child(5) p": "Infraestructura diseñada para activos digitales que facilita transferencias y liquidaciones entre países.",
+    ".business-card:nth-child(5) a": "Explorar <span>↗</span>",
+    ".business-card:nth-child(6) .card-top span": "06 / ACCESO",
+    ".business-card:nth-child(6) h3": "Custodia y acceso móvil",
+    ".business-card:nth-child(6) p": "Gestión y acceso a activos digitales mediante sistemas de custodia seguros y productos móviles.",
+    ".business-card:nth-child(6) a": "Explorar <span>↗</span>",
+    ".crypto-copy .eyebrow": "<i></i> CAPACIDADES DE ACTIVOS DIGITALES",
+    ".crypto-copy h2": "Diseñada en torno a cómo las personas utilizan los activos digitales.",
+    ".crypto-copy p": "Nuestra plataforma se centra en la actividad cotidiana con activos: trading, gestión de posiciones, protección de activos y transferencia de valor entre redes.",
+    ".crypto-copy .btn": "Explorar los mercados de activos digitales <span>↗</span>",
+    ".crypto-feature:nth-child(1) h3": "Infraestructura de trading",
+    ".crypto-feature:nth-child(1) p": "Infraestructura para facilitar el acceso a los mercados de derivados cripto.",
+    ".crypto-feature:nth-child(2) h3": "Gestión de activos",
+    ".crypto-feature:nth-child(2) p": "Herramientas para consultar, gestionar y proteger posiciones en activos digitales.",
+    ".crypto-feature:nth-child(3) h3": "Movimiento on-chain",
+    ".crypto-feature:nth-child(3) p": "Capacidades de transferencia blockchain y liquidación transfronteriza.",
+    ".markets-heading .eyebrow": "<i></i> MERCADOS DE ACTIVOS DIGITALES",
+    ".markets-heading h2": "Comprender el mercado.<br><em>Ver las conexiones.</em>",
+    ".markets-heading > p": "Seguimos los mercados cripto, los derivados y una gama más amplia de indicadores. Los datos de mercado y las cotizaciones son proporcionados por TradingView y sus proveedores de datos.",
+    ".market-panel-head .micro-label": "Terminal de mercado",
+    ".market-panel-head h3": "Terminal de mercados cripto",
+    ".market-panel-head p": "Selecciona un activo digital para consultar su historial de precios y comparar tendencias del mercado.",
+    ".market-symbols > span": "Activos disponibles",
+    ".market-symbols small": "Selecciona un activo para actualizar el gráfico en esta misma página, sin abrir otro sitio. La disponibilidad de cotizaciones depende del exchange.",
+    ".fallback-top span:first-child": "BTC / USD · Gráfico de mercado",
+    ".fallback-top span:last-child": "DATOS DE TRADINGVIEW",
+    ".fallback-foot span:first-child": "Vista previa del gráfico · TradingView carga los precios en tiempo real",
+    ".derivatives-copy .micro-label": "Contexto de mercado",
+    ".derivatives-copy h3": "Derivados y<br>mercados globales",
+    ".derivatives-copy p": "Seguimos los derivados cripto, así como los índices bursátiles, el oro y los mercados de divisas. La disponibilidad de datos y los retrasos en las cotizaciones varían según el instrumento y el exchange.",
+    ".derivatives-copy .text-link": "Explorar mercados globales <span>↗</span>",
+    ".derivatives-cards a:nth-child(1) span": "01 / DERIVADOS CRIPTO",
+    ".derivatives-cards a:nth-child(1) strong": "Futuros perpetuos de Bitcoin",
+    ".derivatives-cards a:nth-child(2) span": "02 / ÍNDICES GLOBALES",
+    ".derivatives-cards a:nth-child(2) strong": "Índices bursátiles globales",
+    ".derivatives-cards a:nth-child(3) span": "03 / MERCADOS TRADICIONALES",
+    ".derivatives-cards a:nth-child(3) strong": "Oro y divisas",
+    ".news-section .section-heading-row .eyebrow": "<i></i> NOTICIAS DE ACTIVOS DIGITALES",
+    ".news-section .section-heading-row h2": "Comprender los movimientos del mercado y<br><em>conectar las tendencias del sector.</em>",
+    ".news-section .section-heading-row > p": "Seguimos la evolución de los mercados cripto, los derivados y la tecnología blockchain. Los titulares y reportes de mercado son proporcionados por TradingView.",
+    ".news-themes article:nth-child(1) span": "01 / TEMA DE MERCADO",
+    ".news-themes article:nth-child(1) h3": "Mercados de activos digitales",
+    ".news-themes article:nth-child(1) p": "Movimientos del mercado en el ecosistema de criptomonedas y activos digitales.",
+    ".news-themes article:nth-child(2) span": "02 / ESTRUCTURA DE MERCADO",
+    ".news-themes article:nth-child(2) h3": "Derivados",
+    ".news-themes article:nth-child(2) p": "Precios y tendencias de mercado de futuros cripto y contratos perpetuos.",
+    ".news-themes article:nth-child(3) span": "03 / TECNOLOGÍA",
+    ".news-themes article:nth-child(3) h3": "Infraestructura blockchain",
+    ".news-themes article:nth-child(3) p": "Avances tecnológicos detrás de la custodia, las transferencias y la liquidación.",
+    ".feed-heading .micro-label": "Inteligencia de mercado",
+    ".feed-heading h3": "Últimas noticias del mercado cripto",
+    ".feed-heading a": "Ver todo ↗",
+    ".placeholder-status": "<span class=\"live-dot\"></span> NOTICIAS DE MERCADO DE TRADINGVIEW",
+    ".placeholder-story:nth-child(1) span": "Noticias de mercado",
+    ".placeholder-story:nth-child(1) strong": "Mercados de activos digitales",
+    ".placeholder-story:nth-child(1) p": "Movimientos del mercado cripto y actualizaciones del ecosistema.",
+    ".placeholder-story:nth-child(2) span": "Derivados",
+    ".placeholder-story:nth-child(2) strong": "Futuros y contratos perpetuos",
+    ".placeholder-story:nth-child(2) p": "Estructura de mercado, formación de precios y actividad de trading de derivados.",
+    ".placeholder-story:nth-child(3) span": "Infraestructura",
+    ".placeholder-story:nth-child(3) strong": "Tecnología blockchain",
+    ".placeholder-story:nth-child(3) p": "Avances en custodia, transferencias y liquidación.",
+    ".placeholder-foot": "Los titulares más recientes aparecerán aquí cuando esté disponible el feed de noticias de TradingView.",
+    ".news-fallback": "Las últimas noticias sobre activos digitales aparecerán aquí cuando esté disponible el feed de TradingView.",
+    ".strategy-section .section-heading-row .eyebrow": "<i></i> ESTRATEGIA GLOBAL",
+    ".strategy-section .section-heading-row h2": "Perspectiva global.<br><em>Avance disciplinado.</em>",
+    ".strategy-section .section-heading-row > p": "Nuestro desarrollo se centra en las bases tecnológicas, las capacidades prácticas de gestión de activos y las necesidades reales de los mercados internacionales.",
+    ".strategy-card:nth-child(1) .micro-label": "Tecnología",
+    ".strategy-card:nth-child(1) h3": "Base de la plataforma",
+    ".strategy-card:nth-child(1) p": "Construimos una base tecnológica estable para servicios blockchain, incluida la infraestructura que respalda la custodia de activos y las transferencias on-chain.",
+    ".strategy-card:nth-child(2) .micro-label": "Desarrollo de productos",
+    ".strategy-card:nth-child(2) h3": "Gestión diaria de activos",
+    ".strategy-card:nth-child(2) p": "Desarrollamos productos móviles que ayudan a los usuarios a acceder a sus activos y utilizar estrategias automatizadas dentro de la plataforma.",
+    ".strategy-card:nth-child(3) .micro-label": "Expansión de mercado",
+    ".strategy-card:nth-child(3) h3": "Alcance internacional",
+    ".strategy-card:nth-child(3) p": "A medida que la plataforma se expanda a mercados internacionales, desarrollaremos gradualmente capacidades de liquidación transfronteriza.",
+    ".company-copy .eyebrow": "<i></i> INFORMACIÓN DE LA EMPRESA",
+    ".company-copy h2": "Una empresa centrada en<br><em>construir infraestructura a largo plazo.</em>",
+    ".company-copy > p": "ORANGELOS LLC es una sociedad de responsabilidad limitada registrada en California, centrada en infraestructura financiera digital, activos digitales y derivados.",
+    ".company-copy .btn": "Consultar el registro empresarial de California <span>↗</span>",
+    ".fact:nth-child(1) span": "Nombre legal de la entidad",
+    ".fact:nth-child(2) span": "Estado de constitución",
+    ".fact:nth-child(2) strong": "California, Estados Unidos",
+    ".fact:nth-child(3) span": "Número de registro ante la Secretaría de Estado",
+    ".fact:nth-child(4) span": "Fecha de constitución",
+    ".fact:nth-child(4) strong": "10 de junio de 2026",
+    ".fact:nth-child(5) span": "Enfoque empresarial",
+    ".fact:nth-child(5) strong": "Infraestructura financiera digital",
+    ".fact:nth-child(6) span": "Enfoque operativo",
+    ".fact:nth-child(6) strong": "Activos digitales y derivados",
+    ".fact:nth-child(7) span": "Tipo de entidad",
+    ".fact:nth-child(7) strong": "Sociedad de responsabilidad limitada",
+    ".fact:nth-child(8) span": "Oficina principal",
+    ".careers-inner .eyebrow": "<i></i> ÚNETE A ORANGELOS",
+    ".careers-inner h2": "Construyamos juntos la siguiente etapa.",
+    ".careers-inner p": "Estamos formando un equipo y una estructura de liderazgo para impulsar la próxima generación de infraestructura financiera digital.",
+    ".careers-inner .btn": "Consultas de empleo <span>↗</span>",
+    ".contact-section .section-heading-row .eyebrow": "<i></i> CONTACTA CON NUESTRO EQUIPO",
+    ".contact-section .section-heading-row h2": "Conecta con el equipo adecuado.<br><em>Iniciemos la conversación.</em>",
+    ".contact-section .section-heading-row > p": "Para consultas sobre negocios, alianzas, asuntos corporativos o empleo, ponte en contacto con el equipo correspondiente.",
+    ".contact-card:nth-child(1) > span": "01 / NEGOCIOS Y ALIANZAS",
+    ".contact-card:nth-child(1) h3": "Equipo directivo",
+    ".contact-card:nth-child(1) p": "Consultas sobre negocios, alianzas y asuntos corporativos.",
+    ".contact-card:nth-child(1) a": "Adeline@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(2) > span": "02 / TALENTO Y CULTURA",
+    ".contact-card:nth-child(2) h3": "Recursos Humanos",
+    ".contact-card:nth-child(2) p": "Consultas sobre contratación y oportunidades profesionales.",
+    ".contact-card:nth-child(2) a": "irinasokolova@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(3) > span": "03 / INICIAR UNA CONVERSACIÓN",
+    ".contact-card:nth-child(3) h3": "Asociarse con ORANGELOS",
+    ".contact-card:nth-child(3) p": "Contáctanos para conversar sobre oportunidades de desarrollo empresarial y alianzas estratégicas.",
+    ".contact-card:nth-child(3) a": "Contáctanos <b>↗</b>",
+    ".footer-nav a:nth-child(1)": "Acerca de",
+    ".footer-nav a:nth-child(2)": "Negocios",
+    ".footer-nav a:nth-child(3)": "Mercados",
+    ".footer-nav a:nth-child(4)": "Noticias",
+    ".footer-nav a:nth-child(5)": "Estrategia",
+    ".footer-nav a:nth-child(6)": "Empresa",
+    ".footer-nav a:nth-child(7)": "Contacto",
+    ".back-top": "Volver arriba ↑",
+    ".footer-bottom > div span": "Infraestructura financiera digital",
+    ".footer-bottom > p": "Los precios de los activos digitales pueden fluctuar. Los derivados apalancados pueden amplificar tanto las ganancias como las pérdidas. Los gráficos y las noticias se ofrecen únicamente con fines informativos generales. Los datos de mercado, las cotizaciones y la frecuencia de actualización dependen de la fuente de datos y del instrumento seleccionado.",
+    ".footer-bottom > small": "© ORANGELOS LLC. Todos los derechos reservados. Los datos de mercado y las noticias son proporcionados por TradingView.",
+    ".market-panel-head > a": "Abrir la vista completa del mercado ↗",
+    ".derivatives-cards a:nth-child(4) span": "04 / DIVISAS",
+    ".derivatives-cards a:nth-child(4) strong": "Mercados de divisas",
+    ".market-symbols .coin-chip:nth-of-type(1) em": "Bitcoin",
+    ".market-symbols .coin-chip:nth-of-type(2) em": "Ethereum",
+    ".market-symbols .coin-chip:nth-of-type(3) em": "Solana",
+    ".market-symbols .coin-chip:nth-of-type(4) em": "XRP",
+    ".market-symbols .coin-chip:nth-of-type(5) em": "BNB",
+    ".market-symbols .coin-chip:nth-of-type(6) em": "Cardano",
+    ".market-symbols .coin-chip:nth-of-type(7) em": "Dogecoin",
+    ".market-symbols .coin-chip:nth-of-type(8) em": "Chainlink"
+  }
+};
+
 
   const originals = new WeakMap();
-  function applyLanguage(lang, refreshWidgets){
-    const dictionary = lang === 'zh' ? zh : (localized[lang] || {});
+  const attributeOriginals = new WeakMap();
+  let widgetRefreshTimer = null;
+
+  const languageMeta = {
+    zh:{html:'zh-CN',code:'CN',aria:'当前语言：简体中文',menu:'选择网站语言',title:'ORANGELOS｜数字金融基础设施',description:'ORANGELOS LLC 专注于数字金融基础设施、数字资产及衍生品相关技术与业务发展。',ogTitle:'ORANGELOS｜数字金融基础设施',ogDescription:'面向数字资产市场的基础设施、资产管理与跨境结算。'},
+    en:{html:'en',code:'EN',aria:'Current language: English',menu:'Choose website language',title:'ORANGELOS | Digital Finance. Built for Global Markets.',description:'ORANGELOS LLC is focused on digital finance infrastructure, digital assets and derivatives.',ogTitle:'ORANGELOS | Digital Finance. Built for Global Markets.',ogDescription:'Infrastructure for digital asset markets, asset management and cross-border settlement.'},
+    ja:{html:'ja',code:'JP',aria:'現在の言語：日本語',menu:'ウェブサイトの言語を選択',title:'ORANGELOS｜デジタル金融インフラ',description:'ORANGELOS LLC は、デジタル金融インフラ、デジタル資産、デリバティブに関する技術と事業開発に取り組んでいます。',ogTitle:'ORANGELOS｜デジタル金融インフラ',ogDescription:'デジタル資産市場、資産管理、クロスボーダー決済を支えるインフラ。'},
+    ko:{html:'ko',code:'KR',aria:'현재 언어: 한국어',menu:'웹사이트 언어 선택',title:'ORANGELOS｜디지털 금융 인프라',description:'ORANGELOS LLC는 디지털 금융 인프라, 디지털 자산 및 파생상품 관련 기술과 사업 개발에 집중합니다.',ogTitle:'ORANGELOS｜디지털 금융 인프라',ogDescription:'디지털 자산 시장, 자산 관리 및 국가 간 결제를 위한 인프라.'},
+    es:{html:'es',code:'ES',aria:'Idioma actual: Español',menu:'Elegir idioma del sitio web',title:'ORANGELOS | Infraestructura financiera digital',description:'ORANGELOS LLC se centra en infraestructura financiera digital, activos digitales y derivados.',ogTitle:'ORANGELOS | Infraestructura financiera digital',ogDescription:'Infraestructura para mercados de activos digitales, gestión de activos y liquidación transfronteriza.'}
+  };
+
+  const uiLabels = {
+    en:{
+      nav:'Main navigation',openNav:'Open navigation',closeNav:'Close navigation',home:'ORANGELOS home',
+      marketSymbols:'Digital asset market symbols',tickerSymbols:'Market symbols',heroVisual:'Amber crystal and digital finance background',
+      businessExplore:['Explore crypto derivatives markets','Explore digital asset management','Explore automated yield strategies','Explore on-chain transfers','Explore cross-border settlement','Explore custody and mobile access'],
+      coinActions:[
+        ['Show Bitcoin in the embedded chart','Switch embedded chart to Bitcoin'],
+        ['Show Ethereum in the embedded chart','Switch embedded chart to Ethereum'],
+        ['Show Solana in the embedded chart','Switch embedded chart to Solana'],
+        ['Show XRP in the embedded chart','Switch embedded chart to XRP'],
+        ['Show BNB in the embedded chart','Switch embedded chart to BNB'],
+        ['Show Cardano in the embedded chart','Switch embedded chart to Cardano'],
+        ['Show Dogecoin in the embedded chart','Switch embedded chart to Dogecoin'],
+        ['Show Chainlink in the embedded chart','Switch embedded chart to Chainlink']
+      ]
+    },
+    zh:{
+      nav:'主导航',openNav:'打开导航菜单',closeNav:'关闭导航菜单',home:'ORANGELOS 首页',
+      marketSymbols:'数字资产市场符号',tickerSymbols:'市场行情符号',heroVisual:'琥珀晶体与数字金融背景',
+      businessExplore:['查看加密衍生品市场','查看数字资产管理','查看自动化收益策略','查看链上转账','查看跨境结算','查看托管与移动端访问'],
+      coinActions:[
+        ['在嵌入式图表中显示比特币','将嵌入式图表切换为比特币'],
+        ['在嵌入式图表中显示以太坊','将嵌入式图表切换为以太坊'],
+        ['在嵌入式图表中显示 Solana','将嵌入式图表切换为 Solana'],
+        ['在嵌入式图表中显示 XRP','将嵌入式图表切换为 XRP'],
+        ['在嵌入式图表中显示 BNB','将嵌入式图表切换为 BNB'],
+        ['在嵌入式图表中显示 Cardano','将嵌入式图表切换为 Cardano'],
+        ['在嵌入式图表中显示狗狗币','将嵌入式图表切换为狗狗币'],
+        ['在嵌入式图表中显示 Chainlink','将嵌入式图表切换为 Chainlink']
+      ]
+    },
+    ja:{
+      nav:'メインナビゲーション',openNav:'ナビゲーションを開く',closeNav:'ナビゲーションを閉じる',home:'ORANGELOS ホーム',
+      marketSymbols:'デジタル資産市場の銘柄',tickerSymbols:'マーケット銘柄',heroVisual:'アンバークリスタルとデジタル金融の背景',
+      businessExplore:['暗号資産デリバティブ市場を見る','デジタル資産管理を見る','自動運用戦略を見る','オンチェーン送金を見る','クロスボーダー決済を見る','カストディとモバイルアクセスを見る'],
+      coinActions:[
+        ['チャートにビットコインを表示','チャートをビットコインに切り替え'],
+        ['チャートにイーサリアムを表示','チャートをイーサリアムに切り替え'],
+        ['チャートにソラナを表示','チャートをソラナに切り替え'],
+        ['チャートにXRPを表示','チャートをXRPに切り替え'],
+        ['チャートにBNBを表示','チャートをBNBに切り替え'],
+        ['チャートにカルダノを表示','チャートをカルダノに切り替え'],
+        ['チャートにドージコインを表示','チャートをドージコインに切り替え'],
+        ['チャートにチェーンリンクを表示','チャートをチェーンリンクに切り替え']
+      ]
+    },
+    ko:{
+      nav:'주 메뉴',openNav:'탐색 메뉴 열기',closeNav:'탐색 메뉴 닫기',home:'ORANGELOS 홈',
+      marketSymbols:'디지털 자산 시장 종목',tickerSymbols:'시장 종목',heroVisual:'앰버 크리스털 및 디지털 금융 배경',
+      businessExplore:['암호화폐 파생상품 시장 보기','디지털 자산 관리 보기','자동화 수익 전략 보기','온체인 송금 보기','국가 간 결제 보기','수탁 및 모바일 액세스 보기'],
+      coinActions:[
+        ['차트에 비트코인 표시','차트를 비트코인으로 전환'],
+        ['차트에 이더리움 표시','차트를 이더리움으로 전환'],
+        ['차트에 솔라나 표시','차트를 솔라나로 전환'],
+        ['차트에 XRP 표시','차트를 XRP로 전환'],
+        ['차트에 BNB 표시','차트를 BNB로 전환'],
+        ['차트에 카르다노 표시','차트를 카르다노로 전환'],
+        ['차트에 도지코인 표시','차트를 도지코인으로 전환'],
+        ['차트에 체인링크 표시','차트를 체인링크로 전환']
+      ]
+    },
+    es:{
+      nav:'Navegación principal',openNav:'Abrir navegación',closeNav:'Cerrar navegación',home:'Inicio de ORANGELOS',
+      marketSymbols:'Símbolos del mercado de activos digitales',tickerSymbols:'Símbolos del mercado',heroVisual:'Fondo de cristal ámbar y finanzas digitales',
+      businessExplore:['Explorar mercados de derivados cripto','Explorar la gestión de activos digitales','Explorar estrategias automatizadas','Explorar transferencias on-chain','Explorar liquidación transfronteriza','Explorar custodia y acceso móvil'],
+      coinActions:[
+        ['Mostrar Bitcoin en el gráfico integrado','Cambiar el gráfico integrado a Bitcoin'],
+        ['Mostrar Ethereum en el gráfico integrado','Cambiar el gráfico integrado a Ethereum'],
+        ['Mostrar Solana en el gráfico integrado','Cambiar el gráfico integrado a Solana'],
+        ['Mostrar XRP en el gráfico integrado','Cambiar el gráfico integrado a XRP'],
+        ['Mostrar BNB en el gráfico integrado','Cambiar el gráfico integrado a BNB'],
+        ['Mostrar Cardano en el gráfico integrado','Cambiar el gráfico integrado a Cardano'],
+        ['Mostrar Dogecoin en el gráfico integrado','Cambiar el gráfico integrado a Dogecoin'],
+        ['Mostrar Chainlink en el gráfico integrado','Cambiar el gráfico integrado a Chainlink']
+      ]
+    }
+  };
+
+  function currentLanguageCode(){
+    const value=document.documentElement.lang||'en';
+    if(value.toLowerCase().startsWith('zh'))return 'zh';
+    if(value.toLowerCase().startsWith('ja'))return 'ja';
+    if(value.toLowerCase().startsWith('ko'))return 'ko';
+    if(value.toLowerCase().startsWith('es'))return 'es';
+    return 'en';
+  }
+  window.orangelosNavigationLabel=function(isOpen){
+    const ui=uiLabels[currentLanguageCode()]||uiLabels.en;
+    return isOpen?ui.closeNav:ui.openNav;
+  };
+  function setLocalizedAttribute(element,attribute,value,lang){
+    if(!element)return;
+    if(!attributeOriginals.has(element))attributeOriginals.set(element,{});
+    const stored=attributeOriginals.get(element);
+    if(!(attribute in stored))stored[attribute]=element.getAttribute(attribute);
+    const next=lang==='en'||typeof value!=='string'?stored[attribute]:value;
+    if(next===null)element.removeAttribute(attribute);
+    else element.setAttribute(attribute,next);
+  }
+  function scheduleWidgetRefresh(lang){
+    if(widgetRefreshTimer!==null)window.clearTimeout(widgetRefreshTimer);
+    widgetRefreshTimer=window.setTimeout(()=>{
+      widgetRefreshTimer=null;
+      try{rebuildWidgets(lang);}catch(error){console.warn('ORANGELOS widget refresh failed:',error);}
+    },320);
+  }
+  function applyLanguage(lang,refreshWidgets){
+    if(!['zh','en','ja','ko','es'].includes(lang))lang='en';
+    const dictionary=lang==='zh'?zh:(localized[lang]||{});
     Object.keys(zh).forEach(selector=>{
-      document.querySelectorAll(selector).forEach(el=>{
-        if(!originals.has(el)) originals.set(el,el.innerHTML);
-        el.innerHTML = lang === 'en' ? originals.get(el) : (dictionary[selector] ?? originals.get(el));
-      });
+      try{
+        document.querySelectorAll(selector).forEach(el=>{
+          if(!originals.has(el))originals.set(el,el.innerHTML);
+          const translated=lang==='en'?originals.get(el):dictionary[selector];
+          el.innerHTML=typeof translated==='string'?translated:originals.get(el);
+        });
+      }catch(error){
+        console.warn('ORANGELOS translation selector skipped:',selector,error);
+      }
     });
-    const languageMeta = {
-      zh:{html:'zh-CN',code:'CN',label:'简体中文',aria:'当前语言：简体中文',menu:'选择网站语言',title:'ORANGELOS｜数字金融基础设施'},
-      en:{html:'en',code:'EN',label:'English',aria:'Current language: English',menu:'Choose website language',title:'ORANGELOS | Digital Finance. Built for Global Markets.'},
-      ja:{html:'ja',code:'JP',label:'日本語',aria:'現在の言語：日本語',menu:'ウェブサイトの言語を選択',title:'ORANGELOS｜デジタル金融インフラ'},
-      ko:{html:'ko',code:'KR',label:'한국어',aria:'현재 언어: 한국어',menu:'웹사이트 언어 선택',title:'ORANGELOS｜디지털 금융 인프라'},
-      es:{html:'es',code:'ES',label:'Español',aria:'Idioma actual: Español',menu:'Elegir idioma del sitio web',title:'ORANGELOS | Infraestructura financiera digital'}
-    };
     const meta=languageMeta[lang]||languageMeta.en;
+    const ui=uiLabels[lang]||uiLabels.en;
     document.documentElement.lang=meta.html;
     document.title=meta.title;
+    const description=document.querySelector('meta[name="description"]');
+    const ogTitle=document.querySelector('meta[property="og:title"]');
+    const ogDescription=document.querySelector('meta[property="og:description"]');
+    if(description)description.setAttribute('content',meta.description);
+    if(ogTitle)ogTitle.setAttribute('content',meta.ogTitle);
+    if(ogDescription)ogDescription.setAttribute('content',meta.ogDescription);
     document.querySelectorAll('.language-option[data-language]').forEach(btn=>{
       const active=btn.dataset.language===lang;
       btn.classList.toggle('active',active);
@@ -1745,11 +2446,27 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     const code=document.querySelector('.language-code');
     const trigger=document.querySelector('.language-trigger');
     if(code)code.textContent=meta.code;
-    if(trigger)trigger.setAttribute('aria-label',meta.aria);
-    const languageMenu=document.querySelector('.language-menu');
-    if(languageMenu)languageMenu.setAttribute('aria-label',meta.menu);
+    setLocalizedAttribute(trigger,'aria-label',meta.aria,lang);
+    setLocalizedAttribute(document.querySelector('.language-menu'),'aria-label',meta.menu,lang);
+    setLocalizedAttribute(document.querySelector('.main-nav'),'aria-label',ui.nav,lang);
+    setLocalizedAttribute(document.querySelector('.brand'),'aria-label',ui.home,lang);
+    setLocalizedAttribute(document.querySelector('.ticker-band'),'aria-label',ui.marketSymbols,lang);
+    setLocalizedAttribute(document.querySelector('.ticker-static'),'aria-label',ui.tickerSymbols,lang);
+    setLocalizedAttribute(document.querySelector('.hero-visual'),'aria-label',ui.heroVisual,lang);
+    const menuToggle=document.querySelector('.menu-toggle');
+    setLocalizedAttribute(menuToggle,'aria-label',menuToggle?.getAttribute('aria-expanded')==='true'?ui.closeNav:ui.openNav,lang);
+    document.querySelectorAll('.business-card a').forEach((el,index)=>{
+      setLocalizedAttribute(el,'aria-label',ui.businessExplore[index],lang);
+    });
+    document.querySelectorAll('.market-symbols .coin-chip').forEach((el,index)=>{
+      const action=ui.coinActions[index];
+      if(action){
+        setLocalizedAttribute(el,'aria-label',action[0],lang);
+        setLocalizedAttribute(el,'title',action[1],lang);
+      }
+    });
     try{localStorage.setItem('orangelos-language',lang);}catch(e){}
-    if(refreshWidgets)rebuildWidgets(lang);
+    if(refreshWidgets)scheduleWidgetRefresh(lang);
   }
 
   let currentChartSymbol='BITSTAMP:BTCUSD';
@@ -1769,6 +2486,41 @@ body:before{z-index:80;inset:10px;pointer-events:none}
       backgroundColor:'#0A1A2B',gridColor:'rgba(255,255,255,0.055)',withdateranges:true,compareSymbols:[],studies:[],autosize:true,locale
     });
     box.appendChild(script);
+  }
+
+  let widgetFallbackTimer=null;
+  let widgetFallbackObserver=null;
+  function resetWidgetFallbacks(){
+    if(widgetFallbackTimer!==null)window.clearTimeout(widgetFallbackTimer);
+    if(widgetFallbackObserver){widgetFallbackObserver.disconnect();widgetFallbackObserver=null;}
+    const tickerWidget=document.querySelector('.ticker-widget');
+    const tickerFallback=document.querySelector('.ticker-static');
+    const newsWidget=document.querySelector('.news-widget .tradingview-widget-container__widget');
+    const newsPlaceholder=document.querySelector('.news-placeholder');
+    const newsFallback=document.querySelector('.news-fallback');
+    if(tickerFallback)tickerFallback.classList.remove('is-visible');
+    if(newsPlaceholder)newsPlaceholder.style.display='';
+    if(newsFallback)newsFallback.style.display='';
+    const sync=()=>{
+      if(tickerWidget&&tickerWidget.querySelector('iframe')){
+        if(tickerFallback)tickerFallback.classList.remove('is-visible');
+        if(widgetFallbackTimer!==null){window.clearTimeout(widgetFallbackTimer);widgetFallbackTimer=null;}
+      }
+      if(newsWidget&&newsWidget.querySelector('iframe')){
+        if(newsPlaceholder)newsPlaceholder.style.display='none';
+        if(newsFallback)newsFallback.style.display='none';
+      }
+    };
+    if('MutationObserver' in window){
+      widgetFallbackObserver=new MutationObserver(sync);
+      if(tickerWidget)widgetFallbackObserver.observe(tickerWidget,{childList:true,subtree:true});
+      if(newsWidget)widgetFallbackObserver.observe(newsWidget,{childList:true,subtree:true});
+    }
+    sync();
+    widgetFallbackTimer=window.setTimeout(()=>{
+      if(tickerFallback&&tickerWidget&&!tickerWidget.querySelector('iframe'))tickerFallback.classList.add('is-visible');
+      widgetFallbackTimer=null;
+    },7000);
   }
 
   function rebuildWidgets(lang){
@@ -1798,6 +2550,8 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     mountChartWidget(locale);
   }
 
+    resetWidgetFallbacks();
+  }
   const coinButtons=[...document.querySelectorAll('.market-symbols .coin-chip[data-symbol]')];
   coinButtons.forEach(button=>{
     button.addEventListener('click',()=>{
