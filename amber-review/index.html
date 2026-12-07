@@ -1158,10 +1158,9 @@ h1,h2,h3{margin:0}
   const newsTranslationPromises = new Map();
 
   function newsPlainText(value){
-    const holder=document.createElement('div');
-    holder.innerHTML=value || '';
-    holder.querySelectorAll('script,style,noscript').forEach(node=>node.remove());
-    return (holder.textContent || '').replace(/\s+/g,' ').trim();
+    const parsed=new DOMParser().parseFromString(value || '','text/html');
+    parsed.querySelectorAll('script,style,noscript').forEach(node=>node.remove());
+    return (parsed.body.textContent || '').replace(/\s+/g,' ').trim();
   }
   function newsElementText(parent,tagName){
     const node=parent.getElementsByTagName(tagName)[0];
@@ -1178,7 +1177,10 @@ h1,h2,h3{margin:0}
       const cached=JSON.parse(localStorage.getItem(NEWS_FEED_CACHE_KEY) || 'null');
       if(cached && Array.isArray(cached.articles) && cached.articles.length &&
          Number.isFinite(cached.savedAt) && Date.now()-cached.savedAt<NEWS_FEED_CACHE_MS){
-        return cached.articles;
+        const safeArticles=cached.articles.filter(article=>
+          article && typeof article.title==='string' && safeNewsUrl(article.link)
+        );
+        if(safeArticles.length) return safeArticles.slice(0,NEWS_MAX_ITEMS);
       }
     }catch(e){}
     return null;
@@ -1337,6 +1339,8 @@ h1,h2,h3{margin:0}
     if(!list) return;
     const fragment=document.createDocumentFragment();
     articles.forEach(article=>{
+      const articleLink=safeNewsUrl(article.link);
+      if(!articleLink) return;
       const row=document.createElement('article');
       row.className='news-item';
       row.setAttribute('role','listitem');
@@ -1354,7 +1358,7 @@ h1,h2,h3{margin:0}
       }
       const title=document.createElement('a');
       title.className='news-item-title';
-      title.href=article.link;
+      title.href=articleLink;
       title.target='_blank';
       title.rel='noopener noreferrer';
       title.textContent=article.title;
@@ -1369,6 +1373,7 @@ h1,h2,h3{margin:0}
       fragment.appendChild(row);
     });
     list.replaceChildren(fragment);
+    return list.childElementCount;
   }
   async function loadNews(lang){
     const host=document.getElementById('orangelosNewsFeed');
@@ -1389,7 +1394,8 @@ h1,h2,h3{margin:0}
       if(version!==newsRenderVersion) return;
       const result=await translateNewsArticles(articles,lang);
       if(version!==newsRenderVersion) return;
-      renderNewsItems(result.articles,lang);
+      const renderedCount=renderNewsItems(result.articles,lang);
+      if(!renderedCount) throw new Error('No safe news links are available.');
       list.hidden=false;
       placeholder.hidden=true;
       fallback.textContent=result.partial
