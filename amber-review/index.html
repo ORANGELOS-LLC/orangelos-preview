@@ -707,7 +707,19 @@ body{background:var(--bg);color:var(--text)}
     container.innerHTML = '';
     if(loading) loading.style.display = 'none';
     const locale = tvLocale[lang || activeMarketLocale] || 'en';
-    new window.TradingView.widget({
+
+    // Keep the requested green-up / red-down palette even when TradingView
+    // restores previously saved chart preferences from this browser.
+    const candleColorOverrides = {
+      'mainSeriesProperties.candleStyle.upColor':'#22C55E',
+      'mainSeriesProperties.candleStyle.downColor':'#EF4444',
+      'mainSeriesProperties.candleStyle.borderUpColor':'#22C55E',
+      'mainSeriesProperties.candleStyle.borderDownColor':'#EF4444',
+      'mainSeriesProperties.candleStyle.wickUpColor':'#22C55E',
+      'mainSeriesProperties.candleStyle.wickDownColor':'#EF4444'
+    };
+
+    const chartWidget = new window.TradingView.widget({
       autosize:true,
       symbol:currentMarketSymbol,
       interval:'D',
@@ -729,20 +741,25 @@ body{background:var(--bg);color:var(--text)}
       gridColor:'rgba(217,161,63,0.10)',
       toolbar_bg:'#0c0704',
       container_id:'orangelosTradingChart',
+      settings_overrides:candleColorOverrides,
       overrides:{
         'paneProperties.background':'#110905',
         'paneProperties.backgroundType':'solid',
         'paneProperties.vertGridProperties.color':'rgba(217,161,63,0.10)',
         'paneProperties.horzGridProperties.color':'rgba(217,161,63,0.10)',
         'scalesProperties.textColor':'#d8c6ad',
-        'mainSeriesProperties.candleStyle.upColor':'#26A69A',
-        'mainSeriesProperties.candleStyle.downColor':'#EF5350',
-        'mainSeriesProperties.candleStyle.borderUpColor':'#26A69A',
-        'mainSeriesProperties.candleStyle.borderDownColor':'#EF5350',
-        'mainSeriesProperties.candleStyle.wickUpColor':'#26A69A',
-        'mainSeriesProperties.candleStyle.wickDownColor':'#EF5350'
+        ...candleColorOverrides
       }
     });
+
+    // applyOverrides has higher precedence than saved/local browser settings.
+    if(chartWidget && typeof chartWidget.onChartReady === 'function'){
+      chartWidget.onChartReady(function(){
+        if(typeof chartWidget.applyOverrides === 'function'){
+          chartWidget.applyOverrides(candleColorOverrides);
+        }
+      });
+    }
   }
   function loadTradingView(lang){
     activeMarketLocale = lang || document.documentElement.lang || 'en';
