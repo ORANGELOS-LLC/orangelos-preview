@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 72" role="img" aria-labelledby="title desc">
+  <title id="title">ORANGELOS</title>
+  <desc id="desc">ORANGELOS geometric mark and wordmark. Trade, Clear, Connect.</desc>
+  <g transform="translate(3 4)">
+    <path d="M31 4 55 18V42L31 56 7 42V18L31 4Z"
+          fill="none" stroke="#F28A24" stroke-width="7.2" stroke-linejoin="miter"/>
+    <path d="M25 23V44L45 32M25 23 36 17"
+          fill="none" stroke="#F5F3ED" stroke-width="7.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="1.15">
+    <text x="79" y="39" font-size="28" fill="#F5F3ED">ORANGE<tspan fill="#F28A24">LOS</tspan></text>
+  </g>
+  <text x="81" y="56.5" font-family="Arial, Helvetica, sans-serif" font-size="7.8" font-weight="600" letter-spacing="2.45" fill="#B7C0CB">TRADE <tspan fill="#F28A24">•</tspan> CLEAR <tspan fill="#F28A24">•</tspan> CONNECT</text>
+</svg>
