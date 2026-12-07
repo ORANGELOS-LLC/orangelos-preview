@@ -389,6 +389,252 @@ body{background:var(--bg);color:var(--text)}
   .market-card strong{font-size:25px}
 }
 
+
+/* ORANGELOS — spacing, alignment and brand-size refinement */
+.header-inner{
+  min-height:106px;
+  gap:24px;
+}
+.brand img{
+  width:194px;
+  max-height:none;
+}
+.footer-top{
+  min-height:136px;
+  padding:22px 0;
+  gap:28px;
+}
+.footer-brand img{
+  width:188px;
+  max-height:none;
+}
+
+/* Establish a more consistent vertical rhythm across the page. */
+.section{
+  padding-block:clamp(112px,8vw,136px);
+}
+.section-head{
+  gap:clamp(34px,4vw,56px);
+  margin-bottom:clamp(46px,4.2vw,60px);
+}
+.business-grid,.strategy-grid,.contact-grid{
+  gap:18px;
+}
+.business-card,.strategy-card,.contact-card{
+  padding:32px;
+}
+.business-grid{
+  align-items:stretch;
+  grid-auto-rows:1fr;
+}
+.business-card{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:184px;
+}
+.business-card p{
+  margin-top:16px;
+}
+.strategy-card{
+  min-height:276px;
+}
+.contact-card{
+  min-height:270px;
+}
+.contact-link{
+  margin-top:28px;
+}
+
+/* Align the market overview to a clear top edge and keep its cards consistent. */
+#business{
+  padding-bottom:clamp(82px,6vw,98px);
+}
+.markets-section{
+  padding-top:clamp(82px,6vw,98px);
+}
+.markets-section .market-wrap{
+  align-items:start;
+}
+.market-cards{
+  align-self:start;
+  grid-auto-rows:minmax(164px,1fr);
+  gap:16px;
+}
+.market-card{
+  min-height:174px;
+  padding:24px;
+  gap:24px;
+}
+
+/* Give the terminal and the following strategy section more breathing room. */
+.market-terminal{
+  margin-top:clamp(58px,4.2vw,74px);
+  margin-bottom:clamp(54px,4.5vw,70px);
+}
+.market-terminal-head{
+  padding:34px 36px 28px;
+}
+
+/* Correct the company profile container: it must be a real grid for its gap
+   and responsive column rules to take effect. */
+.company-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  align-items:start;
+  gap:clamp(38px,4.2vw,58px);
+}
+.company-section h2{
+  margin-bottom:22px;
+}
+.company-section .lead-dark{
+  max-width:600px;
+  line-height:1.9;
+}
+.registry-btn{
+  margin-top:30px;
+  min-height:56px;
+  padding-inline:24px;
+}
+.company-facts{
+  gap:16px;
+}
+.fact{
+  min-height:148px;
+  padding:23px 20px;
+}
+.fact>strong{
+  margin-top:14px;
+}
+
+/* Keep the larger wordmark and more generous spacing balanced on tablets. */
+@media(max-width:1100px){
+  .header-inner{
+    min-height:98px;
+  }
+  .brand img{
+    width:174px;
+  }
+  .footer-top{
+    min-height:128px;
+    gap:20px;
+  }
+  .footer-brand img{
+    width:172px;
+  }
+  .footer-nav{
+    gap:14px;
+  }
+  .company-layout{
+    grid-template-columns:1fr;
+    gap:42px;
+  }
+  .company-facts{
+    margin-top:0;
+  }
+  .market-cards{
+    margin-top:28px;
+  }
+  .market-terminal{
+    margin-top:48px;
+    margin-bottom:54px;
+  }
+  .business-card,.strategy-card,.contact-card{
+    padding:28px;
+  }
+}
+
+/* Mobile: retain the same hierarchy without crowding the header or cards. */
+@media(max-width:760px){
+  .header-inner{
+    min-height:88px;
+    gap:12px;
+  }
+  .brand img{
+    width:164px;
+  }
+  .main-nav{
+    top:88px;
+  }
+  .footer-top{
+    min-height:0;
+    padding:22px 0 20px;
+    gap:18px 14px;
+  }
+  .footer-brand img{
+    width:162px;
+  }
+  .section{
+    padding-block:84px;
+  }
+  .section-head{
+    margin-bottom:36px;
+    gap:22px;
+  }
+  #business{
+    padding-bottom:52px;
+  }
+  .markets-section{
+    padding-top:50px;
+  }
+  .business-grid,.strategy-grid,.contact-grid{
+    gap:14px;
+  }
+  .business-card,.strategy-card,.contact-card{
+    padding:24px 22px;
+  }
+  .business-card{
+    min-height:0;
+  }
+  .strategy-card,.contact-card{
+    min-height:0;
+  }
+  .contact-link{
+    margin-top:22px;
+  }
+  .markets-section .market-wrap{
+    align-items:start;
+  }
+  .market-cards{
+    margin-top:24px;
+    gap:12px;
+    grid-auto-rows:minmax(136px,1fr);
+  }
+  .market-card{
+    min-height:136px;
+    padding:19px;
+    gap:17px;
+  }
+  .market-terminal{
+    margin-top:38px;
+    margin-bottom:34px;
+  }
+  .market-terminal-head{
+    padding:22px 18px 18px;
+  }
+  .company-layout{
+    gap:34px;
+  }
+  .company-section h2{
+    margin-bottom:18px;
+  }
+  .registry-btn{
+    margin-top:26px;
+    min-height:54px;
+  }
+  .company-facts{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .fact{
+    min-height:0;
+    padding:20px 18px;
+  }
+  .fact>strong{
+    margin-top:12px;
+  }
+}
+
 </style>
 </head>
 <body>
