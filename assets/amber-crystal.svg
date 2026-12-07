@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#050403"/><stop offset=".5" stop-color="#130b06"/><stop offset="1" stop-color="#080604"/></linearGradient>
+  <radialGradient id="sun" cx="0" cy="0" r="1" gradientTransform="matrix(610 0 0 480 1360 585)" gradientUnits="userSpaceOnUse"><stop stop-color="#F9B34D" stop-opacity=".95"/><stop offset=".22" stop-color="#C36A1A" stop-opacity=".42"/><stop offset=".72" stop-color="#4D210B" stop-opacity=".1"/><stop offset="1" stop-color="#130904" stop-opacity="0"/></radialGradient>
+  <radialGradient id="leftShade" cx="0" cy="0" r="1" gradientTransform="matrix(900 0 0 720 130 420)" gradientUnits="userSpaceOnUse"><stop stop-color="#030303" stop-opacity=".98"/><stop offset=".65" stop-color="#050403" stop-opacity=".72"/><stop offset="1" stop-color="#050403" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mountain" x1="0" y1="520" x2="0" y2="790" gradientUnits="userSpaceOnUse"><stop stop-color="#27160C"/><stop offset="1" stop-color="#090705"/></linearGradient>
+  <linearGradient id="water" x1="960" y1="710" x2="960" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#2C160A" stop-opacity=".8"/><stop offset=".38" stop-color="#120B07" stop-opacity=".95"/><stop offset="1" stop-color="#050403"/></linearGradient>
+  <linearGradient id="crystalMain" x1="1080" y1="250" x2="1510" y2="820" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF0C7"/><stop offset=".22" stop-color="#F8B74D"/><stop offset=".48" stop-color="#9A4A12"/><stop offset=".73" stop-color="#2B1A10"/><stop offset="1" stop-color="#0B0806"/></linearGradient>
+  <linearGradient id="crystalLight" x1="1260" y1="90" x2="1450" y2="610" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF8E7"/><stop offset=".28" stop-color="#FFD47D"/><stop offset=".62" stop-color="#E58A1D"/><stop offset="1" stop-color="#71340D"/></linearGradient>
+  <linearGradient id="crystalDark" x1="1000" y1="400" x2="1320" y2="830" gradientUnits="userSpaceOnUse"><stop stop-color="#87603A"/><stop offset=".42" stop-color="#38271A"/><stop offset="1" stop-color="#080706"/></linearGradient>
+  <linearGradient id="edge" x1="1280" y1="100" x2="1510" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF4D7"/><stop offset=".45" stop-color="#FFC05A"/><stop offset="1" stop-color="#7C3C10" stop-opacity=".1"/></linearGradient>
+  <radialGradient id="crystalGlow" cx="0" cy="0" r="1" gradientTransform="matrix(240 0 0 370 1360 425)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC15C" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A19" stop-opacity="0"/></radialGradient>
+  <linearGradient id="reflection" x1="1300" y1="780" x2="1300" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#F6A63E" stop-opacity=".42"/><stop offset=".35" stop-color="#B35D1C" stop-opacity=".2"/><stop offset="1" stop-color="#120905" stop-opacity="0"/></linearGradient>
+  <filter id="blurGlow" x="720" y="0" width="1150" height="1030" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="46"/></filter>
+  <filter id="soft" x="800" y="0" width="950" height="1020" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+  <clipPath id="waterClip"><rect x="0" y="710" width="1920" height="370"/></clipPath>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<rect width="1920" height="1080" fill="url(#sun)"/>
+<ellipse cx="1360" cy="540" rx="440" ry="390" fill="#E68A28" opacity=".22" filter="url(#blurGlow)"/>
+<ellipse cx="1360" cy="570" rx="310" ry="315" stroke="#E8A13F" stroke-width="2" opacity=".46"/>
+<ellipse cx="1360" cy="570" rx="325" ry="330" stroke="#FFD48A" stroke-width="1" opacity=".13"/>
+<path d="M0 680 130 626 245 656 360 602 505 658 640 608 770 657 890 606 1015 646 1130 595 1240 648 1370 590 1495 646 1620 588 1740 633 1850 596 1920 624V790H0V680Z" fill="url(#mountain)" opacity=".96"/>
+<path d="M0 704 155 665 275 690 410 647 545 692 690 654 830 694 970 649 1110 691 1260 641 1405 688 1545 640 1690 678 1825 640 1920 662" stroke="#A15E29" stroke-opacity=".24" stroke-width="2"/>
+<g opacity=".85">
+  <path d="M970 780 1025 570 1150 390 1265 180 1350 95 1435 145 1500 330 1555 580 1510 780 1320 835 1100 820Z" fill="url(#crystalMain)"/>
+  <path d="M970 780 1025 570 1150 390 1325 515 1205 770 1100 820Z" fill="url(#crystalDark)"/>
+  <path d="M1025 570 1150 390 1265 180 1325 515 1205 770 970 780Z" fill="#4C3421" opacity=".74"/>
+  <path d="M1150 390 1265 180 1350 95 1325 515Z" fill="url(#crystalLight)"/>
+  <path d="M1265 180 1350 95 1435 145 1415 430 1325 515Z" fill="#FFE4A8" opacity=".7"/>
+  <path d="M1350 95 1435 145 1500 330 1415 430 1380 300Z" fill="url(#crystalLight)"/>
+  <path d="M1415 430 1500 330 1555 580 1510 780 1320 835 1325 515Z" fill="url(#crystalMain)"/>
+  <path d="M1325 515 1415 430 1510 780 1320 835 1205 770Z" fill="#1C120C" opacity=".72"/>
+  <path d="M1265 180 1325 515 1150 390Z" fill="#FFF0CF" opacity=".42"/>
+  <path d="M1350 95 1380 300 1325 515 1265 180Z" fill="#FFF9E9" opacity=".52"/>
+  <path d="M1435 145 1415 430 1380 300Z" fill="#FFF0D0" opacity=".52"/>
+  <path d="M1415 430 1500 330 1472 560 1325 515Z" fill="#FFB33D" opacity=".44"/>
+  <path d="M1150 390 1325 515 1205 770 1090 736Z" fill="#090806" opacity=".56"/>
+  <path d="M1025 570 1150 390 1090 736 970 780Z" fill="#9C744C" opacity=".38"/>
+  <path d="M1205 770 1325 515 1320 835Z" fill="#F4A33A" opacity=".28"/>
+  <path d="M1265 180 1350 95 1435 145" stroke="#FFF5DE" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+  <path d="M1265 180 1150 390 1025 570 970 780" stroke="url(#edge)" stroke-width="5" opacity=".65"/>
+  <path d="M1435 145 1500 330 1555 580 1510 780" stroke="url(#edge)" stroke-width="5" opacity=".75"/>
+  <path d="M1150 390 1325 515 1415 430 1500 330" stroke="#FFE2A5" stroke-width="2" opacity=".32"/>
+  <path d="M1325 515 1205 770 1100 820" stroke="#FFC15B" stroke-width="3" opacity=".32"/>
+  <ellipse cx="1360" cy="430" rx="190" ry="280" fill="url(#crystalGlow)" opacity=".7" filter="url(#soft)"/>
+</g>
+<g clip-path="url(#waterClip)">
+  <rect y="710" width="1920" height="370" fill="url(#water)"/>
+  <g opacity=".28" transform="translate(0 1520) scale(1 -1)">
+    <path d="M970 780 1025 570 1150 390 1265 180 1350 95 1435 145 1500 330 1555 580 1510 780 1320 835 1100 820Z" fill="url(#reflection)"/>
+  </g>
+  <path d="M960 770 1100 790 1250 780 1390 795 1560 778 1700 790" stroke="#F9B95B" stroke-width="4" opacity=".26" filter="url(#soft)"/>
+  <path d="M0 746Q220 732 430 750T850 750T1270 748T1700 751T2100 744" stroke="#E8A04A" stroke-width="3" opacity=".3"/>
+  <path d="M0 786Q250 772 480 790T940 788T1400 792T1900 785" stroke="#D28A39" stroke-width="2" opacity=".25"/>
+  <path d="M0 832Q260 816 520 835T1040 834T1560 837T2080 828" stroke="#F7C77D" stroke-width="2" opacity=".15"/>
+  <path d="M0 884Q260 868 520 888T1040 885T1560 890T2080 880" stroke="#B96D2A" stroke-width="2" opacity=".18"/>
+  <path d="M0 944Q280 930 560 948T1120 946T1680 949T2240 940" stroke="#D28A39" stroke-width="2" opacity=".13"/>
+  <path d="M0 1008Q320 994 640 1010T1280 1008T1920 1005" stroke="#F7C77D" stroke-width="2" opacity=".1"/>
+  <path d="M1170 770Q1290 758 1405 774T1630 772" stroke="#FFD28A" stroke-width="7" opacity=".3" filter="url(#soft)"/>
+</g>
+<rect width="1920" height="1080" fill="url(#leftShade)"/>
+<path d="M0 0H1920V1080H0Z" stroke="#C98A3C" stroke-opacity=".12" stroke-width="2"/>
+</svg>
