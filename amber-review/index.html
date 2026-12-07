@@ -367,6 +367,48 @@ body{background:var(--bg);color:var(--text)}
   .market-terminal-foot{font-size:10px}
 }
 
+
+/* Global markets chart — adapted to the existing ORANGELOS amber palette. */
+.markets-section .market-section-head{align-items:flex-end;margin-bottom:30px}
+.markets-section .market-section-head>div{min-width:0}
+.market-terminal-global{width:100%;margin:0 auto;border-radius:14px;border-color:rgba(217,161,63,.34);background:linear-gradient(155deg,#120b07 0%,#0b0604 100%);box-shadow:0 28px 78px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.025)}
+.market-terminal-head-global{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);align-items:end;gap:28px;padding:22px 26px;background:linear-gradient(100deg,rgba(217,161,63,.08),rgba(12,7,4,.98) 52%);border-bottom:1px solid rgba(217,161,63,.16)}
+.market-chart-title-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.market-chart-pair{display:flex;align-items:center;gap:12px;min-width:0}
+.market-pair-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;overflow:hidden;border:1px solid rgba(217,161,63,.42);border-radius:50%;background:rgba(217,161,63,.10);color:#f0c573;font-size:13px;font-weight:800;line-height:1}
+.market-pair-icon img{display:block;width:100%;height:100%;padding:3px;object-fit:contain}
+#marketPairTitle{display:block;min-width:0;margin:0;color:#f7efe3;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(24px,2.35vw,34px);font-weight:600;line-height:1.1;letter-spacing:-.015em}
+.market-chart-title-wrap>a{display:inline-flex;align-items:center;min-height:24px;color:#f0c573;font-size:12px;font-weight:700;text-decoration:none}
+.market-chart-title-wrap>a:hover{color:#f7d58f;text-decoration:underline}
+.market-select-wrap{display:flex;flex-direction:column;gap:7px;min-width:0;color:rgba(247,239,227,.84);font-size:12px}
+.market-select-wrap>span{color:#f0c573;font-size:12px;font-weight:800;letter-spacing:.03em}
+#marketSelect{width:100%;min-height:48px;padding:0 40px 0 14px;border:1px solid rgba(217,161,63,.62);border-radius:8px;background:#0c0704;color:#f7efe3;font-family:inherit;font-size:14px;font-weight:600;outline:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+#marketSelect:focus-visible{outline:2px solid #f0c573;outline-offset:2px}
+#marketSelect option,#marketSelect optgroup{background:#0c0704;color:#f7efe3}
+.market-chart-wrap-global{position:relative;min-width:0;min-height:540px;background:#0c0704}
+#orangelosTradingChart{width:100%;height:540px;min-width:0}
+.market-chart-wrap-global .market-chart-loading{z-index:2}
+.market-terminal-global .market-terminal-foot{align-items:center;padding:14px 20px;background:#0c0704;border-top:1px solid rgba(217,161,63,.15);color:rgba(247,239,227,.66);font-size:11px}
+.market-terminal-global .market-terminal-foot a{color:#f0c573}
+@media(max-width:760px){
+  .markets-section .market-section-head{display:block;margin-bottom:24px}
+  .markets-section .market-section-head>p{margin-top:18px;text-align:left}
+  .market-terminal-head-global{grid-template-columns:1fr;align-items:stretch;gap:16px;padding:20px 16px}
+  .market-chart-pair{gap:10px}
+  #marketPairTitle{font-size:clamp(22px,6vw,29px)}
+  .market-select-wrap{width:100%}
+  .market-chart-wrap-global{min-height:430px}
+  #orangelosTradingChart{height:430px}
+  .market-terminal-global .market-terminal-foot{display:block;padding:12px 14px}
+  .market-terminal-global .market-terminal-foot>span:last-child{display:block;margin-top:6px;white-space:normal}
+}
+@media(max-width:420px){
+  .market-terminal-head-global{padding:18px 13px}
+  .market-pair-icon{flex-basis:29px;width:29px;height:29px}
+  #marketPairTitle{font-size:21px}
+  #marketSelect{min-height:46px;font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -465,55 +507,46 @@ body{background:var(--bg);color:var(--text)}
     </section>
 
     <section class="section markets-section" id="markets">
-      <div class="container split two-col market-wrap">
-        <div>
-          <div class="eyebrow" data-i18n="markets.eyebrow">MARKET BACKDROP</div>
-          <h2 data-i18n-html="markets.title">Derivatives &amp;<br><span>global markets</span></h2>
-          <p class="lead-dark" data-i18n="markets.text">Explore digital asset derivatives alongside global equity indices, commodities and foreign exchange in one market view.</p>
-          <a class="text-link light" href="#market-terminal" data-i18n="markets.link">Explore global markets</a>
+      <div class="container">
+        <div class="section-head market-section-head">
+          <div>
+            <div class="eyebrow" data-i18n="markets.eyebrow">MARKET CONTEXT</div>
+            <h2 data-i18n-html="markets.title">Derivatives &amp;<br><span>Global Markets</span></h2>
+          </div>
+          <p class="lead-dark" data-i18n="markets.text">Follow crypto derivatives alongside equity indices, gold and foreign exchange.</p>
         </div>
-        <div class="market-cards">
-          <article class="market-card"><span data-i18n="markets.card1.kicker">01 / CRYPTO DERIVATIVES</span><strong data-i18n="markets.card1.title">Bitcoin perpetual futures</strong></article>
-          <article class="market-card"><span data-i18n="markets.card2.kicker">02 / EQUITY INDICES</span><strong data-i18n="markets.card2.title">Global equity benchmarks</strong></article>
-          <article class="market-card"><span data-i18n="markets.card3.kicker">03 / COMMODITIES</span><strong data-i18n="markets.card3.title">Gold & foreign exchange</strong></article>
-          <article class="market-card"><span data-i18n="markets.card4.kicker">04 / FOREIGN EXCHANGE</span><strong data-i18n="markets.card4.title">Currency markets</strong></article>
-        </div>
-      </div>
 
-        <div class="container market-terminal-container">
-        <div class="market-terminal" id="market-terminal" aria-label="Cryptocurrency market terminal">
-          <div class="market-terminal-head">
-            <div>
-              <div class="eyebrow" data-i18n="terminal.eyebrow">DIGITAL ASSET MARKETS</div>
-              <h3 data-i18n="terminal.title">Cryptocurrency Market Terminal</h3>
+        <div class="market-terminal market-terminal-global" id="market-terminal" aria-label="Derivatives and global markets chart">
+          <div class="market-terminal-head market-terminal-head-global">
+            <div class="market-chart-title-wrap">
+              <div class="market-chart-pair">
+                <span class="market-pair-icon" id="marketPairIcon" aria-hidden="true"><img src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt=""></span>
+                <strong id="marketPairTitle" aria-live="polite">Bitcoin perpetual futures</strong>
+              </div>
+              <a id="marketOpenTradingView" href="https://www.tradingview.com/chart/?symbol=BINANCE%3ABTCUSDT.P" target="_blank" rel="noopener noreferrer" data-i18n="terminal.open">Open on TradingView</a>
             </div>
-            <p data-i18n="terminal.description">Select a digital asset to view its live price chart, compare market trends and explore historical price action.</p>
+            <label class="market-select-wrap" for="marketSelect">
+              <span data-i18n="terminal.choose">Choose a market</span>
+              <select id="marketSelect" aria-label="Choose a market">
+                <optgroup label="Crypto derivatives" data-i18n-label="terminal.cryptoGroup">
+                  <option value="btc" data-i18n="market.option.btc">₿ Bitcoin perpetual futures</option>
+                  <option value="eth" data-i18n="market.option.eth">Ξ Ethereum perpetual futures</option>
+                </optgroup>
+                <optgroup label="Global markets" data-i18n-label="terminal.globalGroup">
+                  <option value="gold" data-i18n="market.option.gold">Au Gold / USD</option>
+                  <option value="eurusd" data-i18n="market.option.eurusd">€ Euro / USD</option>
+                  <option value="nasdaq" data-i18n="market.option.nasdaq">NQ Nasdaq 100 CFD</option>
+                  <option value="sp500" data-i18n="market.option.sp500">S&P 500 CFD</option>
+                </optgroup>
+              </select>
+            </label>
           </div>
-          <div class="market-chart-bar">
-            <div class="market-chart-pair">
-              <img id="marketPairIcon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="24" height="24">
-              <strong id="marketPairTitle" aria-live="polite">Bitcoin / USD</strong>
-            </div>
-            <a id="marketOpenTradingView" href="https://www.tradingview.com/chart/?symbol=COINBASE%3ABTCUSD" target="_blank" rel="noopener noreferrer" data-i18n="terminal.open">Open on TradingView</a>
-          </div>
-          <div class="market-terminal-body">
-            <div class="market-assets" role="group" aria-label="Select cryptocurrency">
-              <button class="market-asset" type="button" data-symbol="COINBASE:BTCUSD" data-code="BTC" data-pair="Bitcoin / USD" aria-label="Select Bitcoin" aria-pressed="true"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>BTC</strong><span>Bitcoin</span></span></button>
-              <button class="market-asset" type="button" data-symbol="COINBASE:ETHUSD" data-code="ETH" data-pair="Ethereum / USD" aria-label="Select Ethereum" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>ETH</strong><span>Ethereum</span></span></button>
-              <button class="market-asset" type="button" data-symbol="COINBASE:SOLUSD" data-code="SOL" data-pair="Solana / USD" aria-label="Select Solana" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>SOL</strong><span>Solana</span></span></button>
-              <button class="market-asset" type="button" data-symbol="BITSTAMP:XRPUSD" data-code="XRP" data-pair="XRP / USD" aria-label="Select XRP" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>XRP</strong><span>XRP</span></span></button>
-              <button class="market-asset" type="button" data-symbol="BINANCE:BNBUSDT" data-code="BNB" data-pair="BNB / USDT" aria-label="Select BNB" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>BNB</strong><span>BNB</span></span></button>
-              <button class="market-asset" type="button" data-symbol="COINBASE:ADAUSD" data-code="ADA" data-pair="Cardano / USD" aria-label="Select Cardano" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCADA.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>ADA</strong><span>Cardano</span></span></button>
-              <button class="market-asset" type="button" data-symbol="BINANCE:DOGEUSDT" data-code="DOGE" data-pair="Dogecoin / USDT" aria-label="Select Dogecoin" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCDOGE.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>DOGE</strong><span>Dogecoin</span></span></button>
-              <button class="market-asset" type="button" data-symbol="BINANCE:LINKUSDT" data-code="LINK" data-pair="Chainlink / USDT" aria-label="Select Chainlink" aria-pressed="false"><img class="market-asset-icon" src="https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg" alt="" aria-hidden="true" width="26" height="26" loading="lazy"><span class="market-asset-copy"><strong>LINK</strong><span>Chainlink</span></span></button>
-            </div>
-            <div class="market-chart-wrap">
-              <div id="orangelosTradingChart" aria-label="Interactive TradingView price chart"></div>
-              <div class="market-chart-loading" id="marketChartLoading">Loading live market chart…</div>
-            </div>
+          <div class="market-chart-wrap market-chart-wrap-global">
+            <div id="orangelosTradingChart" aria-label="Interactive TradingView global market chart"></div>
+            <div class="market-chart-loading" id="marketChartLoading" data-i18n="terminal.loading">Loading live market chart…</div>
           </div>
           <div class="market-terminal-foot">
-            <span data-i18n="terminal.disclaimer">Market data supplied by TradingView and its data providers. Quotes, exchange availability and delays vary by instrument.</span>
+            <span data-i18n="terminal.disclaimer">Market data supplied by TradingView and its data providers. Data availability and quote delays vary by instrument and exchange.</span>
             <span><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView ↗</a></span>
           </div>
         </div>
@@ -654,6 +687,127 @@ body{background:var(--bg);color:var(--text)}
     'terminal.disclaimer':'Los datos de mercado son proporcionados por TradingView y sus proveedores. Las cotizaciones, la disponibilidad de los mercados y los retrasos varían según el instrumento.'
   });
 
+  Object.assign(translations.en,{
+    'markets.eyebrow':'MARKET CONTEXT',
+    'markets.title':'Derivatives &amp;<br><span>Global Markets</span>',
+    'markets.text':'Follow crypto derivatives alongside equity indices, gold and foreign exchange.',
+    'terminal.choose':'Choose a market',
+    'terminal.cryptoGroup':'Crypto derivatives',
+    'terminal.globalGroup':'Global markets',
+    'terminal.loading':'Loading live market chart…',
+    'terminal.connecting':'Connecting to TradingView…',
+    'terminal.unavailable':'The live chart is temporarily unavailable. Please try again shortly.',
+    'terminal.disclaimer':'Market data supplied by TradingView and its data providers. Data availability and quote delays vary by instrument and exchange.',
+    'market.pair.btc':'Bitcoin perpetual futures',
+    'market.pair.eth':'Ethereum perpetual futures',
+    'market.pair.gold':'Gold / USD',
+    'market.pair.eurusd':'Euro / USD',
+    'market.pair.nasdaq':'Nasdaq 100 CFD',
+    'market.pair.sp500':'S&P 500 CFD',
+    'market.option.btc':'₿ Bitcoin perpetual futures',
+    'market.option.eth':'Ξ Ethereum perpetual futures',
+    'market.option.gold':'Au Gold / USD',
+    'market.option.eurusd':'€ Euro / USD',
+    'market.option.nasdaq':'NQ Nasdaq 100 CFD',
+    'market.option.sp500':'S&P 500 CFD'
+  });
+  Object.assign(translations.zh,{
+    'markets.eyebrow':'市场背景',
+    'markets.title':'衍生品与<br><span>全球市场</span>',
+    'markets.text':'同时关注加密衍生品、股票指数、黄金与外汇市场。',
+    'terminal.choose':'选择市场',
+    'terminal.cryptoGroup':'加密衍生品',
+    'terminal.globalGroup':'全球市场',
+    'terminal.loading':'正在加载实时市场图表…',
+    'terminal.connecting':'正在连接 TradingView…',
+    'terminal.unavailable':'实时图表暂时无法使用，请稍后重试。',
+    'terminal.disclaimer':'行情数据由 TradingView 及其数据提供方提供。不同交易品种和交易所的数据可用性及报价延迟可能有所不同。',
+    'market.pair.btc':'比特币永续期货',
+    'market.pair.eth':'以太坊永续期货',
+    'market.pair.gold':'黄金 / 美元',
+    'market.pair.eurusd':'欧元 / 美元',
+    'market.pair.nasdaq':'纳斯达克 100 指数差价合约',
+    'market.pair.sp500':'标普 500 指数差价合约',
+    'market.option.btc':'₿ 比特币永续期货',
+    'market.option.eth':'Ξ 以太坊永续期货',
+    'market.option.gold':'Au 黄金 / 美元',
+    'market.option.eurusd':'€ 欧元 / 美元',
+    'market.option.nasdaq':'NQ 纳斯达克 100 CFD',
+    'market.option.sp500':'S&P 标普 500 CFD'
+  });
+  Object.assign(translations.ja,{
+    'markets.eyebrow':'市場の背景',
+    'markets.title':'デリバティブと<br><span>グローバル市場</span>',
+    'markets.text':'暗号資産デリバティブに加え、株価指数、金、外国為替の動向を確認できます。',
+    'terminal.choose':'市場を選択',
+    'terminal.cryptoGroup':'暗号デリバティブ',
+    'terminal.globalGroup':'グローバル市場',
+    'terminal.loading':'ライブ市場チャートを読み込み中…',
+    'terminal.connecting':'TradingView に接続中…',
+    'terminal.unavailable':'ライブチャートを一時的に利用できません。しばらくしてから再度お試しください。',
+    'terminal.disclaimer':'市場データは TradingView およびデータ提供元によって提供されます。銘柄や取引所によってデータの利用可否や配信遅延が異なります。',
+    'market.pair.btc':'ビットコイン無期限先物',
+    'market.pair.eth':'イーサリアム無期限先物',
+    'market.pair.gold':'金 / 米ドル',
+    'market.pair.eurusd':'ユーロ / 米ドル',
+    'market.pair.nasdaq':'ナスダック 100 CFD',
+    'market.pair.sp500':'S&P 500 CFD',
+    'market.option.btc':'₿ ビットコイン無期限先物',
+    'market.option.eth':'Ξ イーサリアム無期限先物',
+    'market.option.gold':'Au 金 / 米ドル',
+    'market.option.eurusd':'€ ユーロ / 米ドル',
+    'market.option.nasdaq':'NQ ナスダック 100 CFD',
+    'market.option.sp500':'S&P 500 CFD'
+  });
+  Object.assign(translations.ko,{
+    'markets.eyebrow':'시장 개요',
+    'markets.title':'파생상품 및<br><span>글로벌 시장</span>',
+    'markets.text':'암호화폐 파생상품과 주가지수, 금, 외환 시장을 함께 살펴보세요.',
+    'terminal.choose':'시장 선택',
+    'terminal.cryptoGroup':'암호화폐 파생상품',
+    'terminal.globalGroup':'글로벌 시장',
+    'terminal.loading':'실시간 시장 차트를 불러오는 중…',
+    'terminal.connecting':'TradingView에 연결 중…',
+    'terminal.unavailable':'실시간 차트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
+    'terminal.disclaimer':'시장 데이터는 TradingView 및 데이터 제공업체에서 제공합니다. 상품과 거래소에 따라 데이터 이용 가능 여부와 시세 지연이 다를 수 있습니다.',
+    'market.pair.btc':'비트코인 무기한 선물',
+    'market.pair.eth':'이더리움 무기한 선물',
+    'market.pair.gold':'금 / USD',
+    'market.pair.eurusd':'유로 / USD',
+    'market.pair.nasdaq':'나스닥 100 CFD',
+    'market.pair.sp500':'S&P 500 CFD',
+    'market.option.btc':'₿ 비트코인 무기한 선물',
+    'market.option.eth':'Ξ 이더리움 무기한 선물',
+    'market.option.gold':'Au 금 / USD',
+    'market.option.eurusd':'€ 유로 / USD',
+    'market.option.nasdaq':'NQ 나스닥 100 CFD',
+    'market.option.sp500':'S&P 500 CFD'
+  });
+  Object.assign(translations.es,{
+    'markets.eyebrow':'CONTEXTO DE MERCADO',
+    'markets.title':'Derivados y<br><span>mercados globales</span>',
+    'markets.text':'Sigue los derivados cripto junto con los índices bursátiles, el oro y los mercados de divisas.',
+    'terminal.choose':'Elegir un mercado',
+    'terminal.cryptoGroup':'Derivados cripto',
+    'terminal.globalGroup':'Mercados globales',
+    'terminal.loading':'Cargando gráfico de mercado en vivo…',
+    'terminal.connecting':'Conectando con TradingView…',
+    'terminal.unavailable':'El gráfico en vivo no está disponible temporalmente. Inténtalo de nuevo en unos momentos.',
+    'terminal.disclaimer':'Los datos de mercado son proporcionados por TradingView y sus proveedores. La disponibilidad de datos y los retrasos en las cotizaciones varían según el instrumento y el mercado.',
+    'market.pair.btc':'Futuros perpetuos de Bitcoin',
+    'market.pair.eth':'Futuros perpetuos de Ethereum',
+    'market.pair.gold':'Oro / USD',
+    'market.pair.eurusd':'Euro / USD',
+    'market.pair.nasdaq':'CFD Nasdaq 100',
+    'market.pair.sp500':'CFD S&P 500',
+    'market.option.btc':'₿ Futuros perpetuos de Bitcoin',
+    'market.option.eth':'Ξ Futuros perpetuos de Ethereum',
+    'market.option.gold':'Au Oro / USD',
+    'market.option.eurusd':'€ Euro / USD',
+    'market.option.nasdaq':'NQ CFD Nasdaq 100',
+    'market.option.sp500':'S&P CFD S&P 500'
+  });
+
   Object.assign(translations.en,{'terminal.open':'Open on TradingView'});
   Object.assign(translations.zh,{'terminal.open':'在 TradingView 上打开'});
   Object.assign(translations.ja,{'terminal.open':'TradingViewで開く'});
@@ -661,19 +815,43 @@ body{background:var(--bg);color:var(--text)}
   Object.assign(translations.es,{'terminal.open':'Abrir en TradingView'});
 
   const tvLocale = {en:'en',zh:'zh_CN',ja:'ja',ko:'kr',es:'es'};
-  let currentMarketSymbol = 'COINBASE:BTCUSD';
+  let currentMarketSymbol = 'BINANCE:BTCUSDT.P';
+  let currentMarketKey = 'btc';
   let activeMarketLocale = 'en';
-  function updateMarketPair(button){
-    if(!button) return;
-    const icon=button.querySelector('.market-asset-icon');
-    const title=document.getElementById('marketPairTitle');
-    const pairIcon=document.getElementById('marketPairIcon');
-    const openLink=document.getElementById('marketOpenTradingView');
-    if(title) title.textContent=button.dataset.pair || button.dataset.code || 'Digital asset';
-    if(pairIcon && icon) pairIcon.src=icon.src;
-    if(openLink && button.dataset.symbol){
-      openLink.href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(button.dataset.symbol);
+  const marketInstruments = {
+    btc:{symbol:'BINANCE:BTCUSDT.P',titleKey:'market.pair.btc',icon:'₿',iconUrl:'https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg',kind:'crypto'},
+    eth:{symbol:'BINANCE:ETHUSDT.P',titleKey:'market.pair.eth',icon:'Ξ',iconUrl:'https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg',kind:'crypto'},
+    gold:{symbol:'OANDA:XAUUSD',titleKey:'market.pair.gold',icon:'Au',kind:'commodity'},
+    eurusd:{symbol:'OANDA:EURUSD',titleKey:'market.pair.eurusd',icon:'€',kind:'currency'},
+    nasdaq:{symbol:'OANDA:NAS100USD',titleKey:'market.pair.nasdaq',icon:'NQ',kind:'index'},
+    sp500:{symbol:'OANDA:SPX500USD',titleKey:'market.pair.sp500',icon:'S&P',kind:'index'}
+  };
+  function updateMarketSelection(key){
+    const item = marketInstruments[key] || marketInstruments.btc;
+    currentMarketKey = marketInstruments[key] ? key : 'btc';
+    currentMarketSymbol = item.symbol;
+    const dict = translations[activeMarketLocale] || translations.en;
+    const title = document.getElementById('marketPairTitle');
+    const pairIcon = document.getElementById('marketPairIcon');
+    const openLink = document.getElementById('marketOpenTradingView');
+    const select = document.getElementById('marketSelect');
+    if(title) title.textContent = dict[item.titleKey] || translations.en[item.titleKey] || 'Market';
+    if(pairIcon){
+      pairIcon.replaceChildren();
+      pairIcon.dataset.kind = item.kind || 'market';
+      if(item.iconUrl){
+        const img = document.createElement('img');
+        img.src = item.iconUrl;
+        img.alt = '';
+        img.setAttribute('aria-hidden','true');
+        pairIcon.appendChild(img);
+      }else{
+        pairIcon.textContent = item.icon;
+      }
     }
+    if(openLink) openLink.href = 'https://www.tradingview.com/chart/?symbol=' + encodeURIComponent(item.symbol);
+    if(select && select.value !== currentMarketKey) select.value = currentMarketKey;
+    if(select) select.setAttribute('aria-label', dict['terminal.choose'] || 'Choose a market');
   }
   function renderTicker(lang){
     const host = document.getElementById('orangelosTicker');
@@ -701,7 +879,7 @@ body{background:var(--bg);color:var(--text)}
     const loading = document.getElementById('marketChartLoading');
     if(!container) return;
     if(!window.TradingView || !window.TradingView.widget){
-      if(loading) loading.textContent = 'Connecting to TradingView…';
+      if(loading) loading.textContent = (translations[activeMarketLocale] || translations.en)['terminal.connecting'] || 'Connecting to TradingView…';
       return;
     }
     container.innerHTML = '';
@@ -763,6 +941,7 @@ body{background:var(--bg);color:var(--text)}
   }
   function loadTradingView(lang){
     activeMarketLocale = lang || document.documentElement.lang || 'en';
+    updateMarketSelection(currentMarketKey);
     renderTicker(activeMarketLocale);
     if(window.TradingView && window.TradingView.widget){
       drawMarketChart(activeMarketLocale);
@@ -777,21 +956,18 @@ body{background:var(--bg);color:var(--text)}
     script.onerror=()=>{
       script.remove();
       const loading=document.getElementById('marketChartLoading');
-      if(loading) loading.textContent='The live chart is temporarily unavailable. Please try again shortly.';
+      if(loading) loading.textContent=(translations[activeMarketLocale] || translations.en)['terminal.unavailable'] || 'The live chart is temporarily unavailable. Please try again shortly.';
     };
     document.head.appendChild(script);
   }
-  document.querySelectorAll('.market-asset').forEach(button=>{
-    button.addEventListener('click',()=>{
-      currentMarketSymbol=button.dataset.symbol;
-      document.querySelectorAll('.market-asset').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-      updateMarketPair(button);
-      drawMarketChart(document.documentElement.lang||'en');
+  const marketSelect = document.getElementById('marketSelect');
+  if(marketSelect){
+    marketSelect.addEventListener('change',()=>{
+      updateMarketSelection(marketSelect.value);
+      drawMarketChart(document.documentElement.lang || 'en');
     });
-  });
-
-  const initialMarketAsset=document.querySelector('.market-asset[aria-pressed="true"]');
-  if(initialMarketAsset) updateMarketPair(initialMarketAsset);
+    updateMarketSelection(marketSelect.value || 'btc');
+  }
 
   const trigger = document.getElementById('languageTrigger');
   const menu = document.getElementById('languageMenu');
@@ -815,6 +991,11 @@ body{background:var(--bg);color:var(--text)}
       const key = el.getAttribute('data-i18n-html');
       const value = dict[key] || translations.en[key];
       if(typeof value === 'string') el.innerHTML = value;
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(el=>{
+      const key = el.getAttribute('data-i18n-label');
+      const value = dict[key] || translations.en[key];
+      if(typeof value === 'string') el.setAttribute('label', value);
     });
     options.forEach(btn=> btn.classList.toggle('active', btn.dataset.lang === lang));
     trigger.textContent = lang.toUpperCase();
