@@ -302,7 +302,7 @@ section[id]{scroll-margin-top:96px}
   position:absolute;
   inset:-4%;
   z-index:0;
-  background-image:url("./assets/canyon-hero.webp?v=20261207b");
+  background-image:url("./assets/canyon-hero.webp?v=20261207c");
   background-size:cover;
   background-position:center 50%;
   background-repeat:no-repeat;
@@ -476,6 +476,91 @@ section[id]{scroll-margin-top:96px}
   .brand{flex:0 0 142px!important;min-width:142px}
   .brand img{width:138px!important;max-height:34px!important}
   .footer-brand img{width:145px;max-height:38px}
+}
+
+
+/* Verified canyon hero image: use the supplied cinematic reference as the actual background. */
+.hero{background:#050a12!important}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-2%;
+  z-index:0;
+  background-image:url("./assets/canyon-hero.webp?v=20261207c")!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  background-repeat:no-repeat!important;
+  transform:scale(1.025);
+  transform-origin:center center;
+  animation:orangelos-earth-drift 52s cubic-bezier(.45,0,.55,1) infinite alternate;
+  filter:brightness(.94) saturate(.92);
+  will-change:transform;
+}
+.hero::after{
+  z-index:1;
+  background-image:
+    linear-gradient(90deg,rgba(1,7,14,.54) 0%,rgba(1,7,14,.42) 36%,rgba(1,7,14,.16) 70%,rgba(1,7,14,.10) 100%),
+    linear-gradient(180deg,rgba(1,5,10,.10) 0%,rgba(1,5,10,.02) 46%,rgba(1,5,10,.42) 100%),
+    radial-gradient(ellipse at 69% 38%,rgba(255,190,112,.14),transparent 42%),
+    linear-gradient(180deg,transparent calc(100% - 1px),rgba(216,185,120,.34) calc(100% - 1px));
+  background-size:100% 100%,100% 100%,180% 180%,100% 100%;
+  background-position:center,center,38% 48%,center;
+  animation:orangelos-atmosphere 26s ease-in-out infinite alternate;
+}
+.hero-grid-bg{opacity:0!important;background:none!important;animation:none!important}
+.hero-layout,.hero-bottom{position:relative!important;z-index:3!important}
+.hero-copy{position:relative!important;z-index:4!important}
+.hero-visual{display:none!important}
+
+/* Market Watch: the TradingView tape and its fallback must never occupy the same row. */
+.ticker-inner{
+  min-height:68px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:18px!important;
+}
+.ticker-label{flex:0 0 auto!important;white-space:nowrap}
+.ticker-widget{
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;
+  flex:1 1 auto!important;
+  width:auto!important;min-width:0!important;
+  height:42px!important;
+  z-index:1!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.ticker-widget .tradingview-widget-container__widget{height:42px!important;width:100%!important}
+.ticker-static{
+  display:none!important;
+  position:relative!important;
+  left:auto!important;right:auto!important;top:auto!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  padding-left:0!important;
+  z-index:1!important;
+  gap:clamp(10px,1.65vw,26px)!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+}
+.ticker-static.is-visible{display:flex!important}
+.ticker-coin{flex:0 0 auto!important;white-space:nowrap}
+.ticker-link{display:none!important}
+@media(max-width:760px){
+  .hero::before{background-position:54% 48%!important;transform:scale(1.08)}
+  .hero::after{
+    background-image:
+      linear-gradient(90deg,rgba(1,7,14,.66) 0%,rgba(1,7,14,.42) 100%),
+      linear-gradient(180deg,rgba(1,5,10,.08) 0%,rgba(1,5,10,.02) 46%,rgba(1,5,10,.44) 100%);
+  }
+  .ticker-inner{min-height:60px!important;gap:10px!important}
+  .ticker-widget{height:38px!important}
+  .ticker-widget .tradingview-widget-container__widget{height:38px!important}
+  .ticker-static.is-visible{gap:12px!important}
+  .ticker-static .ticker-coin:nth-child(n+4){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after{animation:none!important}
 }
 
 </style>
@@ -783,18 +868,32 @@ section[id]{scroll-margin-top:96px}
       toggle.setAttribute('aria-label','Open navigation');
     }));
   }
-  // Keep a useful visual fallback when third-party market widgets are blocked.
-  const widgetFallbacks=[
-    [document.querySelector('.ticker-widget'),document.querySelector('.ticker-static')],
-    [document.querySelector('.news-widget .tradingview-widget-container__widget'),document.querySelector('.news-placeholder')]
-  ];
-  widgetFallbacks.forEach(([widget,fallback])=>{
-    if(!widget||!fallback||!('MutationObserver' in window)) return;
-    const check=()=>{ if(widget.querySelector('iframe')) fallback.style.display='none'; };
-    new MutationObserver(check).observe(widget,{childList:true,subtree:true});
-    check();
-    setTimeout(check,2500);
-  });
+  // Keep the market ticker single-source: the static row appears only if TradingView fails.
+  const tickerWidget=document.querySelector('.ticker-widget');
+  const tickerFallback=document.querySelector('.ticker-static');
+  if(tickerWidget&&tickerFallback){
+    tickerFallback.classList.remove('is-visible');
+    let fallbackTimer=window.setTimeout(()=>{
+      if(!tickerWidget.querySelector('iframe')) tickerFallback.classList.add('is-visible');
+    },7000);
+    const syncTicker=()=>{
+      if(tickerWidget.querySelector('iframe')){
+        tickerFallback.classList.remove('is-visible');
+        window.clearTimeout(fallbackTimer);
+      }
+    };
+    if('MutationObserver' in window) new MutationObserver(syncTicker).observe(tickerWidget,{childList:true,subtree:true});
+    syncTicker();
+  }
+  // Keep the existing news fallback behavior.
+  const newsWidget=document.querySelector('.news-widget .tradingview-widget-container__widget');
+  const newsFallback=document.querySelector('.news-placeholder');
+  if(newsWidget&&newsFallback&&('MutationObserver' in window)){
+    const checkNews=()=>{if(newsWidget.querySelector('iframe')) newsFallback.style.display='none';};
+    new MutationObserver(checkNews).observe(newsWidget,{childList:true,subtree:true});
+    checkNews();
+    setTimeout(checkNews,2500);
+  }
   const sections=[...document.querySelectorAll('main section[id]')];
   const links=[...document.querySelectorAll('.main-nav a')];
   if('IntersectionObserver' in window){
