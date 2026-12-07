@@ -2310,7 +2310,7 @@ body:before{z-index:80;inset:10px;pointer-events:none}
   const uiLabels = {
     en:{
       nav:'Main navigation',openNav:'Open navigation',closeNav:'Close navigation',home:'ORANGELOS home',
-      marketSymbols:'Digital asset market symbols',tickerSymbols:'Market symbols',heroVisual:'Amber crystal and digital finance background',
+      marketSymbols:'Digital asset market symbols',tickerSymbols:'Market symbols',heroVisual:'Amber crystal and digital finance background',marketChartSuffix:'MARKET CHART',tickerNames:['Bitcoin','Ethereum','Solana','XRP','BNB'], 
       businessExplore:['Explore crypto derivatives markets','Explore digital asset management','Explore automated yield strategies','Explore on-chain transfers','Explore cross-border settlement','Explore custody and mobile access'],
       coinActions:[
         ['Show Bitcoin in the embedded chart','Switch embedded chart to Bitcoin'],
@@ -2325,7 +2325,7 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     },
     zh:{
       nav:'主导航',openNav:'打开导航菜单',closeNav:'关闭导航菜单',home:'ORANGELOS 首页',
-      marketSymbols:'数字资产市场符号',tickerSymbols:'市场行情符号',heroVisual:'琥珀晶体与数字金融背景',
+      marketSymbols:'数字资产市场符号',tickerSymbols:'市场行情符号',heroVisual:'琥珀晶体与数字金融背景',marketChartSuffix:'市场图表',tickerNames:['比特币','以太坊','Solana','XRP','BNB'], 
       businessExplore:['查看加密衍生品市场','查看数字资产管理','查看自动化收益策略','查看链上转账','查看跨境结算','查看托管与移动端访问'],
       coinActions:[
         ['在嵌入式图表中显示比特币','将嵌入式图表切换为比特币'],
@@ -2340,7 +2340,7 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     },
     ja:{
       nav:'メインナビゲーション',openNav:'ナビゲーションを開く',closeNav:'ナビゲーションを閉じる',home:'ORANGELOS ホーム',
-      marketSymbols:'デジタル資産市場の銘柄',tickerSymbols:'マーケット銘柄',heroVisual:'アンバークリスタルとデジタル金融の背景',
+      marketSymbols:'デジタル資産市場の銘柄',tickerSymbols:'マーケット銘柄',heroVisual:'アンバークリスタルとデジタル金融の背景',marketChartSuffix:'マーケットチャート',tickerNames:['ビットコイン','イーサリアム','ソラナ','XRP','BNB'], 
       businessExplore:['暗号資産デリバティブ市場を見る','デジタル資産管理を見る','自動運用戦略を見る','オンチェーン送金を見る','クロスボーダー決済を見る','カストディとモバイルアクセスを見る'],
       coinActions:[
         ['チャートにビットコインを表示','チャートをビットコインに切り替え'],
@@ -2355,7 +2355,7 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     },
     ko:{
       nav:'주 메뉴',openNav:'탐색 메뉴 열기',closeNav:'탐색 메뉴 닫기',home:'ORANGELOS 홈',
-      marketSymbols:'디지털 자산 시장 종목',tickerSymbols:'시장 종목',heroVisual:'앰버 크리스털 및 디지털 금융 배경',
+      marketSymbols:'디지털 자산 시장 종목',tickerSymbols:'시장 종목',heroVisual:'앰버 크리스털 및 디지털 금융 배경',marketChartSuffix:'시장 차트',tickerNames:['비트코인','이더리움','솔라나','XRP','BNB'], 
       businessExplore:['암호화폐 파생상품 시장 보기','디지털 자산 관리 보기','자동화 수익 전략 보기','온체인 송금 보기','국가 간 결제 보기','수탁 및 모바일 액세스 보기'],
       coinActions:[
         ['차트에 비트코인 표시','차트를 비트코인으로 전환'],
@@ -2370,7 +2370,7 @@ body:before{z-index:80;inset:10px;pointer-events:none}
     },
     es:{
       nav:'Navegación principal',openNav:'Abrir navegación',closeNav:'Cerrar navegación',home:'Inicio de ORANGELOS',
-      marketSymbols:'Símbolos del mercado de activos digitales',tickerSymbols:'Símbolos del mercado',heroVisual:'Fondo de cristal ámbar y finanzas digitales',
+      marketSymbols:'Símbolos del mercado de activos digitales',tickerSymbols:'Símbolos del mercado',heroVisual:'Fondo de cristal ámbar y finanzas digitales',marketChartSuffix:'GRÁFICO DE MERCADO',tickerNames:['Bitcoin','Ethereum','Solana','XRP','BNB'], 
       businessExplore:['Explorar mercados de derivados cripto','Explorar la gestión de activos digitales','Explorar estrategias automatizadas','Explorar transferencias on-chain','Explorar liquidación transfronteriza','Explorar custodia y acceso móvil'],
       coinActions:[
         ['Mostrar Bitcoin en el gráfico integrado','Cambiar el gráfico integrado a Bitcoin'],
@@ -2525,9 +2525,10 @@ body:before{z-index:80;inset:10px;pointer-events:none}
 
   function rebuildWidgets(lang){
     const locale=({zh:'zh_CN',en:'en',ja:'ja',ko:'ko',es:'es'})[lang]||'en';
+    const tickerNames=(uiLabels[lang]||uiLabels.en).tickerNames;
     const configs=[
       ['.ticker-widget','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',{
-        symbols:[{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'BITSTAMP:ETHUSD',title:'Ethereum'},{proName:'BINANCE:SOLUSDT',title:'Solana'},{proName:'BINANCE:XRPUSDT',title:'XRP'},{proName:'BINANCE:BNBUSDT',title:'BNB'}],
+        symbols:[{proName:'BITSTAMP:BTCUSD',title:tickerNames[0]},{proName:'BITSTAMP:ETHUSD',title:tickerNames[1]},{proName:'BINANCE:SOLUSDT',title:tickerNames[2]},{proName:'BINANCE:XRPUSDT',title:tickerNames[3]},{proName:'BINANCE:BNBUSDT',title:tickerNames[4]}],
         showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'adaptive'
       }],
       ['.news-widget','https://s3.tradingview.com/external-embedding/embed-widget-timeline.js',{
@@ -2557,11 +2558,13 @@ body:before{z-index:80;inset:10px;pointer-events:none}
       if(!symbol)return;
       currentChartSymbol=symbol;
       coinButtons.forEach(chip=>chip.setAttribute('aria-pressed',String(chip===button)));
-      const label=button.querySelector('strong')?.textContent||symbol.split(':').pop();
+      const symbolLabel=button.querySelector('strong')?.textContent||symbol.split(':').pop();
+      const label=button.querySelector('em')?.textContent||symbolLabel;
+      const ui=uiLabels[currentLanguageCode()]||uiLabels.en;
       const fallbackTitle=document.querySelector('.fallback-top span:first-child');
       const fallbackSymbol=document.querySelector('.fallback-foot span:last-child');
-      if(fallbackTitle)fallbackTitle.textContent=label+' · MARKET CHART';
-      if(fallbackSymbol)fallbackSymbol.textContent=label;
+      if(fallbackTitle)fallbackTitle.textContent=label+' · '+ui.marketChartSuffix;
+      if(fallbackSymbol)fallbackSymbol.textContent=symbolLabel;
       let locale='en';
       try{locale=({zh:'zh_CN',en:'en',ja:'ja',ko:'ko',es:'es'})[localStorage.getItem('orangelos-language')||'en']||'en';}catch(e){}
       mountChartWidget(locale);
