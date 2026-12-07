@@ -42,6 +42,47 @@
 .market-symbols .coin-chip strong{font-size:10px;letter-spacing:.08em}
 .market-symbols .coin-chip em{color:rgba(226,235,243,.48);font-size:9px;font-style:normal;letter-spacing:.02em}
 @media(max-width:760px){.market-symbols .coin-chip{flex:1 1 calc(50% - 8px);min-width:0}.market-symbols .coin-chip em{font-size:8px}.ticker-coin small{display:none}}
+
+/* ORANGELOS cinematic earth-cover hero: the cover is a background asset, not a flattened page image. */
+.language-switch{display:flex;align-items:center;gap:8px;flex:0 0 auto;white-space:nowrap;color:rgba(230,237,244,.45);font-size:11px;letter-spacing:.08em}
+.language-switch button{border:0;padding:7px 2px;background:transparent;color:rgba(235,241,247,.62);font:inherit;font-weight:700;cursor:pointer;transition:color .2s}
+.language-switch button:hover,.language-switch button.active{color:var(--gold-2)}
+.language-switch span{opacity:.5}
+.hero{min-height:660px;background-color:#01060d;background-image:linear-gradient(90deg,rgba(1,7,14,.94) 0%,rgba(1,7,14,.76) 28%,rgba(1,7,14,.24) 60%,rgba(1,7,14,.12) 100%),linear-gradient(180deg,rgba(1,5,10,.35) 0%,rgba(1,5,10,.03) 42%,rgba(1,5,10,.58) 100%),url("data:image/webp;base64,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");background-position:center,center,center bottom;background-size:cover,cover,100% auto;background-repeat:no-repeat}
+.hero-grid-bg,.hero-visual{display:none!important}
+.hero-layout{display:block;min-height:585px;padding-top:52px;padding-bottom:18px}
+.hero-copy{max-width:780px;padding:26px 0 14px}
+.hero-overline{margin-top:24px}
+.hero h1{max-width:820px;font-size:clamp(56px,5.5vw,92px);line-height:1.02}
+.hero-intro{max-width:590px;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero-principles{margin-top:36px}
+.hero-bottom{padding-bottom:25px}
+.header-inner{gap:clamp(12px,1.7vw,28px)}
+.language-switch{margin-left:4px}
+@media(max-width:1320px){.language-switch{gap:5px}.header-inner{gap:13px}}
+@media(max-width:1080px){.language-switch{margin-left:auto}.header-cta{display:none}}
+@media(max-width:760px){
+  .hero{min-height:650px;background-size:cover,cover,auto 62%;background-position:center,center,center bottom}
+  .hero-layout{display:block;min-height:570px;padding-top:65px;padding-bottom:10px}
+  .hero-copy{max-width:100%;padding:10px 0}
+  .hero h1{max-width:650px;font-size:clamp(46px,10.5vw,68px);line-height:1.03}
+  .hero-intro{max-width:470px;font-size:14px}
+  .hero-principles{margin-top:27px;gap:10px}
+  .hero-bottom{padding-bottom:18px}
+  .language-switch{order:2;margin-left:auto;margin-right:4px}
+  .menu-toggle{order:3}
+}
+@media(max-width:430px){
+  .hero{min-height:620px;background-size:cover,cover,auto 54%}
+  .hero-layout{min-height:545px;padding-top:52px}
+  .hero-overline{margin-top:20px}
+  .hero h1{font-size:clamp(43px,10.8vw,54px)}
+  .hero-principles{font-size:7px;letter-spacing:.1em}
+}
+.scroll-reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+.scroll-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none;filter:none}}
+
 </style>
 </head>
 <body>
@@ -59,6 +100,11 @@
         <a href="#company">Company</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="language-switch" role="group" aria-label="Select language">
+        <button type="button" data-language="en" aria-pressed="true" class="active">EN</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-language="zh" aria-pressed="false">中文</button>
+      </div>
       <a class="header-cta" href="mailto:Adeline@orangelos.com?subject=Partner%20with%20ORANGELOS">Partner with ORANGELOS <span>↗</span></a>
     </div>
   </header>
@@ -358,5 +404,267 @@
 })();
 
 </script>
+
+<script>
+(function(){
+  const zh = {
+    ".main-nav a:nth-child(1)":"关于",
+    ".main-nav a:nth-child(2)":"业务",
+    ".main-nav a:nth-child(3)":"数字资产",
+    ".main-nav a:nth-child(4)":"市场",
+    ".main-nav a:nth-child(5)":"资讯",
+    ".main-nav a:nth-child(6)":"战略",
+    ".main-nav a:nth-child(7)":"公司",
+    ".main-nav a:nth-child(8)":"联系",
+    ".header-cta":"与 ORANGELOS 合作 <span>↗</span>",
+    ".hero .eyebrow":"<i></i> 数字金融基础设施",
+    ".hero h1":"数字金融。<br><em>构建全球市场连接。</em>",
+    ".hero-intro":"为加密衍生品交易、数字资产管理及跨境结算构建区块链基础设施。",
+    ".hero-actions .btn-gold":"探索我们的业务 <span>↗</span>",
+    ".hero-actions .btn-glass":"了解 ORANGELOS <span>↗</span>",
+    ".hero-principles":"<span>基础设施优先</span><b></b><span>风险意识</span><b></b><span>全球视野</span>",
+    ".hero-bottom span:first-child":"围绕数字价值流动构建",
+    ".hero-bottom span:last-child":"美国 · 洛杉矶",
+    ".ticker-label":"<span class=\"live-dot\"></span> 市场观察",
+    ".ticker-link":"查看市场 ↗",
+    ".about-section .eyebrow":"<i></i> 关于 ORANGELOS",
+    ".about-section .section-intro h2":"构建更互联的金融体系。",
+    ".about-section .lead":"ORANGELOS LLC 是一家专注于数字金融基础设施的金融科技初创公司。区块链是我们开展加密衍生品交易及数字资产管理相关工作的基础。",
+    ".about-section .text-link":"了解我们的发展战略 <span>↗</span>",
+    ".about-feature .micro-label":"长期愿景",
+    ".about-feature h3":"让数字资产<br>融入日常生活。",
+    ".about-feature p":"我们正朝着全球数字金融平台的方向建设，通过安全、稳定且高效的基础设施，让资产持有、管理与转移更加便捷。",
+    ".business-section .section-heading-row .eyebrow":"<i></i> 核心业务",
+    ".business-section .section-heading-row h2":"覆盖数字金融<br><em>每一层基础设施。</em>",
+    ".business-section .section-heading-row > p":"从数字资产交易与托管，到链上转账和国际结算，我们的发展路线图旨在连接数字价值流动背后的各类系统。",
+    ".business-card:nth-child(1) .card-top span":"01 / 市场",
+    ".business-card:nth-child(1) h3":"加密衍生品交易",
+    ".business-card:nth-child(1) p":"面向加密衍生品市场的区块链基础设施及相关服务。",
+    ".business-card:nth-child(1) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(2) .card-top span":"02 / 资产管理",
+    ".business-card:nth-child(2) h3":"数字资产管理",
+    ".business-card:nth-child(2) p":"用于日常数字资产管理的工具，并支持旨在维护资产价值的策略。",
+    ".business-card:nth-child(2) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(3) .card-top span":"03 / 策略",
+    ".business-card:nth-child(3) h3":"自动化收益策略",
+    ".business-card:nth-child(3) p":"作为数字资产管理平台的一部分，支持基于规则的收益策略。",
+    ".business-card:nth-child(3) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(4) .card-top span":"04 / 区块链",
+    ".business-card:nth-child(4) h3":"链上转账",
+    ".business-card:nth-child(4) p":"通过基于区块链的转账基础设施转移数字资产。",
+    ".business-card:nth-child(4) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(5) .card-top span":"05 / 结算",
+    ".business-card:nth-child(5) h3":"跨境结算",
+    ".business-card:nth-child(5) p":"使用面向数字资产构建的基础设施完成跨境转账结算。",
+    ".business-card:nth-child(5) a":"探索 <span>↗</span>",
+    ".business-card:nth-child(6) .card-top span":"06 / 访问",
+    ".business-card:nth-child(6) h3":"托管与移动端访问",
+    ".business-card:nth-child(6) p":"通过安全的托管系统和移动产品管理及访问数字资产。",
+    ".business-card:nth-child(6) a":"探索 <span>↗</span>",
+    ".crypto-copy .eyebrow":"<i></i> 数字资产能力",
+    ".crypto-copy h2":"围绕人们使用数字资产的方式进行设计。",
+    ".crypto-copy p":"我们的平台围绕日常资产活动进行设计——涵盖交易、持仓管理、资产保护以及跨网络价值转移。",
+    ".crypto-copy .btn":"探索数字资产市场 <span>↗</span>",
+    ".crypto-feature:nth-child(1) h3":"交易基础设施",
+    ".crypto-feature:nth-child(1) p":"为用户接入加密衍生品市场提供基础设施。",
+    ".crypto-feature:nth-child(2) h3":"资产管理",
+    ".crypto-feature:nth-child(2) p":"用于查看、管理和保护数字资产持仓的工具。",
+    ".crypto-feature:nth-child(3) h3":"链上流转",
+    ".crypto-feature:nth-child(3) p":"区块链转账与跨境结算能力。",
+    ".markets-heading .eyebrow":"<i></i> 数字资产市场",
+    ".markets-heading h2":"理解市场脉络。<br><em>建立关联视角。</em>",
+    ".markets-heading > p":"关注加密货币市场、衍生品以及更广泛的市场指标。市场数据和报价由 TradingView 及其数据源提供。",
+    ".market-panel-head .micro-label":"市场终端",
+    ".market-panel-head h3":"加密货币市场终端",
+    ".market-panel-head p":"选择数字资产，查看价格历史并比较市场趋势。",
+    ".market-symbols > span":"可查看资产",
+    ".fallback-top span:first-child":"BTC / USD · 市场图表",
+    ".fallback-top span:last-child":"TRADINGVIEW 数据",
+    ".fallback-foot span:first-child":"图表预览 · 实时行情由 TradingView 加载",
+    ".derivatives-copy .micro-label":"市场背景",
+    ".derivatives-copy h3":"衍生品与<br>全球市场",
+    ".derivatives-copy p":"关注加密衍生品，以及股票指数、黄金和外汇市场。数据可用性和报价延迟因交易品种及交易所而异。",
+    ".derivatives-copy .text-link":"浏览全球市场 <span>↗</span>",
+    ".derivatives-cards a:nth-child(1) span":"01 / 加密衍生品",
+    ".derivatives-cards a:nth-child(1) strong":"比特币永续期货",
+    ".derivatives-cards a:nth-child(2) span":"02 / 全球指数",
+    ".derivatives-cards a:nth-child(2) strong":"全球股票指数",
+    ".derivatives-cards a:nth-child(3) span":"03 / 传统市场",
+    ".derivatives-cards a:nth-child(3) strong":"黄金与外汇",
+    ".news-section .section-heading-row .eyebrow":"<i></i> 数字资产资讯",
+    ".news-section .section-heading-row h2":"理解市场动态，<br><em>连接行业脉络。</em>",
+    ".news-section .section-heading-row > p":"关注加密货币市场、衍生品和区块链技术的发展。新闻标题及市场报道由 TradingView 提供。",
+    ".news-themes article:nth-child(1) span":"01 / 市场主题",
+    ".news-themes article:nth-child(1) h3":"数字资产市场",
+    ".news-themes article:nth-child(1) p":"加密货币及数字资产生态系统的市场动态。",
+    ".news-themes article:nth-child(2) span":"02 / 市场结构",
+    ".news-themes article:nth-child(2) h3":"衍生品",
+    ".news-themes article:nth-child(2) p":"加密期货和永续合约的定价与市场趋势。",
+    ".news-themes article:nth-child(3) span":"03 / 技术",
+    ".news-themes article:nth-child(3) h3":"区块链基础设施",
+    ".news-themes article:nth-child(3) p":"托管、转账与结算背后的技术发展。",
+    ".feed-heading .micro-label":"市场情报",
+    ".feed-heading h3":"最新加密市场资讯",
+    ".feed-heading a":"查看全部 ↗",
+    ".placeholder-status":"<span class=\"live-dot\"></span> TRADINGVIEW 市场资讯",
+    ".placeholder-story:nth-child(1) span":"市场报道",
+    ".placeholder-story:nth-child(1) strong":"数字资产市场",
+    ".placeholder-story:nth-child(1) p":"加密资产市场动态及生态系统更新。",
+    ".placeholder-story:nth-child(2) span":"衍生品",
+    ".placeholder-story:nth-child(2) strong":"期货与永续合约",
+    ".placeholder-story:nth-child(2) p":"市场结构、定价与衍生品交易活动。",
+    ".placeholder-story:nth-child(3) span":"基础设施",
+    ".placeholder-story:nth-child(3) strong":"区块链技术",
+    ".placeholder-story:nth-child(3) p":"托管、转账和结算领域的发展。",
+    ".placeholder-foot":"当 TradingView 资讯源可用时，将在此加载最新标题。",
+    ".news-fallback":"TradingView 资讯源可用时，最新数字资产新闻将在此显示。",
+    ".strategy-section .section-heading-row .eyebrow":"<i></i> 全球战略",
+    ".strategy-section .section-heading-row h2":"全球视野。<br><em>稳健推进。</em>",
+    ".strategy-section .section-heading-row > p":"我们的发展重点包括技术基础、实用的资产管理能力，以及国际市场的实际要求。",
+    ".strategy-card:nth-child(1) .micro-label":"技术",
+    ".strategy-card:nth-child(1) h3":"平台基础",
+    ".strategy-card:nth-child(1) p":"构建稳定的区块链服务技术基础，包括支持资产托管和链上转账的基础设施。",
+    ".strategy-card:nth-child(2) .micro-label":"产品开发",
+    ".strategy-card:nth-child(2) h3":"日常资产管理",
+    ".strategy-card:nth-child(2) p":"开发移动端产品，帮助用户访问资产，并在平台内使用自动化策略。",
+    ".strategy-card:nth-child(3) .micro-label":"市场拓展",
+    ".strategy-card:nth-child(3) h3":"国际布局",
+    ".strategy-card:nth-child(3) p":"随着平台拓展至国际市场，逐步推进跨境结算能力。",
+    ".company-copy .eyebrow":"<i></i> 公司资料",
+    ".company-copy h2":"一家专注于<br><em>长期基础设施建设的公司。</em>",
+    ".company-copy > p":"ORANGELOS LLC 是一家在加利福尼亚州注册的有限责任公司，专注于数字金融基础设施、数字资产及衍生品。",
+    ".company-copy .btn":"加州企业登记查询 <span>↗</span>",
+    ".fact:nth-child(1) span":"法律实体名称",
+    ".fact:nth-child(2) span":"注册州",
+    ".fact:nth-child(2) strong":"美国加利福尼亚州",
+    ".fact:nth-child(3) span":"州务卿备案编号",
+    ".fact:nth-child(4) span":"注册日期",
+    ".fact:nth-child(4) strong":"2026年6月10日",
+    ".fact:nth-child(5) span":"公司业务重点",
+    ".fact:nth-child(5) strong":"数字金融基础设施",
+    ".fact:nth-child(6) span":"运营重点",
+    ".fact:nth-child(6) strong":"数字资产与衍生品",
+    ".fact:nth-child(7) span":"实体类型",
+    ".fact:nth-child(7) strong":"有限责任公司",
+    ".fact:nth-child(8) span":"主要办公地址",
+    ".careers-inner .eyebrow":"<i></i> 加入 ORANGELOS",
+    ".careers-inner h2":"共同建设下一阶段。",
+    ".careers-inner p":"我们正在组建团队与领导能力，为下一代数字金融基础设施的发展做好准备。",
+    ".careers-inner .btn":"招聘咨询 <span>↗</span>",
+    ".contact-section .section-heading-row .eyebrow":"<i></i> 联系团队",
+    ".contact-section .section-heading-row h2":"联系合适的团队。<br><em>开启下一步沟通。</em>",
+    ".contact-section .section-heading-row > p":"如有业务、合作、公司事务或招聘咨询，请联系下方相应团队。",
+    ".contact-card:nth-child(1) > span":"01 / 商务与合作",
+    ".contact-card:nth-child(1) h3":"公司领导团队",
+    ".contact-card:nth-child(1) p":"商务、合作及公司事务咨询。",
+    ".contact-card:nth-child(1) a":"Adeline@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(2) > span":"02 / 人才与文化",
+    ".contact-card:nth-child(2) h3":"人力资源",
+    ".contact-card:nth-child(2) p":"招聘及就业相关咨询。",
+    ".contact-card:nth-child(2) a":"irinasokolova@orangelos.com <b>↗</b>",
+    ".contact-card:nth-child(3) > span":"03 / 开始沟通",
+    ".contact-card:nth-child(3) h3":"与 ORANGELOS 合作",
+    ".contact-card:nth-child(3) p":"联系我们，探讨业务发展及战略合作机会。",
+    ".contact-card:nth-child(3) a":"联系我们 <b>↗</b>",
+    ".footer-nav a:nth-child(1)":"关于",
+    ".footer-nav a:nth-child(2)":"业务",
+    ".footer-nav a:nth-child(3)":"市场",
+    ".footer-nav a:nth-child(4)":"资讯",
+    ".footer-nav a:nth-child(5)":"战略",
+    ".footer-nav a:nth-child(6)":"公司",
+    ".footer-nav a:nth-child(7)":"联系",
+    ".back-top":"返回顶部 ↑",
+    ".footer-bottom > div span":"数字金融基础设施",
+    ".footer-bottom > p":"数字资产价格可能波动。杠杆衍生品可能放大收益与损失。图表和新闻仅供一般信息参考。市场数据、报价及更新时间取决于所选数据源和交易品种。",
+    ".footer-bottom > small":"© ORANGELOS LLC. 保留所有权利。市场数据及新闻由 TradingView 提供。"
+  };
+
+  const originals = new WeakMap();
+  function applyLanguage(lang, refreshWidgets){
+    Object.entries(zh).forEach(([selector,translated])=>{
+      document.querySelectorAll(selector).forEach(el=>{
+        if(!originals.has(el)) originals.set(el,el.innerHTML);
+        el.innerHTML = lang === 'zh' ? translated : originals.get(el);
+      });
+    });
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = lang === 'zh' ? 'ORANGELOS｜数字金融基础设施' : 'ORANGELOS | Digital Finance. Built for Global Markets.';
+    document.querySelectorAll('.language-switch button').forEach(btn=>{
+      const active = btn.dataset.language === lang;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',String(active));
+    });
+    try{localStorage.setItem('orangelos-language',lang);}catch(e){}
+    if(refreshWidgets) rebuildWidgets(lang);
+  }
+
+  function rebuildWidgets(lang){
+    const locale = lang === 'zh' ? 'zh_CN' : 'en';
+    const configs = [
+      ['.ticker-widget','https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js',{
+        symbols:[{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'},{proName:'BITSTAMP:ETHUSD',title:'Ethereum'},{proName:'BINANCE:SOLUSDT',title:'Solana'},{proName:'BINANCE:XRPUSDT',title:'XRP'},{proName:'BINANCE:BNBUSDT',title:'BNB'}],
+        showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'adaptive'
+      }],
+      ['.chart-widget','https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js',{
+        allow_symbol_change:true,calendar:false,details:false,hide_side_toolbar:false,hide_top_toolbar:false,hide_legend:false,hide_volume:false,hotlist:false,interval:'D',save_image:false,style:'1',symbol:'BITSTAMP:BTCUSD',theme:'dark',timezone:'Etc/UTC',backgroundColor:'#0A1A2B',gridColor:'rgba(255,255,255,0.055)',withdateranges:true,compareSymbols:[],studies:[],autosize:true
+      }],
+      ['.news-widget','https://s3.tradingview.com/external-embedding/embed-widget-timeline.js',{
+        feedMode:'market',market:'crypto',isTransparent:true,displayMode:'regular',width:'100%',height:'460',colorTheme:'dark'
+      }]
+    ];
+    configs.forEach(([selector,src,config])=>{
+      const box=document.querySelector(selector);
+      if(!box)return;
+      box.querySelectorAll('script[src*="embed-widget"],iframe').forEach(node=>node.remove());
+      const widget=box.querySelector('.tradingview-widget-container__widget');
+      if(widget)widget.innerHTML='';
+      const script=document.createElement('script');
+      script.type='text/javascript';
+      script.async=true;
+      script.src=src;
+      script.textContent=JSON.stringify({...config,locale});
+      box.appendChild(script);
+    });
+  }
+
+  document.querySelectorAll('.language-switch button').forEach(btn=>{
+    btn.addEventListener('click',()=>applyLanguage(btn.dataset.language,true));
+  });
+  let saved='en';
+  try{saved=localStorage.getItem('orangelos-language')||'en';}catch(e){}
+  applyLanguage(saved,saved==='zh');
+
+  const revealSelectors=[
+    '.about-section .section-intro','.about-section .about-feature',
+    '.business-section .section-heading-row','.business-card',
+    '.crypto-copy','.crypto-feature',
+    '.markets-section .section-heading-row','.market-panel','.derivatives-row',
+    '.news-section .section-heading-row','.news-themes article','.news-feed-card',
+    '.strategy-section .section-heading-row','.strategy-card',
+    '.company-copy','.company-facts .fact',
+    '.careers-inner > div','.careers-inner > a',
+    '.contact-section .section-heading-row','.contact-card'
+  ];
+  const revealNodes=[...document.querySelectorAll(revealSelectors.join(','))];
+  revealNodes.forEach(node=>node.classList.add('scroll-reveal'));
+  ['.business-card','.crypto-feature','.news-themes article','.strategy-card','.company-facts .fact','.contact-card'].forEach(selector=>{
+    document.querySelectorAll(selector).forEach((node,index)=>node.style.setProperty('--reveal-delay',((index%6)*75)+'ms'));
+  });
+  if('IntersectionObserver' in window){
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    revealNodes.forEach(node=>revealObserver.observe(node));
+  }else{
+    revealNodes.forEach(node=>node.classList.add('is-visible'));
+  }
+})();
+</script>
+
 </body>
 </html>
