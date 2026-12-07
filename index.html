@@ -404,6 +404,51 @@ section[id]{scroll-margin-top:96px}
   .company-facts .fact strong{font-size:14px}
 }
 
+
+/* Refine the Secretary of State identifier for clear, intentional reading */
+.company-facts .fact:nth-child(3) .file-number{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:11px;
+  color:#10243a;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.35;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+  white-space:nowrap;
+}
+.company-facts .file-number-prefix{
+  display:inline-flex;
+  flex:0 0 27px;
+  width:27px;
+  height:27px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(170,130,61,.28);
+  border-radius:4px;
+  background:rgba(216,185,120,.16);
+  color:#26384a;
+  font-size:12px;
+  font-weight:750;
+  letter-spacing:.04em;
+}
+.company-facts .file-number-digits{
+  display:inline-block;
+  color:#10243a;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:.075em;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+@media(max-width:760px){
+  .company-facts .fact:nth-child(3) .file-number{gap:8px;font-size:15px}
+  .company-facts .file-number-digits{font-size:14px;letter-spacing:.06em}
+}
+
 </style>
 </head>
 <body>
@@ -663,7 +708,7 @@ section[id]{scroll-margin-top:96px}
         <div class="company-facts">
           <div class="fact"><span>LEGAL ENTITY NAME</span><strong>ORANGELOS LLC</strong></div>
           <div class="fact"><span>STATE OF FORMATION</span><strong>California, United States</strong></div>
-          <div class="fact"><span>SECRETARY OF STATE FILE NUMBER</span><strong>B20260273328</strong></div>
+          <div class="fact"><span>SECRETARY OF STATE FILE NUMBER</span><strong class="file-number" aria-label="B20260273328"><span class="file-number-prefix" aria-hidden="true">B</span><span class="file-number-digits" aria-hidden="true">20260273328</span></strong></div>
           <div class="fact"><span>REGISTRATION DATE</span><strong>June 10, 2026</strong></div>
           <div class="fact"><span>COMPANY BUSINESS FOCUS</span><strong>Digital Finance Infrastructure</strong></div>
           <div class="fact"><span>OPERATING FOCUS</span><strong>Digital Assets &amp; Derivatives</strong></div>
