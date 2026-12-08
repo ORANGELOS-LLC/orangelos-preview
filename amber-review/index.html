@@ -40,7 +40,7 @@
   --gutter:clamp(18px,3.6vw,52px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:102px}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :where(a,button,select,[tabindex]):focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
@@ -52,7 +52,7 @@ h1,h2,h3{margin:0}
 
 /* Header and navigation */
 .site-header{position:sticky;top:0;z-index:80;background:rgba(8,5,3,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.08)}
-.header-inner{min-height:94px;display:flex;align-items:center;gap:clamp(14px,1.5vw,20px)}
+.header-inner{min-height:108px;display:flex;align-items:center;gap:clamp(14px,1.5vw,20px)}
 .brand{display:flex;align-items:center;flex:0 0 auto;line-height:0}
 .brand img{width:208px;height:auto;max-height:54px;object-fit:contain;object-position:left center}
 .main-nav{display:flex;align-items:center;gap:clamp(11px,1.1vw,18px);margin-left:auto}
@@ -90,10 +90,11 @@ h1,h2,h3{margin:0}
 .hero-tags span{padding:11px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,244,232,.82);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 
 /* Live market ticker */
-.ticker-strip{min-height:52px;display:flex;align-items:center;overflow:hidden;background:#0c0704;border-top:1px solid rgba(237,171,72,.18);border-bottom:1px solid rgba(237,171,72,.22)}
-.ticker-strip .container{width:100%;max-width:none;padding:0 clamp(18px,3vw,46px)}
-.ticker-strip .tradingview-widget-container{width:100%;height:42px;min-width:0}
-.ticker-strip .tradingview-widget-container__widget{width:100%;height:42px}
+.ticker-strip{min-height:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0c0704;border-top:1px solid rgba(237,171,72,.18);border-bottom:1px solid rgba(237,171,72,.22)}
+.ticker-strip .container{display:flex;align-items:center;justify-content:center;width:100%;max-width:none;min-height:56px;padding:0 clamp(18px,3vw,46px)}
+.ticker-strip .tradingview-widget-container{display:flex;align-items:center;justify-content:center;width:100%;height:46px;min-width:0;margin:0 auto}
+.ticker-strip .tradingview-widget-container__widget{display:flex;align-items:center;justify-content:center;width:100%;height:46px}
+.ticker-strip iframe{display:block;margin:0 auto}
 
 /* Shared section layout */
 .section{padding:clamp(88px,6.4vw,108px) 0}
@@ -226,8 +227,8 @@ h1,h2,h3{margin:0}
 
 /* Tablet */
 @media(max-width:1100px){
-  html{scroll-padding-top:92px}
-  .header-inner{min-height:84px;gap:12px}
+  html{scroll-padding-top:104px}
+  .header-inner{min-height:96px;gap:12px}
   .brand img{width:170px;max-height:50px}
   .main-nav{gap:10px}
   .main-nav a{font-size:11.5px}
@@ -250,11 +251,11 @@ h1,h2,h3{margin:0}
 }
 
 @media(max-width:960px){
-  .header-inner{min-height:80px;gap:12px}
+  .header-inner{min-height:88px;gap:12px}
   .brand img{width:160px;max-height:46px}
   .menu-toggle{display:flex;order:3;flex:0 0 40px;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:9px;border-radius:7px}
   .header-actions{order:2;margin-left:auto;gap:9px}
-  .main-nav{display:none;position:absolute;top:80px;left:0;right:0;z-index:90;margin:0;padding:20px var(--gutter) 24px;flex-direction:column;align-items:flex-start;gap:16px;background:rgba(8,5,3,.98);border-bottom:1px solid rgba(255,255,255,.08)}
+  .main-nav{display:none;position:absolute;top:88px;left:0;right:0;z-index:90;margin:0;padding:20px var(--gutter) 24px;flex-direction:column;align-items:flex-start;gap:16px;background:rgba(8,5,3,.98);border-bottom:1px solid rgba(255,255,255,.08)}
   .main-nav.open{display:flex}
   .main-nav a{font-size:14px;line-height:1.45}
 }
@@ -262,14 +263,13 @@ h1,h2,h3{margin:0}
 /* Mobile */
 @media(max-width:760px){
   :root{--gutter:22px}
-  html{scroll-padding-top:88px}
-  .site-header{z-index:80}
-  .header-inner{min-height:74px}
+  html{scroll-padding-top:96px}
+  .header-inner{min-height:82px}
   .brand img{width:142px;max-height:42px}
   .menu-toggle{border-radius:50%;padding:10px}
   .language-trigger{min-height:40px;min-width:62px;padding:0 10px}
   .language-menu{top:calc(100% + 9px);right:-8px;width:min(280px,calc(100vw - 24px))}
-  .main-nav{top:74px;padding:20px 22px 24px}
+  .main-nav{top:82px;padding:20px 22px 24px}
   .main-nav a{font-size:15px}
   .hero{min-height:680px;background-position:73% center}
   .hero-inner{min-height:680px;padding:70px 0 50px}
@@ -280,8 +280,8 @@ h1,h2,h3{margin:0}
   .btn{width:100%}
   .hero-tags{gap:9px;margin-top:26px}
   .hero-tags span{font-size:9px;padding:9px 11px}
-  .ticker-strip{min-height:48px}
-  .ticker-strip .tradingview-widget-container,.ticker-strip .tradingview-widget-container__widget{height:42px}
+  .ticker-strip{min-height:52px}
+  .ticker-strip .container{min-height:52px}
   .section{padding:72px 0}
   .section-head{margin-bottom:32px}
   .section-head>p{margin-top:18px;font-size:13px}
@@ -298,7 +298,6 @@ h1,h2,h3{margin:0}
   .contact-link{padding-top:22px;font-size:16px}
   #business{padding-bottom:22px}
   .markets-section{padding-top:22px;padding-bottom:24px}
-  .markets-section .market-wrap{align-items:start}
   .market-cards{grid-auto-rows:minmax(136px,1fr);gap:12px;margin-top:18px}
   .market-card{min-height:136px;padding:18px;gap:30px}
   .market-card strong{font-size:24px}
@@ -364,6 +363,7 @@ h1,h2,h3{margin:0}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .back-top-float{transition:none}
 }
 
 
@@ -521,9 +521,6 @@ h1,h2,h3{margin:0}
   .back-top-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px}
   .back-top-float__arrow{font-size:24px}
   .back-top-float__label{font-size:8px}
-}
-@media(prefers-reduced-motion:reduce){
-  .back-top-float{transition:none}
 }
 
 </style>
