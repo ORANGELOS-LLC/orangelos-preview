@@ -222,7 +222,7 @@ jobs:
           dict_start = source.index("const translations = ") + len("const translations = ")
           dict_end = source.index(";\n\n\n  const marketUiTranslations", dict_start)
           base_translations = json.loads(source[dict_start:dict_end])
-          marker_values = re.findall(r"""data-i18n(?:-html|-aria-label|-label)=["']([^"']+)["']""", source)
+          marker_values = re.findall(r"""data-i18n(?:-html|-aria-label|-label)?=["']([^"']+)["']""", source)
           marker_keys = {value.split(":")[-1] for value in marker_values}
           for language in ("en", "zh", "ja", "ko", "es"):
               available = set(base_translations[language])
