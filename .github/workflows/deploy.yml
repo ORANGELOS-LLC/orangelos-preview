@@ -152,6 +152,36 @@ jobs:
           print(f"HTML audit passed: {len(audit.ids)} unique IDs, {len(audit.anchors)} internal links, local assets present.")
           print("News audit passed: 5 locales, two RSS sources, translation service, fallback and caching integration.")
           PY
+      - name: Validate contact interactions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          source = Path("amber-review/index.html").read_text(encoding="utf-8")
+          checks = {
+              "Adeline email copy button": 'data-copy-email="Adeline@orangelos.com"' in source,
+              "HR email copy button": 'data-copy-email="irinasokolova@orangelos.com"' in source,
+              "Partner CTA points to Adeline": 'href="#adeline-contact"' in source,
+              "Recruitment CTA points to HR": 'href="#hr-contact"' in source,
+              "Accessible copy confirmation": 'id="copyToast" role="status" aria-live="polite"' in source,
+              "Clipboard API and fallback": "navigator.clipboard.writeText(email)" in source and "document.execCommand('copy')" in source,
+          }
+          if source.count("data-copy-email=") != 2:
+              checks["Exactly two email copy controls"] = False
+          for key in ("contact.copyAdelineAria", "contact.copyHrAria", "contact.copySuccess"):
+              checks[key + " translated in all five locales"] = source.count("'" + key + "':") == (6 if key == "contact.copySuccess" else 5)
+          checks["contact.copyFailed translated in all five locales"] = source.count("'contact.copyFailed':") == 5
+          for target in ("adeline-contact", "hr-contact"):
+              checks[target + " anchor ID is unique"] = len(re.findall(r'id="' + target + r'"', source)) == 1
+          checks["Email-app links removed"] = "mailto:" not in source
+          failed = [name for name, passed in checks.items() if not passed]
+          for name, passed in checks.items():
+              print(("PASS" if passed else "FAIL") + ": " + name)
+          if failed:
+              raise SystemExit("Contact interaction checks failed: " + ", ".join(failed))
+          PY
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
