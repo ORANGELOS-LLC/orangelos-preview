@@ -1643,7 +1643,13 @@ h1,h2,h3{margin:0}
     activeMarketLocale = lang || document.documentElement.lang || 'en';
     activeCryptoMarketLocale = activeMarketLocale;
     renderTicker(activeMarketLocale);
-    if(requestedTradingViewCharts.size) ensureTradingViewLibrary();
+    if(!requestedTradingViewCharts.size) return;
+    if(window.TradingView && window.TradingView.widget){
+      if(requestedTradingViewCharts.has('crypto')) drawCryptoMarketChart(activeCryptoMarketLocale);
+      if(requestedTradingViewCharts.has('market')) drawMarketChart(activeMarketLocale);
+    }else{
+      ensureTradingViewLibrary();
+    }
   }
   function observeTradingViewCharts(){
     const targets=[
