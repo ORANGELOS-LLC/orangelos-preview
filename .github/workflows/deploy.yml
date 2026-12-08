@@ -1,4 +1,4 @@
-name: Deploy ORANGELOS Preview
+name: Deploy ORANGELOS Website
 
 on:
   push:
@@ -54,7 +54,7 @@ jobs:
                       self.capture = False
                       self.parts = []
 
-          pages = [Path("amber/index.html"), Path("amber-review/index.html")]
+          pages = [Path("index.html"), Path("amber/index.html"), Path("amber-review/index.html")]
           total = 0
           for page_index, page in enumerate(pages, 1):
               parser = InlineScripts()
@@ -239,6 +239,87 @@ jobs:
               raise SystemExit("Contact interaction checks failed: " + ", ".join(failed))
           PY
 
+      - name: Validate production homepage
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from html.parser import HTMLParser
+
+          production = Path("index.html").read_text(encoding="utf-8")
+          preview = Path("amber-review/index.html").read_text(encoding="utf-8")
+          expected = preview.replace("../assets/", "./assets/")
+          expected = expected.replace(
+              "https://ax144068-cell.github.io/orangelos-preview/amber-review/",
+              "https://www.orangelos.com/"
+          )
+          expected = expected.replace(
+              "https://ax144068-cell.github.io/orangelos-preview/assets/amber-review-hero.png",
+              "https://www.orangelos.com/assets/amber-review-hero.png"
+          )
+          if production != expected:
+              raise SystemExit("Production homepage differs from the approved amber-review page.")
+
+          required = [
+              '<link rel="canonical" href="https://www.orangelos.com/">',
+              '<meta property="og:url" content="https://www.orangelos.com/">',
+              'content="https://www.orangelos.com/assets/amber-review-hero.png"',
+              'data-copy-email="Adeline@orangelos.com"',
+              'data-copy-email="irinasokolova@orangelos.com"',
+              'id="newsRetry"',
+              'id="newsFallback"',
+          ]
+          missing = [item for item in required if item not in production]
+          if missing:
+              raise SystemExit("Production homepage is missing required content: " + ", ".join(missing))
+          if "ax144068-cell.github.io" in production or "../assets/" in production:
+              raise SystemExit("Preview-only URL or asset path remains in production homepage.")
+
+          class ProductionAudit(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = []
+                  self.anchors = []
+                  self.errors = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if attrs.get("id"):
+                      self.ids.append(attrs["id"])
+                  if tag == "a":
+                      href = attrs.get("href", "")
+                      if href.startswith("#") and len(href) > 1:
+                          self.anchors.append(href[1:])
+                      if attrs.get("target") == "_blank":
+                          rel = set(attrs.get("rel", "").lower().split())
+                          if not {"noopener", "noreferrer"}.issubset(rel):
+                              self.errors.append("Unsafe external link: " + href)
+                  if tag == "img" and "alt" not in attrs:
+                      self.errors.append("Image missing alt text: " + attrs.get("src", "(no src)"))
+
+          audit = ProductionAudit()
+          audit.feed(production)
+          duplicates = sorted({value for value in audit.ids if audit.ids.count(value) > 1})
+          missing_anchors = sorted(set(audit.anchors) - set(audit.ids))
+          if duplicates or missing_anchors or audit.errors:
+              raise SystemExit(
+                  "Production HTML audit failed: "
+                  + repr({"duplicate_ids": duplicates, "broken_anchors": missing_anchors, "errors": audit.errors})
+              )
+
+          asset_refs = set(re.findall(r"""(?:src|href)=["'](?:\./|/)?assets/([^"']+)""", production))
+          asset_refs.update(re.findall(r"""url\(\s*["']?(?:\./|/)?assets/([^)"']+)""", production))
+          missing_assets = sorted(ref for ref in asset_refs if not (Path("assets") / ref.split("?")[0]).is_file())
+          if missing_assets:
+              raise SystemExit("Production homepage has missing assets: " + ", ".join(missing_assets))
+
+          if production.count("@media(max-width:760px){") != 1:
+              raise SystemExit("Production homepage mobile CSS consolidation check failed.")
+          print(
+              f"Production homepage passed: {len(audit.ids)} unique IDs, "
+              f"{len(audit.anchors)} internal anchors, {len(asset_refs)} asset references."
+          )
+          print("Production metadata and content match the approved amber-review page.")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
