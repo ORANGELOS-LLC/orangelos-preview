@@ -152,11 +152,12 @@ jobs:
           print(f"HTML audit passed: {len(audit.ids)} unique IDs, {len(audit.anchors)} internal links, local assets present.")
           print("News audit passed: 5 locales, two RSS sources, translation service, fallback and caching integration.")
           PY
-      - name: Validate contact interactions
+      - name: Validate contact, news and mobile interactions
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
+          import json
 
           source = Path("amber-review/index.html").read_text(encoding="utf-8")
           checks = {
@@ -175,6 +176,62 @@ jobs:
           for target in ("adeline-contact", "hr-contact"):
               checks[target + " anchor ID is unique"] = len(re.findall(r'id="' + target + r'"', source)) == 1
           checks["Email-app links removed"] = "mailto:" not in source
+          checks["News retry button is wired"] = 'id="newsRetry"' in source and "newsRetryButton.addEventListener('click'" in source
+          checks["News fallback offers both sources"] = 'href="https://cointelegraph.com/"' in source and 'href="https://www.coindesk.com/"' in source
+          checks["Accessible news fallback status"] = 'id="newsFallback" data-i18n="news.fallback" role="status" aria-live="polite" hidden' in source
+          checks["News retry translated in all five locales"] = source.count('"news.retry":') == 5
+          checks["Ticker fallback translated in all five locales"] = source.count('"ticker.unavailable":') == 5
+          checks["Single consolidated mobile breakpoint"] = source.count("@media(max-width:760px){") == 1
+          checks["News failure clears loading label and exposes retry"] = "placeholderFoot.hidden=true" in source and "fallbackActions.hidden=false" in source
+
+          def balanced_object(text, open_index):
+              depth = 0
+              quote = None
+              escaped = False
+              for index in range(open_index, len(text)):
+                  char = text[index]
+                  if quote:
+                      if escaped:
+                          escaped = False
+                      elif char == "\\":
+                          escaped = True
+                      elif char == quote:
+                          quote = None
+                      continue
+                  if char in ("'", '"', "`"):
+                      quote = char
+                      continue
+                  if char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth == 0:
+                          return text[open_index:index + 1]
+              raise SystemExit("Unbalanced translation dictionary.")
+
+          def extra_locale_keys(name, language):
+              marker = "const " + name + " = "
+              position = source.index(marker) + len(marker)
+              block = balanced_object(source, source.index("{", position))
+              match = re.search(r"\b" + language + r"\s*:\s*\{", block)
+              if not match:
+                  raise SystemExit(f"{name} missing locale {language}.")
+              locale_block = balanced_object(block, block.index("{", match.start()))
+              return set(re.findall(r"""['"]([^'"]+)['"]\s*:""", locale_block))
+
+          dict_start = source.index("const translations = ") + len("const translations = ")
+          dict_end = source.index(";\n\n\n  const marketUiTranslations", dict_start)
+          base_translations = json.loads(source[dict_start:dict_end])
+          marker_values = re.findall(r"""data-i18n(?:-html|-aria-label|-label)=["']([^"']+)["']""", source)
+          marker_keys = {value.split(":")[-1] for value in marker_values}
+          for language in ("en", "zh", "ja", "ko", "es"):
+              available = set(base_translations[language])
+              for dictionary in ("marketUiTranslations", "cryptoTerminalTranslations", "interfaceTranslations"):
+                  available.update(extra_locale_keys(dictionary, language))
+              missing_keys = sorted(marker_keys - available)
+              if missing_keys:
+                  raise SystemExit(f"{language} missing translated HTML markers: {', '.join(missing_keys)}")
+          print(f"Multilingual audit passed: {len(marker_keys)} unique HTML markers have all five translations.")
           failed = [name for name, passed in checks.items() if not passed]
           for name, passed in checks.items():
               print(("PASS" if passed else "FAIL") + ": " + name)
