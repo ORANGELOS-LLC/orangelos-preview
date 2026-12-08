@@ -130,17 +130,21 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
 /* Business, strategy and contact cards */
 .business-grid,.strategy-grid,.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .business-card,.strategy-card,.contact-card{padding:30px;border-radius:14px;border:1px solid rgba(237,171,72,.18);background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:0 10px 30px rgba(0,0,0,.14)}
-.card-top,.contact-card>span{color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.card-top,.contact-card>span{display:block;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1.5;text-transform:uppercase}
 .business-card{display:flex;flex-direction:column;height:100%;min-height:196px}
 .business-card h3,.strategy-card h3,.contact-card h3{margin-top:22px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(25px,2vw,32px);line-height:1.08;font-weight:600}
 .business-card p,.strategy-card p,.contact-card p{margin:18px 0 0;color:var(--muted);font-size:13px;line-height:1.8}
 .strategy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .strategy-card{position:relative;min-height:292px}
 .strategy-index{position:absolute;right:18px;top:14px;color:rgba(240,197,115,.38);font-family:"Cormorant Garamond",Georgia,serif;font-size:38px;font-weight:600}
-.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.contact-card{display:flex;flex-direction:column;min-height:300px}
-.contact-link{display:flex;justify-content:space-between;align-items:center;gap:14px;min-width:0;margin-top:auto;padding-top:28px;color:var(--gold2);font-size:clamp(16px,1.05vw,18px);font-weight:800;line-height:1.45;letter-spacing:-.015em;overflow-wrap:anywhere;word-break:normal}
+.contact-card{display:flex;flex-direction:column;min-height:260px;padding:24px 24px 22px}
+.contact-link{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;min-width:0;margin-top:auto;padding:17px 0 0;border:0;background:transparent;color:var(--gold2);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:clamp(15px,1vw,17px);font-weight:800;line-height:1.45;letter-spacing:-.015em;text-align:left;text-decoration:none;overflow-wrap:anywhere;word-break:normal;cursor:pointer}
 .contact-link b{flex:0 0 auto;font-size:19px;font-weight:700}
+.contact-link svg{flex:0 0 auto;width:19px;height:19px}
+.contact-link span{min-width:0}
+.contact-card h3{min-height:1.1em;margin-top:17px}
+.contact-card p{max-width:38ch;margin-top:13px}
+.contact-card[id]{scroll-margin-top:140px}
 .contact-accent{background:linear-gradient(145deg,rgba(217,161,63,.14),rgba(255,255,255,.02))}
 .business-card:hover,.strategy-card:hover,.contact-card:hover{border-color:rgba(237,171,72,.5);background:linear-gradient(145deg,rgba(217,161,63,.08),rgba(255,255,255,.02))}
 
@@ -444,14 +448,6 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
 }
 
 
-/* Final contact and footer alignment refinements */
-.contact-grid{align-items:stretch}
-.contact-card>span{display:block;line-height:1.5}
-.contact-card h3{min-height:1.1em}
-.contact-card p{max-width:38ch}
-.contact-link span{min-width:0}
-
-
 /* Final requested refinements: full crystal hero, compact contact cards, floating top control. */
 @media(min-width:761px){
   .hero{
@@ -465,16 +461,6 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
     min-height:max(640px,calc(100vh - 124px));
     min-height:max(640px,calc(100svh - 124px));
   }
-}
-.contact-card{
-  min-height:260px;
-  padding:24px 24px 22px;
-}
-.contact-card h3{margin-top:17px}
-.contact-card p{margin-top:13px}
-.contact-link{
-  padding-top:17px;
-  font-size:clamp(15px,1vw,17px);
 }
 .back-top-float{
   position:fixed;
@@ -528,7 +514,33 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
   outline:2px solid #fff0c9;
   outline-offset:4px;
 }
+.copy-toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  z-index:130;
+  width:max-content;
+  max-width:min(90vw,420px);
+  padding:13px 18px;
+  border:1px solid rgba(240,197,115,.42);
+  border-radius:10px;
+  background:rgba(17,9,5,.97);
+  color:var(--text);
+  box-shadow:0 12px 34px rgba(0,0,0,.42);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.5;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate(-50%,12px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
+}
+.copy-toast.is-visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.copy-toast[hidden]{display:none}
 @media(max-width:760px){
+  .copy-toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .contact-card{min-height:230px;padding:22px 20px 20px}
   .contact-card h3{margin-top:15px}
   .contact-card p{margin-top:11px}
@@ -874,9 +886,9 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
           <p data-i18n="contact.intro">For business, partnership, company and recruitment inquiries, contact the appropriate team below.</p>
         </div>
         <div class="contact-grid">
-          <article class="contact-card"><span data-i18n="contact.card1.kicker">01 / BUSINESS & PARTNERSHIPS</span><h3 data-i18n="contact.card1.title">Company Leadership</h3><p data-i18n="contact.card1.text">Business, partnership and company inquiries.</p><a class="contact-link" href="mailto:Adeline@orangelos.com">Adeline@orangelos.com <b>↗</b></a></article>
-          <article class="contact-card" id="hr-contact" style="scroll-margin-top:140px"><span data-i18n="contact.card2.kicker">02 / PEOPLE & CULTURE</span><h3 data-i18n="contact.card2.title">Human Resources</h3><p data-i18n="contact.card2.text">Recruitment and employment inquiries.</p><a class="contact-link" href="mailto:irinasokolova@orangelos.com">irinasokolova@orangelos.com <b>↗</b></a></article>
-          <article class="contact-card contact-accent"><span data-i18n="contact.card3.kicker">03 / START A CONVERSATION</span><h3 data-i18n="contact.card3.title">Partner with ORANGELOS</h3><p data-i18n="contact.card3.text">Connect with our team to discuss business and strategic partnership inquiries.</p><a class="contact-link" href="mailto:Adeline@orangelos.com?subject=Partner%20with%20ORANGELOS"><span data-i18n="contact.card3.link">Contact our team</span><b aria-hidden="true">↗</b></a></article>
+          <article class="contact-card" id="adeline-contact"><span data-i18n="contact.card1.kicker">01 / BUSINESS & PARTNERSHIPS</span><h3 data-i18n="contact.card1.title">Company Leadership</h3><p data-i18n="contact.card1.text">Business, partnership and company inquiries.</p><button class="contact-link" type="button" data-copy-email="Adeline@orangelos.com" data-i18n-aria-label="contact.copyAdelineAria"><span>Adeline@orangelos.com</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H7" stroke="currentColor" stroke-width="1.6"/></svg></button></article>
+          <article class="contact-card" id="hr-contact"><span data-i18n="contact.card2.kicker">02 / PEOPLE & CULTURE</span><h3 data-i18n="contact.card2.title">Human Resources</h3><p data-i18n="contact.card2.text">Recruitment and employment inquiries.</p><button class="contact-link" type="button" data-copy-email="irinasokolova@orangelos.com" data-i18n-aria-label="contact.copyHrAria"><span>irinasokolova@orangelos.com</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.5 4h-6A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H7" stroke="currentColor" stroke-width="1.6"/></svg></button></article>
+          <article class="contact-card contact-accent"><span data-i18n="contact.card3.kicker">03 / START A CONVERSATION</span><h3 data-i18n="contact.card3.title">Partner with ORANGELOS</h3><p data-i18n="contact.card3.text">Connect with our team to discuss business and strategic partnership inquiries.</p><a class="contact-link" href="#adeline-contact"><span data-i18n="contact.card3.link">Contact our team</span><b aria-hidden="true">↗</b></a></article>
         </div>
       </div>
     </section>
@@ -924,6 +936,8 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
     </div>
   </footer>
 
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
 <button type="button" class="back-top-float" id="backTopFloat" aria-label="Back to top" data-i18n-aria-label="footer.backtop.aria" aria-hidden="true" tabindex="-1">
   <span class="back-top-float__arrow" aria-hidden="true">↑</span>
@@ -1023,7 +1037,7 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
       'language.select':'Select language','language.menu':'Choose language','ticker.aria':'Live market prices',
       'crypto.sectionAria':'Cryptocurrency markets','crypto.terminalAria':'Cryptocurrency market terminal','crypto.assetsAria':'Select cryptocurrency','crypto.chartAria':'Interactive TradingView price chart',
       'terminal.terminalAria':'Interactive derivatives and global markets chart','terminal.selectAria':'Choose a market','terminal.chartAria':'Interactive TradingView market chart',
-      'marketInfo.sectionAria':'Market information and risk disclosures','footer.backtop.aria':'Back to top',
+      'marketInfo.sectionAria':'Market information and risk disclosures','footer.backtop.aria':'Back to top','contact.copyAdelineAria':'Copy Adeline email address','contact.copyHrAria':'Copy Human Resources email address','contact.copySuccess':'Email address copied to clipboard.','contact.copyFailed':'Could not copy. Please select and copy the email address.',
       'cryptoTerminal.loading':'Loading live market chart…','cryptoTerminal.connecting':'Connecting to TradingView…','cryptoTerminal.unavailable':'The live chart is temporarily unavailable. Please try again shortly.',
       'terminal.connecting':'Connecting to TradingView…','terminal.unavailable':'The live chart is temporarily unavailable. Please try again shortly.',
       'crypto.asset.BTC.name':'Bitcoin','crypto.asset.BTC.pair':'Bitcoin / USD','crypto.asset.BTC.select':'Select Bitcoin',
@@ -1040,7 +1054,7 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
       'language.select':'选择语言','language.menu':'选择网站语言','ticker.aria':'实时市场价格',
       'crypto.sectionAria':'加密货币市场','crypto.terminalAria':'加密货币市场终端','crypto.assetsAria':'选择加密货币','crypto.chartAria':'TradingView 加密货币互动价格图表',
       'terminal.terminalAria':'衍生品与全球市场互动图表','terminal.selectAria':'选择市场','terminal.chartAria':'TradingView 全球市场互动图表',
-      'marketInfo.sectionAria':'市场信息与风险披露','footer.backtop.aria':'返回页面顶部',
+      'marketInfo.sectionAria':'市场信息与风险披露','footer.backtop.aria':'返回页面顶部','contact.copyAdelineAria':'复制 Adeline 的邮箱地址','contact.copyHrAria':'复制人力资源部门邮箱地址','contact.copySuccess':'邮箱地址已复制到剪贴板。','contact.copyFailed':'复制失败，请手动选择并复制邮箱地址。',
       'cryptoTerminal.loading':'正在加载实时市场图表…','cryptoTerminal.connecting':'正在连接 TradingView…','cryptoTerminal.unavailable':'实时图表暂时无法使用，请稍后再试。',
       'terminal.connecting':'正在连接 TradingView…','terminal.unavailable':'实时图表暂时无法使用，请稍后再试。',
       'crypto.asset.BTC.name':'比特币','crypto.asset.BTC.pair':'比特币 / USD','crypto.asset.BTC.select':'选择比特币',
@@ -1057,7 +1071,7 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
       'language.select':'言語を選択','language.menu':'ウェブサイトの言語を選択','ticker.aria':'リアルタイム市場価格',
       'crypto.sectionAria':'暗号資産市場','crypto.terminalAria':'暗号資産マーケットターミナル','crypto.assetsAria':'暗号資産を選択','crypto.chartAria':'TradingViewの暗号資産インタラクティブ価格チャート',
       'terminal.terminalAria':'デリバティブとグローバル市場のインタラクティブチャート','terminal.selectAria':'市場を選択','terminal.chartAria':'TradingViewのグローバル市場チャート',
-      'marketInfo.sectionAria':'市場情報とリスク開示','footer.backtop.aria':'ページの先頭に戻る',
+      'marketInfo.sectionAria':'市場情報とリスク開示','footer.backtop.aria':'ページの先頭に戻る','contact.copyAdelineAria':'Adeline のメールアドレスをコピー','contact.copyHrAria':'人事部のメールアドレスをコピー','contact.copySuccess':'メールアドレスをクリップボードにコピーしました。','contact.copyFailed':'コピーできませんでした。メールアドレスを選択してコピーしてください。',
       'cryptoTerminal.loading':'リアルタイム市場チャートを読み込み中…','cryptoTerminal.connecting':'TradingViewに接続中…','cryptoTerminal.unavailable':'ライブチャートは一時的に利用できません。しばらくしてからもう一度お試しください。',
       'terminal.connecting':'TradingViewに接続中…','terminal.unavailable':'ライブチャートは一時的に利用できません。しばらくしてからもう一度お試しください。',
       'crypto.asset.BTC.name':'ビットコイン','crypto.asset.BTC.pair':'ビットコイン / USD','crypto.asset.BTC.select':'ビットコインを選択',
@@ -1075,7 +1089,7 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
       'language.select':'언어 선택','language.menu':'웹사이트 언어 선택','ticker.aria':'실시간 시장 가격',
       'crypto.sectionAria':'암호화폐 시장','crypto.terminalAria':'암호화폐 마켓 터미널','crypto.assetsAria':'암호화폐 선택','crypto.chartAria':'대화형 TradingView 암호화폐 가격 차트',
       'terminal.terminalAria':'파생상품 및 글로벌 시장 대화형 차트','terminal.selectAria':'시장 선택','terminal.chartAria':'TradingView 글로벌 시장 차트',
-      'marketInfo.sectionAria':'시장 정보 및 위험 고지','footer.backtop.aria':'페이지 상단으로 이동',
+      'marketInfo.sectionAria':'시장 정보 및 위험 고지','footer.backtop.aria':'페이지 상단으로 이동','contact.copyAdelineAria':'Adeline 이메일 주소 복사','contact.copyHrAria':'인사팀 이메일 주소 복사','contact.copySuccess':'이메일 주소가 클립보드에 복사되었습니다.','contact.copyFailed':'복사할 수 없습니다. 이메일 주소를 선택해 복사해 주세요.',
       'cryptoTerminal.loading':'실시간 시장 차트를 불러오는 중…','cryptoTerminal.connecting':'TradingView에 연결 중…','cryptoTerminal.unavailable':'실시간 차트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
       'terminal.connecting':'TradingView에 연결 중…','terminal.unavailable':'실시간 차트를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.',
       'crypto.asset.BTC.name':'비트코인','crypto.asset.BTC.pair':'비트코인 / USD','crypto.asset.BTC.select':'비트코인 선택',
@@ -1093,7 +1107,7 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
       'language.select':'Seleccionar idioma','language.menu':'Seleccionar el idioma del sitio','ticker.aria':'Precios de mercado en tiempo real',
       'crypto.sectionAria':'Mercados de criptomonedas','crypto.terminalAria':'Terminal de mercados de criptomonedas','crypto.assetsAria':'Seleccionar criptomoneda','crypto.chartAria':'Gráfico interactivo de precios de criptomonedas de TradingView',
       'terminal.terminalAria':'Gráfico interactivo de derivados y mercados globales','terminal.selectAria':'Elegir mercado','terminal.chartAria':'Gráfico de mercados globales de TradingView',
-      'marketInfo.sectionAria':'Información de mercado y divulgación de riesgos','footer.backtop.aria':'Volver al inicio de la página',
+      'marketInfo.sectionAria':'Información de mercado y divulgación de riesgos','footer.backtop.aria':'Volver al inicio de la página','contact.copyAdelineAria':'Copiar el correo electrónico de Adeline','contact.copyHrAria':'Copiar el correo electrónico de Recursos Humanos','contact.copySuccess':'Dirección de correo copiada al portapapeles.','contact.copyFailed':'No se pudo copiar. Selecciona y copia la dirección de correo.',
       'cryptoTerminal.loading':'Cargando gráfico de mercado en vivo…','cryptoTerminal.connecting':'Conectando con TradingView…','cryptoTerminal.unavailable':'El gráfico en vivo no está disponible temporalmente. Inténtalo de nuevo en breve.',
       'terminal.connecting':'Conectando con TradingView…','terminal.unavailable':'El gráfico en vivo no está disponible temporalmente. Inténtalo de nuevo en breve.',
       'crypto.asset.BTC.name':'Bitcoin','crypto.asset.BTC.pair':'Bitcoin / USD','crypto.asset.BTC.select':'Seleccionar Bitcoin',
@@ -1842,6 +1856,53 @@ html.js-scroll-reveal .scroll-reveal.is-visible{
     },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     nodes.forEach(node=>observer.observe(node));
   }
+
+  const copyToast=document.getElementById('copyToast');
+  let copyToastTimer=0;
+  let copyToastHideTimer=0;
+  function showCopyToast(message){
+    if(!copyToast) return;
+    window.clearTimeout(copyToastTimer);
+    window.clearTimeout(copyToastHideTimer);
+    copyToast.textContent=message;
+    copyToast.hidden=false;
+    copyToast.classList.add('is-visible');
+    copyToastTimer=window.setTimeout(()=>{
+      copyToast.classList.remove('is-visible');
+      copyToastHideTimer=window.setTimeout(()=>{copyToast.hidden=true;},240);
+    },2200);
+  }
+  async function copyEmailToClipboard(email){
+    if(navigator.clipboard && window.isSecureContext){
+      try{
+        await navigator.clipboard.writeText(email);
+        return true;
+      }catch(error){}
+    }
+    const field=document.createElement('textarea');
+    field.value=email;
+    field.setAttribute('readonly','');
+    field.setAttribute('aria-hidden','true');
+    field.style.position='fixed';
+    field.style.top='0';
+    field.style.left='-9999px';
+    field.style.opacity='0';
+    document.body.appendChild(field);
+    field.select();
+    field.setSelectionRange(0,field.value.length);
+    let copied=false;
+    try{copied=document.execCommand('copy');}catch(error){}
+    field.remove();
+    return copied;
+  }
+  document.querySelectorAll('[data-copy-email]').forEach(button=>{
+    button.addEventListener('click',async()=>{
+      const email=button.getAttribute('data-copy-email');
+      if(!email) return;
+      const copied=await copyEmailToClipboard(email);
+      showCopyToast(translatedText(copied?'contact.copySuccess':'contact.copyFailed',currentLang));
+    });
+  });
 
   const backTopFloat=document.getElementById('backTopFloat');
   if(backTopFloat){
