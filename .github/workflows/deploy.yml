@@ -247,7 +247,6 @@ jobs:
           from html.parser import HTMLParser
 
           production = Path("index.html").read_text(encoding="utf-8")
-          production = re.sub(r"\n  <!-- ORANGELOS_PREVIEW_SWITCH_START -->.*?<!-- ORANGELOS_PREVIEW_SWITCH_END -->\n", "", production, flags=re.S)
           preview = Path("amber-review/index.html").read_text(encoding="utf-8")
           expected = preview.replace("../assets/", "./assets/")
           expected = expected.replace(
